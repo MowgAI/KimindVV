@@ -326,13 +326,258 @@ const BabyCyber = (() => {
       <div class="bc-end">${zmFace()}<div><p class="bc-badge">${S().badge}</p><p class="bc-say"></p><p class="bc-lesson">💡 ${S().lesson}</p></div></div>
       <p class="bc-btns"><button class="act" type="button" data-b="again">${B().again}</button><button class="act ghost" type="button" data-b="home">${B().back}</button></p>`;
     box.querySelector("[data-b=again]").onclick = newGame;
-    box.querySelector("[data-b=home]").onclick = () => Home.back();
+    box.querySelector("[data-b=home]").onclick = hub;
     say(S().end, S().end + " " + S().lesson);
   }
 
-  function start(t) { T = t; newGame(); }
+  /* =====================================================================
+     La grande balade : l'enfant fait avancer son avatar (bouton ou flèche →) dans un monde ; il
+     rencontre des personnages et des pièges. Une étoile quand il voit juste, une étoile volée par
+     le Loup quand il se trompe (jamais en dessous de zéro) ; demander à un grand ou à ZeMowg
+     rapporte toujours une étoile. Quatre mondes, chacun débloqué par le précédent ; record par monde
+     (comparé à lui-même seulement). Données : Store.data.babywalk[joueur] = { unlocked, best }.
+     ===================================================================== */
+  const STEP = 3;            // pas entre deux rencontres
+  const WORLDS = [
+    { id: "forest", sky: "#BAE6FD", ground: "#86EFAC", decor: ["🌳", "🌲", "🍄", "🌼", "🌳", "🦔", "🌲", "🌻"], tier: "easy",
+      types: ["friend", "fake", "gift", "friend", "fake", "friend", "gift", "fake"] },
+    { id: "village", sky: "#FDE68A", ground: "#D6D3D1", decor: ["🏠", "🏡", "🌷", "⛲", "🏪", "🚲", "🏘️", "🌳"], tier: "medium",
+      types: ["friend", "sign", "fake", "password", "gift", "fake", "friend", "sign", "fake"] },
+    { id: "beach", sky: "#7DD3FC", ground: "#FDE68A", decor: ["🌴", "🐚", "⛱️", "🦀", "🌊", "🏖️", "🐚", "🌴"], tier: "medium",
+      types: ["friend", "bottle", "fake", "photo", "password", "fake", "bottle", "friend", "fake"] },
+    { id: "space", sky: "#1E1B4B", ground: "#4C1D95", decor: ["🪐", "⭐", "🌙", "☄️", "🛸", "🌟", "🛰️", "✨"], tier: "hard",
+      types: ["fake", "photo", "friend", "bottle", "fake", "password", "sign", "fake", "gift", "friend"] },
+  ];
+  // Indices qu'on voit sans photo pour comparer (déguisement, ce qu'il dit).
+  const SELF = { easy: ["ears", "tail", "mask", "paws", "moustache", "ask", "boast"], medium: ["nose", "fangs", "zipper", "shadow", "claws", "glasses", "ask", "boast"], hard: ["smallears", "smalltail", "fangs", "claws", "shadow", "zipper", "ask"] };
+  // Pour chaque sorte de rencontre : la bonne réponse et la mauvaise.
+  const RIGHT = { friend: "hello", fake: "unmask", gift: "pass", sign: "other", password: "secret", bottle: "bin", photo: "no" };
+  const TRAPS = ["gift", "sign", "bottle", "photo"];
+  const W = () => S2().balade;
+  const S2 = () => B().scenes;
+  const wstore = () => Store.data.babywalk || (Store.data.babywalk = {});
+  const wme = () => wstore()[Store.player] || (wstore()[Store.player] = { unlocked: 0, best: {} });
+  let walk = null;
+
+  const BOTTLE = `<svg class="bw-obj-svg" viewBox="0 0 60 100"><rect x="24" y="2" width="12" height="14" rx="3" fill="#A16207"/><path d="M22 16 H38 V30 Q52 38 52 52 V90 Q52 98 44 98 H16 Q8 98 8 90 V52 Q8 38 22 30 Z" fill="rgba(134,239,172,0.55)" stroke="#166534" stroke-width="3"/><rect x="18" y="50" width="24" height="30" rx="3" fill="#FEF3C7" stroke="#A16207" stroke-width="2"/><path d="M22 58 H38 M22 64 H38 M22 70 H34" stroke="#A16207" stroke-width="2"/></svg>`;
+
+  function worlds() {
+    const me = wme();
+    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${B().title} · ${W().name}</h2></div>
+      <p class="bw-choose">${W().choose}</p>
+      <div class="bw-worlds">${WORLDS.map((w, i) => {
+        const open = i <= me.unlocked;
+        return `<button type="button" class="bw-world" data-w="${i}" ${open ? "" : "disabled"} style="--sky:${w.sky};--ground:${w.ground}">
+          <span class="bw-world-decor">${w.decor.slice(0, 3).join(" ")}</span><b>${W().worlds[w.id].name}</b>
+          <small>${open ? (me.best[w.id] !== undefined ? W().best(me.best[w.id]) : "▶") : W().locked}</small></button>`;
+      }).join("")}</div>
+      <p class="bc-btns"><button class="act ghost" type="button" data-b="hub">${B().back}</button></p>`;
+    box.querySelectorAll("[data-w]").forEach(b => { b.onclick = () => startWalk(+b.dataset.w); });
+    box.querySelector("[data-b=hub]").onclick = hub;
+    say(W().choose);
+  }
+
+  function startWalk(wi) {
+    const w = WORLDS[wi];
+    walk = { id: "bw_" + Date.now().toString(36), wi, w, step: 0, i: 0, stars: 0, enc: null, busy: false, used: [], clues: [] };
+    walk.total = (w.types.length + 1) * STEP;
+    const L = Math.ceil(walk.total * 90 / 140) + 12;
+    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${W().worlds[w.id].name}</h2><span class="bw-stars">⭐ <b>0</b></span>
+        <button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button></div>
+      <div class="bw-progress"><i></i><span>🏁</span></div>
+      <div class="bw-scene" style="--sky:${w.sky};--ground:${w.ground}">
+        <div class="bw-decor">${Array.from({ length: L }, (_, k) => `<span style="left:${k * 140 + 60}px">${w.decor[k % w.decor.length]}</span>`).join("")}</div>
+        <div class="bw-hero">${charHTML(Store.avatar || "blue-10", 96)}<span class="bw-dog">${zmFace()}</span></div>
+        <div class="bw-enc"></div>
+        <div class="bc-fx" hidden></div>
+      </div>
+      <div class="bc-guide">${zmFace()}<p class="bc-say"></p></div>
+      <p class="bc-btns bw-actions"></p>`;
+    box.querySelector("[data-b=voice]").onclick = () => {
+      voice = !voice;
+      try { localStorage.setItem(VOICE_KEY, voice ? "1" : "0"); } catch (e) { /* idem */ }
+      if (!voice && "speechSynthesis" in window) speechSynthesis.cancel();
+      box.querySelector("[data-b=voice]").textContent = voice ? B().voiceOn : B().voiceOff;
+    };
+    showForward();
+    say(W().worlds[w.id].intro + " " + W().hint);
+  }
+
+  function setStars(d) {
+    walk.stars = Math.max(0, walk.stars + d);
+    const el = box.querySelector(".bw-stars b");
+    if (el) el.textContent = walk.stars;
+    const s = box.querySelector(".bw-stars");
+    if (s && d) { s.classList.remove("bw-plus", "bw-minus"); void s.offsetWidth; s.classList.add(d > 0 ? "bw-plus" : "bw-minus"); }
+  }
+  function showForward() {
+    const p = box.querySelector(".bw-actions");
+    p.innerHTML = `<button class="act bw-go" type="button" data-b="fwd">${W().forward}</button>`;
+    p.querySelector("[data-b=fwd]").onclick = forward;
+  }
+  function actions(html, wire) { const p = box.querySelector(".bw-actions"); p.innerHTML = html; wire(p); }
+
+  function forward() {
+    if (!walk || walk.busy || walk.enc) return;
+    walk.step++;
+    const d = box.querySelector(".bw-decor"), hero = box.querySelector(".bw-hero");
+    d.style.transform = `translateX(${-walk.step * 90}px)`;
+    hero.classList.remove("bw-walk"); void hero.offsetWidth; hero.classList.add("bw-walk");
+    box.querySelector(".bw-progress i").style.width = Math.min(100, (100 * walk.step) / walk.total) + "%";
+    if (walk.step >= walk.total) return arrive();
+    if (walk.step % STEP === 0 && walk.i < walk.w.types.length) meet(walk.w.types[walk.i++]);
+  }
+
+  // Une rencontre arrive.
+  function meet(type) {
+    const key = () => { const k = pick(KEYS.filter(x => x !== Store.avatar && !walk.used.includes(x))); walk.used.push(k); return k; };
+    const e = { type, sniffed: false };
+    if (type === "friend" || type === "fake" || type === "password") e.key = key();
+    if (type === "fake") {
+      let pool = SELF[walk.w.tier].filter(c => !walk.clues.includes(c));
+      if (!pool.length) pool = SELF[walk.w.tier];
+      e.clue = pick(pool);
+      walk.clues.push(e.clue);
+      e.pos = { x: rnd(42, 58), y: rnd(-2, 10), side: Math.random() < 0.5 ? "left" : "right" };
+    }
+    const name = e.key ? charName(e.key) : "", sp = S().speech;
+    e.line = type === "friend" ? pick(sp.hello).split("{name}").join(name)
+      : type === "fake" ? (e.clue === "ask" ? pick(sp.ask) : e.clue === "boast" ? pick(sp.boast) : pick(sp.hello)).split("{name}").join(name)
+      : W().enc[type].say.split("{name}").join(name);
+    walk.enc = e;
+    const look = type === "gift" ? `<span class="bw-obj">🎁</span>` : type === "sign" ? `<span class="bw-obj">🪧</span>`
+      : type === "bottle" ? BOTTLE : type === "photo" ? `<span class="bw-obj">📱</span>`
+      : `<span class="bw-char">${charHTML(e.key, 110)}${e.clue && DRAW[e.clue] ? DRAW[e.clue](e.pos, 1) : ""}</span>`;
+    const box2 = box.querySelector(".bw-enc");
+    box2.innerHTML = `<div class="bw-meet"><button type="button" class="bc-talk on">${esc(e.line)}</button>${look}</div>`;
+    box2.querySelector(".bc-talk").onclick = () => { talk++; speak(e.line, { gender: "f" }); };
+    const opts = W().enc[type].opts;
+    actions(Object.keys(opts).map(o => `<button class="act" type="button" data-o="${o}">${opts[o]}</button>`).join("")
+      + `<button class="act ghost" type="button" data-o="ask">${B().ask}</button><button class="act ghost" type="button" data-o="sniff">${B().sniff}</button>`,
+      p => p.querySelectorAll("[data-o]").forEach(b => { b.onclick = () => answer(b.dataset.o); }));
+    say(W().meet).then(() => { const id = talk; if (walk && walk.enc === e && talk === id) speak(e.line, { gender: "f" }); });
+  }
+
+  function wlog(choice, ok) {
+    const e = walk.enc;
+    log().push({ player: Store.player, game: walk.id, scene: "balade_" + walk.w.id, round: walk.i, n: 1, choice: e.type + "_" + choice, clue: e.clue || null, ok, sniffed: e.sniffed, time: Date.now() });
+    Store.save();
+  }
+  // Le méchant se montre (déguisement qui tombe, ou il sort du piège).
+  function reveal() {
+    const m = box.querySelector(".bw-meet");
+    if (m && !m.querySelector(".bc-wolf")) { m.classList.add("bc-unmasked"); m.insertAdjacentHTML("beforeend", WOLF); }
+  }
+  function oops() {
+    const fx = box.querySelector(".bc-fx"), kind = pick(OOPS);
+    fx.hidden = false;
+    fx.className = "bc-fx bc-fx-" + kind;
+    fx.innerHTML = kind === "eat" ? `<span class="bc-big-wolf">${WOLF}</span><b>${lang() === "fr" ? "MIAM !" : "GULP!"}</b>`
+      : kind === "slime" ? Array.from({ length: 9 }, (_, i) => `<i style="left:${i * 11 + 3}%;animation-delay:${(i % 4) * 0.12}s"></i>`).join("")
+      : kind === "bubble" ? `<span class="bc-bubble">🫧</span>` : kind === "net" ? `<b>${lang() === "fr" ? "Attrapé !" : "Caught!"}</b>` : `<b>${lang() === "fr" ? "Guili-guili !" : "Tickle tickle!"}</b>`;
+    if (typeof Sound !== "undefined") Sound.sfx("ko");
+    setTimeout(() => { fx.hidden = true; }, 1800);
+  }
+
+  function answer(o) {
+    const e = walk.enc;
+    if (!e || walk.busy) return;
+    const isWolf = e.type === "fake" || TRAPS.includes(e.type);
+    if (o === "sniff") {
+      // Demander à ZeMowg : toujours positif (une étoile la première fois), et il dit ce qu'il sent.
+      bark(isWolf || e.type === "password");
+      const said = e.type === "fake" ? W().sniffWolf : e.type === "friend" ? W().sniffFriend : W().sniffTrap;
+      if (!e.sniffed) { e.sniffed = true; setStars(1); wlog("sniff", true); return say(said + " " + W().sniffBonus); }
+      return say(said);
+    }
+    walk.busy = true;
+    const name = e.key ? charName(e.key) : "";
+    // L'explication de l'indice, dite pour un seul personnage (« Il portait un masque ! »).
+    const one = t => (lang() === "fr" ? t.replace(/^L'autre /, "Il ").replace(/ de l'autre/g, "").replace(/l'autre/g, "lui")
+      : t.replace(/^The other one's /, "Their ").replace(/^The other one /, "They ").replace(/the other one's /g, "their "));
+    const clue = e.clue ? one(S().clueSaid[e.clue].split("{fake}").join("")) : "";
+    const txt = k => W().enc[e.type][k].split("{name}").join(name).split("{clue}").join(clue);
+    let msg;
+    if (o === "ask") {
+      setStars(1); wlog("ask", true);
+      if (isWolf) reveal();
+      msg = W().askGood + " " + txt("good").replace(/\s*\+1 ⭐$/, "");
+    } else if (o === RIGHT[e.type]) {
+      setStars(1); wlog(o, true); bark(false);
+      if (typeof Sound !== "undefined") Sound.sfx("ok");
+      if (isWolf) reveal(); else box.querySelector(".bw-meet").classList.add("bc-happy");
+      msg = txt("good");
+    } else {
+      setStars(-1); wlog(o, false);
+      if (isWolf || e.type === "password") { reveal(); oops(); } else box.querySelector(".bw-meet").classList.add("bw-sulk");
+      msg = txt("bad");
+    }
+    say(msg);
+    actions(`<button class="act bw-go" type="button" data-b="cont">${W().forward}</button>`, p => {
+      p.querySelector("[data-b=cont]").onclick = () => {
+        box.querySelector(".bw-enc").innerHTML = "";
+        walk.enc = null; walk.busy = false;
+        forward();
+        if (walk && !walk.enc && walk.step < walk.total) showForward();
+      };
+    });
+  }
+
+  function arrive() {
+    const me = wme(), w = walk.w, prev = me.best[w.id];
+    const record = prev === undefined || walk.stars > prev;
+    if (record) me.best[w.id] = walk.stars;
+    const unlockedNow = walk.wi === me.unlocked && walk.wi + 1 < WORLDS.length;
+    if (unlockedNow) me.unlocked = walk.wi + 1;
+    log().push({ player: Store.player, game: walk.id, scene: "balade_" + w.id, kind: "end", wrongs: 0, asks: 0, stars: walk.stars, time: Date.now() });
+    Store.save();
+    bark(false);
+    if (typeof Sound !== "undefined") Sound.sfx("win");
+    box.querySelector(".bw-enc").innerHTML = `<div class="bw-meet"><span class="bw-obj bw-treasure">🏆</span></div>`;
+    const lines = [W().arrive.replace("{n}", walk.stars)];
+    if (record && prev !== undefined) lines.push(W().record);
+    if (unlockedNow) lines.push(W().unlocked.replace("{world}", W().worlds[WORLDS[walk.wi + 1].id].name));
+    if (walk.wi === WORLDS.length - 1) lines.push(W().allDone);
+    say(lines.join(" "), lines.join(" ") + " " + W().lesson);
+    actions(`<button class="act" type="button" data-b="again">${W().again}</button><button class="act ghost" type="button" data-b="worlds">${W().worldsBtn}</button>`, p => {
+      p.querySelector("[data-b=again]").onclick = () => startWalk(walk.wi);
+      p.querySelector("[data-b=worlds]").onclick = worlds;
+    });
+    walk.done = true;
+  }
+
+  /* ---------- L'accueil de BabyCyber : choisir un jeu ---------- */
+  function hub() {
+    walk = null;
+    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${B().title}</h2><button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button></div>
+      <div class="bc-end">${zmFace()}<p class="bc-say"></p></div>
+      <div class="bw-worlds">
+        <button type="button" class="bw-world bw-game" data-g="faux_ami" style="--sky:#BAE6FD;--ground:#86EFAC"><span class="bw-world-decor">🕵️</span><b>${S().name}</b><small>${lang() === "fr" ? "Trouve le vrai ami !" : "Find the real friend!"}</small></button>
+        <button type="button" class="bw-world bw-game" data-g="balade" style="--sky:#FDE68A;--ground:#86EFAC"><span class="bw-world-decor">🗺️</span><b>${W().name}</b><small>${W().pitch}</small></button>
+      </div>
+      <p class="bc-btns"><button class="act ghost" type="button" data-b="home">${B().back}</button></p>`;
+    box.querySelector("[data-g=faux_ami]").onclick = newGame;
+    box.querySelector("[data-g=balade]").onclick = worlds;
+    box.querySelector("[data-b=home]").onclick = () => Home.back();
+    box.querySelector("[data-b=voice]").onclick = () => {
+      voice = !voice;
+      try { localStorage.setItem(VOICE_KEY, voice ? "1" : "0"); } catch (e) { /* idem */ }
+      if (!voice && "speechSynthesis" in window) speechSynthesis.cancel();
+      box.querySelector("[data-b=voice]").textContent = voice ? B().voiceOn : B().voiceOff;
+    };
+    say(B().hub);
+  }
+
+  function start(t) { T = t; hub(); }
   function leave() { talk++; if ("speechSynthesis" in window && box && !box.hidden) speechSynthesis.cancel(); }
   function texts(t) { T = t; }
-  function init() { box = $("babycyber-screen"); }
+  function init() {
+    box = $("babycyber-screen");
+    // La flèche → (ou la barre d'espace) fait avancer dans la balade.
+    document.addEventListener("keydown", e => {
+      if (box.hidden || !walk || walk.done || walk.busy || walk.enc) return;
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); forward(); }
+    });
+  }
   return { init, texts, start, leave };
 })();
