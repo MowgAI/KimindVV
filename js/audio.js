@@ -59,7 +59,7 @@ const GameAudio = (() => {
      - Kibal (aller vite) : entraînante (lively) ; Kipuzzle et Kiduel (adversaire) : malicieuse (duel) ;
      - ateliers créatifs : rêveuse (creative) ;
      - écran de pause : silence (la pause, c'est loin de l'écran) ; la parade garde ses musiques. */
-  const STYLE = { kibal: "lively", kipuzzle: "duel", kiduel: "duel", invente: "creative", intrus: "creative", kichallenge: "challenge" };
+  const STYLE = { kibal: "lively", kipuzzle: "duel", kiduel: "duel", invente: "creative", intrus: "creative", kichallenge: "challenge", babycyber: "duel" };
   function wanted() {
     const pause = $("coach-break");
     if (pause && !pause.hidden) return null;

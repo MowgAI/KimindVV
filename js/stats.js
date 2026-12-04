@@ -372,6 +372,13 @@ const Stats = (() => {
     // « Mon univers » : univers_sticker(Joueur, Type (emoji | card | text), Contenu), pour l'univers actuel.
     (d.tot || []).forEach(t => line("this_or_that(" + atom(Store.playerId(t.player || "joueur")) + ", " + atom(t.id) + ", " + t.answer + ", " + atom(new Date(t.time).toISOString()) + ")."));
     Object.entries(d.univers || {}).forEach(([p, u]) => (u.items || []).forEach(it => line("univers_sticker(" + atom(Store.playerId(p)) + ", " + (it.card ? "card, " + atom(it.card) : it.text ? "text, " + atom(it.text) : "emoji, " + atom(it.e)) + ").")));
+    // BabyCyber (js/babycyber.js) : babycyber_choice(Joueur, Partie, Scène, Manche, real | fake | ask | sniff, Indice, Date) ;
+    // babycyber_end(Joueur, Partie, Erreurs, Demandes à un grand).
+    (d.babycyber || []).forEach(b => {
+      const P = atom(Store.playerId(b.player || "joueur"));
+      if (b.kind === "end") line("babycyber_end(" + P + ", " + atom(b.game) + ", " + b.wrongs + ", " + b.asks + ").");
+      else line("babycyber_choice(" + P + ", " + atom(b.game) + ", " + b.scene + ", " + b.round + ", " + b.choice + ", " + (b.clue || "none") + ", " + atom(new Date(b.time).toISOString()) + ").");
+    });
     // ZeMowg (js/zemowg.js) : zemowg_guess(Joueur, Hypothèse, yes | bit | no, Date) ;
     // zemowg_feedback(Joueur, Fait, agree | disagree | forget, Date) sur la page « Ce que ZeMowg sait de moi ».
     (d.guesses || []).forEach(g => line("zemowg_guess(" + atom(Store.playerId(g.player || "joueur")) + ", " + atom(g.id) + ", " + g.answer + ", " + atom(new Date(g.time).toISOString()) + ")."));

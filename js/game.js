@@ -319,6 +319,8 @@
     GAMES.forEach(g => games.append(menuCard(Object.assign({ image: g.image }, T.games[g.id]), () => { location.hash = g.id; }, "game-card", T.play)));
     games.append(menuCard(Object.assign({ image: "assets/cards/red-2.webp" }, T.menuKiboo), () => window.open("https://mowgai.github.io/Kiboo/", "_blank", "noopener"), "game-card extra", T.menuKiboo.action + " ↗"));
     // Les ateliers créatifs (js/creatif.js) : pas de bonne réponse, seulement des idées.
+    // BabyCyber (js/babycyber.js) : la cybersécurité pour les 4–8 ans, avec ZeMowg.
+    fun.append(menuCard(Object.assign({ image: "zemowg/zemowg.webp" }, window.BABYCYBER[$("lang").value === "en" ? "en" : "fr"].menu), () => { location.hash = "babycyber"; }, "extra", window.BABYCYBER[$("lang").value === "en" ? "en" : "fr"].menu.action));
     fun.append(menuCard(T.menuInvente, () => { location.hash = "invente"; }, "extra", T.menuInvente.action));
     fun.append(menuCard(T.menuIntrus, () => { location.hash = "intrus"; }, "extra", T.menuIntrus.action));
     fun.append(menuCard(T.menuParade, () => Parade.open(T, $("lang").value), "extra", T.menuParade.action));
@@ -342,8 +344,8 @@
     const nextVersion = VERSIONS.find(v => v.id === hash);
     const other = GAMES.find(g => g.id === hash);
     const atelier = hash === "invente" || hash === "intrus";
-    const challenge = hash === "kichallenge";
-    if ((nextVersion || other || atelier || challenge || hash === "ego" || hash === "enquete") && !Store.player) { Stats.askPlayer(route); return; }
+    const challenge = hash === "kichallenge", baby = hash === "babycyber";
+    if ((nextVersion || other || atelier || challenge || baby || hash === "ego" || hash === "enquete") && !Store.player) { Stats.askPlayer(route); return; }
     if (version) recordKimind(false);
     version = nextVersion;
     GAMES.forEach(g => { if (g !== other) g.game().leave(); $(g.screen).hidden = g !== other; });
@@ -353,6 +355,8 @@
     $("invente-screen").hidden = hash !== "invente";
     $("intrus-screen").hidden = hash !== "intrus";
     if (atelier) Creatif.start(hash, T);
+    $("babycyber-screen").hidden = !baby;
+    if (baby) BabyCyber.start(T); else BabyCyber.leave();
     $("kichallenge-screen").hidden = !challenge;
     if (challenge) Kichallenge.start(T);
     $("enquete-screen").hidden = hash !== "enquete";
@@ -360,7 +364,7 @@
     $("ego-screen").hidden = hash !== "ego";
     if (hash === "ego") Ego.start(T); else Ego.leave();
     document.body.classList.toggle("on-menu", !hash);
-    $("menu-screen").hidden = !!version || !!other || hash === "stats" || hash === "ego" || hash === "enquete" || atelier || challenge;
+    $("menu-screen").hidden = !!version || !!other || hash === "stats" || hash === "ego" || hash === "enquete" || atelier || challenge || baby;
     $("game-screen").hidden = !version;
     $("game-btns").hidden = !version;
     $("mood-bar").hidden = !version && !other;
@@ -462,6 +466,7 @@
     Chrono.init();
     Repliques.init();
     Kichallenge.init();
+    BabyCyber.init();
     Parcours.init();
     Coach.init();
     window.addEventListener("kiboom-player", renderMenu);
