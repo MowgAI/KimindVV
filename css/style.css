@@ -944,3 +944,52 @@ body.on-menu #btn-home { display: inline-flex; }
 .zm-about { font-weight: 700; color: #7C3AED; }
 /* Visage de ZeMowg : zoom sur sa tête (l'image est en largeur, la tête vers 44 % / 39 %). */
 .zm-face img { object-position: 44% 42%; transform: scale(1.7); transform-origin: 40% 48%; }
+
+/* BabyCyber (js/babycyber.js) : grosses images, peu de texte (lu par ZeMowg). */
+#babycyber-screen { max-width: 900px; margin: 0 auto; }
+.bc-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bc-top h2 { margin: 0; flex: 1 1 auto; }
+.bc-step { font-weight: 800; color: var(--ink-soft); }
+.bc-scene { position: relative; overflow: hidden; border-radius: 26px; margin: 10px 0; min-height: 300px; padding: 16px; background: linear-gradient(#BAE6FD 0 58%, #86EFAC 58% 100%); }
+.bc-photo { position: absolute; top: 12px; left: 12px; background: #fff; padding: 6px 6px 4px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.25); rotate: -4deg; text-align: center; z-index: 2; }
+.bc-photo-lbl { display: block; font-size: 0.8rem; font-weight: 700; color: #1F2937; }
+.bc-img { display: block; background-repeat: no-repeat; mix-blend-mode: multiply; }
+.bc-cands { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 4vw, 40px); padding-top: 70px; flex-wrap: wrap; }
+.bc-cand { position: relative; border: 0; background: none; padding: 8px; cursor: pointer; border-radius: 20px; transition: transform 0.15s; }
+.bc-cand:hover:not(:disabled), .bc-cand:focus-visible { transform: translateY(-6px) scale(1.04); }
+.bc-cand:disabled { cursor: default; }
+.bc-colour .bc-img { filter: hue-rotate(140deg) saturate(1.4); }
+.bc-clue { position: absolute; pointer-events: none; }
+.bc-ears { top: -4%; left: 15%; width: 70%; transform: scale(var(--s, 1)); transform-origin: bottom center; }
+.bc-tail { bottom: 6%; right: -14%; width: calc(45% * var(--s, 1)); }
+.bc-moustache { top: 36%; left: 30%; width: calc(40% * var(--s, 1)); }
+.bc-glasses { top: 22%; left: 22%; width: calc(56% * var(--s, 1)); }
+.bc-mark { position: absolute; top: -6px; right: -6px; background: #DC2626; color: #fff; font-weight: 800; border-radius: 999px; padding: 2px 10px; animation: ego-pop 0.3s; }
+.bc-wolf { position: absolute; inset: 0; width: 100%; height: 100%; animation: bc-unmask 0.6s ease-out both; }
+.bc-unmasked .bc-img, .bc-unmasked .bc-clue { opacity: 0.12; transition: opacity 0.4s; }
+.bc-show-clue .bc-clue { opacity: 1; animation: bc-glow 1s ease-in-out infinite; }
+@keyframes bc-unmask { 0% { transform: translateY(-30px) rotate(-10deg) scale(0.4); opacity: 0; } 70% { transform: translateY(4px) scale(1.08); opacity: 1; } 100% { transform: none; } }
+@keyframes bc-glow { 50% { filter: drop-shadow(0 0 8px #FDE047) drop-shadow(0 0 4px #FDE047); } }
+.bc-happy { animation: bc-jump 0.5s ease-in-out 3; filter: drop-shadow(0 0 12px #FDE047); }
+@keyframes bc-jump { 50% { transform: translateY(-24px); } }
+.bc-fx { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 3; }
+.bc-fx b { font-family: "Luckiest Guy", "Fredoka", sans-serif; font-size: clamp(2.5rem, 9vw, 5rem); color: #FDE047; -webkit-text-stroke: 0.05em #000; paint-order: stroke fill; animation: ego-pop 0.4s; }
+.bc-fx-eat { background: rgba(17,24,39,0.75); }
+.bc-big-wolf { position: absolute; width: 70%; max-width: 360px; animation: bc-gulp 0.7s ease-in both; }
+@keyframes bc-gulp { from { transform: scale(0.3); } to { transform: scale(1.3); } }
+.bc-net { position: absolute; inset: 0; width: 100%; height: 100%; animation: bc-drop 0.5s ease-in both; }
+@keyframes bc-drop { from { transform: translateY(-100%); } to { transform: none; } }
+.bc-fx-slime i { position: absolute; top: 0; width: 8%; height: 0; background: #84CC16; border-radius: 0 0 40px 40px; animation: bc-drip 1.2s ease-in forwards; opacity: 0.9; }
+@keyframes bc-drip { to { height: 70%; } }
+.bc-bubble { font-size: 8rem; animation: bc-float 2.2s ease-in forwards; }
+@keyframes bc-float { from { transform: translateY(60px); } to { transform: translateY(-260px); opacity: 0.3; } }
+.bc-shake { animation: bc-shake 0.15s linear 10; }
+@keyframes bc-shake { 25% { transform: translateX(-6px) rotate(-1deg); } 75% { transform: translateX(6px) rotate(1deg); } }
+.bc-guide { display: flex; gap: 12px; align-items: center; background: var(--panel); border: 3px solid #8A5A3B; border-radius: 22px; padding: 10px 14px; }
+.bc-guide .zm-face, .bc-end .zm-face { width: 64px; height: 64px; }
+.bc-say { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.bc-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+.bc-btns .act { font-size: 1.1rem; padding: 10px 18px; }
+.bc-end { display: flex; gap: 16px; align-items: center; background: var(--panel); border-radius: 24px; padding: 20px; margin: 12px 0; }
+.bc-badge { font-size: 1.6rem; font-weight: 800; margin: 0 0 6px; }
+.bc-lesson { background: #FEF3C7; color: #78350F; border-radius: 14px; padding: 10px 14px; margin: 10px 0 0; }
