@@ -955,8 +955,8 @@ body.on-menu #btn-home { display: inline-flex; }
 .bc-photo-lbl { display: block; font-size: 0.8rem; font-weight: 700; color: #1F2937; }
 .bc-img { display: block; background-repeat: no-repeat; mix-blend-mode: multiply; }
 .bc-cands { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 4vw, 40px); padding-top: 70px; flex-wrap: wrap; }
-.bc-cand { position: relative; border: 0; background: none; padding: 8px; cursor: pointer; border-radius: 20px; transition: transform 0.15s; }
-.bc-cand:hover:not(:disabled), .bc-cand:focus-visible { transform: translateY(-6px) scale(1.04); }
+.bc-cand { position: relative; top: 0; border: 0; background: none; padding: 8px; cursor: pointer; border-radius: 20px; transition: top 0.15s; }
+.bc-cand:hover:not(:disabled), .bc-cand:focus-visible { top: -6px; }
 .bc-cand:disabled { cursor: default; }
 .bc-colour .bc-img { filter: hue-rotate(140deg) saturate(1.4); }
 .bc-clue { position: absolute; pointer-events: none; }
@@ -966,12 +966,12 @@ body.on-menu #btn-home { display: inline-flex; }
 .bc-glasses { top: 22%; left: 22%; width: calc(56% * var(--s, 1)); }
 .bc-mark { position: absolute; top: -6px; right: -6px; background: #DC2626; color: #fff; font-weight: 800; border-radius: 999px; padding: 2px 10px; animation: ego-pop 0.3s; }
 .bc-wolf { position: absolute; inset: 0; width: 100%; height: 100%; animation: bc-unmask 0.6s ease-out both; }
-.bc-unmasked .bc-img, .bc-unmasked .bc-clue { opacity: 0.12; transition: opacity 0.4s; }
+.bc-unmasked .bc-img, .bc-unmasked .bc-clue { visibility: hidden; }
 .bc-show-clue .bc-clue { opacity: 1; animation: bc-glow 1s ease-in-out infinite; }
 @keyframes bc-unmask { 0% { transform: translateY(-30px) rotate(-10deg) scale(0.4); opacity: 0; } 70% { transform: translateY(4px) scale(1.08); opacity: 1; } 100% { transform: none; } }
 @keyframes bc-glow { 50% { filter: drop-shadow(0 0 8px #FDE047) drop-shadow(0 0 4px #FDE047); } }
 .bc-happy { animation: bc-jump 0.5s ease-in-out 3; filter: drop-shadow(0 0 12px #FDE047); }
-@keyframes bc-jump { 50% { transform: translateY(-24px); } }
+@keyframes bc-jump { 50% { margin-bottom: 24px; } }
 .bc-fx { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 3; }
 .bc-fx b { font-family: "Luckiest Guy", "Fredoka", sans-serif; font-size: clamp(2.5rem, 9vw, 5rem); color: #FDE047; -webkit-text-stroke: 0.05em #000; paint-order: stroke fill; animation: ego-pop 0.4s; }
 .bc-fx-eat { background: rgba(17,24,39,0.75); }
@@ -1009,3 +1009,43 @@ body.on-menu #btn-home { display: inline-flex; }
 .bc-part-bottom { clip-path: inset(55% 0 0 0); }
 .bc-shadow { left: 0; bottom: -18px; width: 100%; }
 .bc-colour .bc-img { filter: none; }
+
+/* BabyCyber, la grande balade : le monde défile, l'avatar avance, les rencontres arrivent à droite. */
+.bw-worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+.bw-world { font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border-radius: 22px; border: 3px solid rgba(0,0,0,0.15); color: #1F2937; background: linear-gradient(var(--sky) 0 55%, var(--ground) 55% 100%); }
+.bw-world b { font-size: 1.15rem; background: rgba(255,255,255,0.85); border-radius: 999px; padding: 2px 12px; }
+.bw-world small { background: rgba(255,255,255,0.85); border-radius: 10px; padding: 2px 8px; text-align: center; }
+.bw-world-decor { font-size: 2.4rem; }
+.bw-world:disabled { filter: grayscale(0.9); opacity: 0.6; cursor: default; }
+.bw-game { min-height: 150px; }
+.bw-choose { font-weight: 700; font-size: 1.2rem; text-align: center; }
+.bw-stars { font-size: 1.4rem; font-weight: 800; }
+.bw-stars.bw-plus { animation: bw-plus 0.6s; } .bw-stars.bw-minus { animation: bw-minus 0.6s; }
+@keyframes bw-plus { 50% { transform: scale(1.5); color: #CA8A04; } }
+@keyframes bw-minus { 50% { transform: scale(0.8) rotate(-8deg); color: #DC2626; } }
+.bw-progress { position: relative; height: 12px; background: var(--line); border-radius: 999px; margin: 8px 30px 4px 0; }
+.bw-progress i { position: absolute; inset: 0 auto 0 0; width: 0; background: #F59E0B; border-radius: 999px; transition: width 0.4s; }
+.bw-progress span { position: absolute; right: -28px; top: -8px; }
+.bw-scene { position: relative; overflow: hidden; height: 330px; border-radius: 26px; margin: 8px 0; background: linear-gradient(var(--sky) 0 62%, var(--ground) 62% 100%); }
+.bw-decor { position: absolute; left: 0; top: 0; height: 100%; width: 100%; transition: transform 0.5s ease-out; }
+.bw-decor span { position: absolute; top: 46%; font-size: 3.2rem; }
+.bw-hero { position: absolute; left: 6%; bottom: 8%; display: flex; align-items: flex-end; }
+.bw-dog .zm-face { width: 46px; height: 46px; margin-left: -8px; }
+.bw-walk { animation: bw-walk 0.5s ease-in-out; }
+/* Animations sans transform : un transform isole le dessin et ferait réapparaître le fond blanc des cartes. */
+@keyframes bw-walk { 25% { margin-bottom: 14px; } 75% { margin-bottom: 6px; } }
+.bw-enc { position: absolute; right: 4%; bottom: 8%; }
+.bw-meet { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: bw-in 0.6s ease-out; }
+@keyframes bw-in { from { left: 360px; } to { left: 0; } }
+.bw-meet .bc-talk { max-width: 200px; }
+.bw-char { position: relative; display: block; }
+.bw-obj { font-size: 6rem; line-height: 1; }
+.bw-obj-svg { width: 90px; }
+.bw-treasure { font-size: 7rem; animation: bc-jump 0.6s ease-in-out 3; }
+.bw-meet .bc-wolf { position: absolute; inset: auto 0 0 0; height: 150px; }
+.bw-meet.bc-unmasked .bc-img, .bw-meet.bc-unmasked .bw-obj, .bw-meet.bc-unmasked .bw-obj-svg { visibility: hidden; }
+.bw-sulk { animation: bc-shake 0.2s linear 4; }
+.bw-sulk::after { content: "😢"; position: absolute; top: 40%; right: -10px; font-size: 2.4rem; }
+.bw-actions .act { font-size: 1.05rem; }
+.bw-go { font-size: 1.3rem !important; padding: 12px 26px; }
+@media (max-width: 640px) { .bw-scene { height: 300px; } .bw-decor span { font-size: 2.4rem; } .bw-obj { font-size: 4.5rem; } }
