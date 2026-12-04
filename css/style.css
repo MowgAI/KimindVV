@@ -993,3 +993,19 @@ body.on-menu #btn-home { display: inline-flex; }
 .bc-end { display: flex; gap: 16px; align-items: center; background: var(--panel); border-radius: 24px; padding: 20px; margin: 12px 0; }
 .bc-badge { font-size: 1.6rem; font-weight: 800; margin: 0 0 6px; }
 .bc-lesson { background: #FEF3C7; color: #78350F; border-radius: 14px; padding: 10px 14px; margin: 10px 0 0; }
+
+/* BabyCyber, variantes : bulles des personnages, couleur partielle, gris, miroir, ombre. */
+.bc-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bc-talk { font: inherit; font-size: 0.9rem; font-weight: 700; max-width: 190px; background: #fff; color: #1F2937; border: 2px solid #CBD5E1; border-radius: 16px; padding: 6px 10px; cursor: pointer; position: relative; }
+.bc-talk::after { content: ""; position: absolute; bottom: -9px; left: 50%; translate: -50% 0; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.bc-talk.on { border-color: #8A5A3B; box-shadow: 0 0 0 3px #FDE68A; }
+.bc-talk.bc-show-clue { border-color: #DC2626; animation: bc-glow 1s ease-in-out infinite; }
+.bc-cands { padding-top: 60px; }
+.bc-hue { filter: hue-rotate(140deg) saturate(1.4); }
+.bc-grey { filter: grayscale(1) contrast(1.1); }
+.bc-mirror { transform: scaleX(-1); }
+.bc-part { position: absolute; top: 8px; left: 8px; filter: hue-rotate(150deg) saturate(1.5); }
+.bc-part-top { clip-path: inset(0 0 55% 0); }
+.bc-part-bottom { clip-path: inset(55% 0 0 0); }
+.bc-shadow { left: 0; bottom: -18px; width: 100%; }
+.bc-colour .bc-img { filter: none; }

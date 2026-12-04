@@ -1,27 +1,36 @@
 /* BabyCyber : la cybersécurité pour les 4–8 ans, avec ZeMowg comme guide. Textes dans lang/babycyber.js.
    Première scène : « Le faux ami ». Un ami (un personnage des cartes, sans le cadre de la carte)
-   appelle l'enfant ; plusieurs « amis » se présentent, et un ou deux sont le Loup Masqué déguisé,
-   avec un indice (queue ou oreilles de loup, fausse moustache, lunettes noires, mauvaise couleur).
+   appelle l'enfant ; plusieurs « amis » se présentent et disent qui ils sont (bulle lue à voix haute),
+   et un ou plusieurs sont le Loup Masqué déguisé. Les indices changent à chaque partie (plus de 20
+   variantes, placées au hasard, de plus en plus fines) :
+   - le déguisement : moustache, oreilles, queue, pattes, truffe, crocs, masque, lunettes, fermeture
+     éclair du costume, ombre de loup, griffes ;
+   - l'apparence : mauvaise couleur (tout, la tête ou le bas), tout gris, à l'envers comme dans un miroir ;
+   - ce qu'il dit : un faux nom (inventé, ou presque le bon), une demande de secret (mot de passe,
+     adresse, photo, « sans le dire à tes parents »), ou il insiste trop (« le VRAI, promis juré ! »).
    - Le vrai : il saute de joie, ZeMowg aboie, et on démasque les faux.
    - Un faux : conséquence comique tirée au hasard (avalé, filet, bave, chatouilles, bulle), puis
      ZeMowg explique l'indice et « on rembobine » : l'erreur n'est jamais une faute.
    - « Je demande à un grand » est toujours une bonne réponse ; « ZeMowg, renifle ! » est une aide
      (au choix de l'enfant) : ZeMowg grogne devant un faux.
-   Tout est lu à voix haute par ZeMowg (bouton pour le faire taire). Rien n'est demandé à l'enfant
-   sur lui-même (pas de vrai prénom) : le jeu ne fait pas ce qu'il apprend à éviter.
-   Données : Store.data.babycyber. Export : babycyber_choice/7, babycyber_end/4. */
+   Rien n'est demandé à l'enfant sur lui-même (pas de vrai prénom) : le jeu ne fait pas ce qu'il
+   apprend à éviter. Données : Store.data.babycyber. Export : babycyber_choice/7, babycyber_end/4. */
 const BabyCyber = (() => {
   "use strict";
+  // Les indices, du plus visible au plus fin. Chaque partie en tire de nouveaux (jamais deux fois le même).
+  const TIERS = {
+    easy: ["moustache", "ears", "tail", "mask", "glasses", "ask", "fakename", "paws"],
+    medium: ["nose", "fangs", "zipper", "shadow", "grey", "boast", "colour", "claws"],
+    hard: ["mirror", "colourTop", "colourBottom", "nearname", "smallears", "smalltail"],
+  };
+  // Six manches : nombre de personnages et difficulté des indices.
   const ROUNDS = [
-    { n: 2, clues: ["moustache"], size: 1.2 },
-    { n: 2, clues: ["ears"], size: 1.1 },
-    { n: 3, clues: ["glasses", "tail"], size: 1 },
-    { n: 3, clues: ["colour", "ears"], size: 0.9 },
-    { n: 3, clues: ["tail", "colour"], size: 0.75 },
+    { n: 2, tier: "easy", size: 1.15 }, { n: 2, tier: "easy", size: 1.1 }, { n: 3, tier: "medium", size: 1 },
+    { n: 3, tier: "medium", size: 0.95 }, { n: 3, tier: "hard", size: 0.9 }, { n: 3, tier: "hard", size: 0.85 },
   ];
   const OOPS = ["eat", "net", "slime", "tickle", "bubble"];
   const VOICE_KEY = "kimind-babycyber-voice";
-  let T = null, box = null, game = null, voice = true;
+  let T = null, box = null, game = null, voice = true, talk = 0;
   try { voice = localStorage.getItem(VOICE_KEY) !== "0"; } catch (e) { /* stockage indisponible */ }
   const $ = id => document.getElementById(id);
   const lang = () => (document.documentElement.lang === "en" ? "en" : "fr");
@@ -29,6 +38,8 @@ const BabyCyber = (() => {
   const S = () => B().scenes.faux_ami;
   const pick = l => l[Math.floor(Math.random() * l.length)];
   const shuffle = l => l.slice().sort(() => Math.random() - 0.5);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const log = () => Store.data.babycyber || (Store.data.babycyber = []);
   const KEYS = ["blue", "green", "red", "yellow"].flatMap(c => Array.from({ length: 10 }, (_, i) => c + "-" + (i + 1)));
   function charName(key) {
@@ -36,21 +47,44 @@ const BabyCyber = (() => {
     const g = (m[lang()] || m.fr || {}).gentil || {};
     return g[key] ? g[key].n[0] : key;
   }
+  // Un nom presque juste : une lettre changée, doublée ou en moins (Carotte → Carota, Karotte…).
+  function nearName(n) {
+    const i = 1 + Math.floor(Math.random() * Math.max(1, n.length - 2)), ch = n[i];
+    const swap = { a: "o", o: "a", e: "a", i: "y", u: "ou", t: "d", d: "t", c: "k", k: "c", s: "z", r: "l", l: "r", n: "m", m: "n", b: "p", p: "b" };
+    const way = Math.floor(Math.random() * 3);
+    if (way === 0 && swap[ch.toLowerCase()]) return n.slice(0, i) + swap[ch.toLowerCase()] + n.slice(i + 1);
+    if (way === 1) return n.slice(0, i) + ch + n.slice(i);
+    return n.length > 4 ? n.slice(0, i) + n.slice(i + 1) : n + "a";
+  }
 
   /* ---------- Les dessins ---------- */
   // Un personnage des cartes, sans le cadre : on ne garde que le dessin (recadrage comme dans les ateliers).
-  function charHTML(key, w) {
+  function charHTML(key, w, extra = "") {
     const fw = w / 0.72, fh = fw * 220 / 145, h = fh * 0.515;
-    return `<span class="bc-img" style="width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background-image:url(assets/cards/${key}.webp);background-size:${fw.toFixed(1)}px ${fh.toFixed(1)}px;background-position:${(-0.14 * fw).toFixed(1)}px ${(-0.17 * fh).toFixed(1)}px"></span>`;
+    return `<span class="bc-img ${extra}" style="width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;background-image:url(assets/cards/${key}.webp);background-size:${fw.toFixed(1)}px ${fh.toFixed(1)}px;background-position:${(-0.14 * fw).toFixed(1)}px ${(-0.17 * fh).toFixed(1)}px"></span>`;
   }
-  // Les indices du déguisement (dessinés ici).
-  const CLUE = {
-    ears: `<svg class="bc-clue bc-ears" viewBox="0 0 100 30"><polygon points="12,30 22,0 34,30" fill="#6B7280" stroke="#374151" stroke-width="2"/><polygon points="66,30 78,0 88,30" fill="#6B7280" stroke="#374151" stroke-width="2"/><polygon points="18,28 22,10 28,28" fill="#F9A8D4"/><polygon points="72,28 78,10 82,28" fill="#F9A8D4"/></svg>`,
-    tail: `<svg class="bc-clue bc-tail" viewBox="0 0 60 40"><path d="M2 30 Q20 38 34 26 Q50 12 58 2 Q48 22 40 30 Q26 42 2 34 Z" fill="#6B7280" stroke="#374151" stroke-width="2"/><path d="M50 8 Q54 4 58 2 Q55 8 52 12 Z" fill="#E5E7EB"/></svg>`,
-    moustache: `<svg class="bc-clue bc-moustache" viewBox="0 0 100 30"><path d="M50 12 Q38 2 24 8 Q10 14 2 6 Q6 24 24 24 Q40 24 50 16 Q60 24 76 24 Q94 24 98 6 Q90 14 76 8 Q62 2 50 12 Z" fill="#1F2937"/></svg>`,
-    glasses: `<svg class="bc-clue bc-glasses" viewBox="0 0 100 30"><rect x="4" y="6" width="38" height="20" rx="8" fill="#111827"/><rect x="58" y="6" width="38" height="20" rx="8" fill="#111827"/><rect x="40" y="12" width="20" height="4" fill="#111827"/><rect x="10" y="9" width="10" height="4" rx="2" fill="#4B5563"/><rect x="64" y="9" width="10" height="4" rx="2" fill="#4B5563"/></svg>`,
-    colour: "",
+  const G = "#6B7280", D = "#374151";
+  // Les déguisements (dessinés ici) ; p : position tirée au hasard (en %), pour qu'ils ne soient jamais au même endroit.
+  const DRAW = {
+    ears: (p, s) => `<svg class="bc-clue" style="top:${p.y - 6}%;left:${p.x - 22}%;width:${44 * s}%" viewBox="0 0 100 30"><polygon points="8,30 20,0 34,30" fill="${G}" stroke="${D}" stroke-width="2"/><polygon points="66,30 80,0 92,30" fill="${G}" stroke="${D}" stroke-width="2"/><polygon points="15,28 20,10 27,28" fill="#F9A8D4"/><polygon points="73,28 80,10 85,28" fill="#F9A8D4"/></svg>`,
+    smallears: (p, s) => DRAW.ears(p, s * 0.55),
+    tail: (p, s) => `<svg class="bc-clue" style="top:${p.y + 30}%;${p.side}:-16%;width:${40 * s}%;${p.side === "left" ? "transform:scaleX(-1)" : ""}" viewBox="0 0 60 40"><path d="M2 30 Q20 38 34 26 Q50 12 58 2 Q48 22 40 30 Q26 42 2 34 Z" fill="${G}" stroke="${D}" stroke-width="2"/><path d="M50 8 Q54 4 58 2 Q55 8 52 12 Z" fill="#E5E7EB"/></svg>`,
+    smalltail: (p, s) => DRAW.tail(p, s * 0.55),
+    moustache: (p, s) => `<svg class="bc-clue" style="top:${p.y + 14}%;left:${p.x - 20}%;width:${40 * s}%" viewBox="0 0 100 30"><path d="M50 12 Q38 2 24 8 Q10 14 2 6 Q6 24 24 24 Q40 24 50 16 Q60 24 76 24 Q94 24 98 6 Q90 14 76 8 Q62 2 50 12 Z" fill="#1F2937"/></svg>`,
+    glasses: (p, s) => `<svg class="bc-clue" style="top:${p.y + 2}%;left:${p.x - 28}%;width:${56 * s}%" viewBox="0 0 100 30"><rect x="4" y="6" width="38" height="20" rx="8" fill="#111827"/><rect x="58" y="6" width="38" height="20" rx="8" fill="#111827"/><rect x="40" y="12" width="20" height="4" fill="#111827"/><rect x="10" y="9" width="10" height="4" rx="2" fill="#4B5563"/><rect x="64" y="9" width="10" height="4" rx="2" fill="#4B5563"/></svg>`,
+    mask: (p, s) => `<svg class="bc-clue" style="top:${p.y}%;left:${p.x - 32}%;width:${64 * s}%" viewBox="0 0 100 26"><path d="M2 8 Q50 -4 98 8 L94 22 Q72 26 56 16 Q50 12 44 16 Q28 26 6 22 Z" fill="#111827"/><ellipse cx="28" cy="13" rx="9" ry="5" fill="#FDE047"/><ellipse cx="72" cy="13" rx="9" ry="5" fill="#FDE047"/></svg>`,
+    nose: (p, s) => `<svg class="bc-clue" style="top:${p.y + 12}%;left:${p.x - 11}%;width:${22 * s}%" viewBox="0 0 40 30"><path d="M4 6 Q20 -4 36 6 Q30 26 20 28 Q10 26 4 6 Z" fill="#111827"/><ellipse cx="14" cy="9" rx="5" ry="3" fill="#6B7280"/></svg>`,
+    fangs: (p, s) => `<svg class="bc-clue" style="top:${p.y + 22}%;left:${p.x - 12}%;width:${24 * s}%" viewBox="0 0 40 24"><polygon points="4,0 12,0 8,22" fill="#fff" stroke="${D}" stroke-width="1.5"/><polygon points="28,0 36,0 32,22" fill="#fff" stroke="${D}" stroke-width="1.5"/></svg>`,
+    paws: (p, s) => `<svg class="bc-clue" style="bottom:-4%;left:${p.x - 34}%;width:${68 * s}%" viewBox="0 0 100 26"><g fill="${G}" stroke="${D}" stroke-width="2"><ellipse cx="20" cy="16" rx="18" ry="9"/><ellipse cx="80" cy="16" rx="18" ry="9"/></g><g fill="#fff"><circle cx="9" cy="11" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="25" cy="8" r="2"/><circle cx="71" cy="8" r="2"/><circle cx="79" cy="8" r="2"/><circle cx="88" cy="11" r="2"/></g></svg>`,
+    claws: (p, s) => `<svg class="bc-clue" style="top:${p.y + 40}%;${p.side}:-6%;width:${22 * s}%" viewBox="0 0 30 20"><g fill="#fff" stroke="${D}" stroke-width="1.5"><path d="M2 2 Q8 10 6 18"/><path d="M12 2 Q18 10 16 18"/><path d="M22 2 Q28 10 26 18"/></g></svg>`,
+    zipper: (p, s) => `<svg class="bc-clue" style="top:${p.y + 10}%;left:${p.x - 4}%;height:${60 * s}%" viewBox="0 0 12 100"><rect x="5" y="0" width="2" height="100" fill="#9CA3AF"/>${Array.from({ length: 12 }, (_, i) => `<rect x="${i % 2 ? 6 : 2}" y="${i * 8 + 2}" width="4" height="3" fill="#D1D5DB"/>`).join("")}<rect x="1" y="78" width="10" height="14" rx="3" fill="#F59E0B" stroke="${D}"/></svg>`,
+    shadow: () => `<svg class="bc-clue bc-shadow" viewBox="0 0 120 40"><path d="M10 34 Q30 20 50 26 L56 6 L64 22 L70 6 L74 26 Q100 22 112 34 Z" fill="rgba(17,24,39,0.45)"/></svg>`,
   };
+  // Ce que change l'apparence (classe sur le dessin).
+  const LOOK = { colour: "bc-hue", grey: "bc-grey", mirror: "bc-mirror" };
+  // Ce qu'il dit (bulle) : nom inventé, nom presque juste, demande de secret, il insiste trop.
+  const SPEECH = ["fakename", "nearname", "ask", "boast"];
+
   // Le Loup Masqué (le méchant, dessiné ici ; à remplacer par une image si l'auteure en trouve une).
   const WOLF = `<svg class="bc-wolf" viewBox="0 0 120 140" aria-hidden="true">
     <ellipse cx="60" cy="128" rx="36" ry="14" fill="#4B5563"/>
@@ -66,11 +100,13 @@ const BabyCyber = (() => {
 
   /* ---------- La voix de ZeMowg et son aboiement ---------- */
   const pronounce = t => (lang() === "fr" ? t.replace(/ZeMowg/g, "Zemoug") : t.replace(/ZeMowg/g, "Zeh-moog")).replace(/\p{Extended_Pictographic}|‍|️/gu, "");
+  const speak = (text, opts = {}) => (voice && typeof Voice !== "undefined" ? Voice.speak(pronounce(text), Object.assign({ lang: lang(), gender: "m" }, opts)) : Promise.resolve(false));
   // Écrit le texte dans la bulle de ZeMowg et le lit (spoken : un texte lu plus long que celui écrit).
   function say(text, spoken) {
+    talk++;
     const b = box && box.querySelector(".bc-say");
     if (b) b.textContent = text;
-    if (voice && typeof Voice !== "undefined") Voice.speak(pronounce(spoken || text), { lang: lang(), gender: "m" });
+    return speak(spoken || text);
   }
   let ac = null;
   function bark(grr) {
@@ -98,32 +134,67 @@ const BabyCyber = (() => {
 
   /* ---------- Une partie ---------- */
   function newGame() {
-    game = { id: "bc_" + Date.now().toString(36), i: 0, wrongs: 0, asks: 0, sniffs: 0, used: [] };
+    game = { id: "bc_" + Date.now().toString(36), i: 0, wrongs: 0, asks: 0, sniffs: 0, used: [], clues: [] };
     newRound();
+  }
+  // Un indice de cette difficulté, pas encore vu dans la partie (et un seul indice « qui parle » par manche).
+  function drawClue(tier, taken) {
+    const talks = taken.some(c => SPEECH.includes(c));
+    let pool = TIERS[tier].filter(c => !game.clues.includes(c) && !taken.includes(c) && !(talks && SPEECH.includes(c)));
+    if (!pool.length) pool = TIERS[tier].filter(c => !taken.includes(c) && !(talks && SPEECH.includes(c)));
+    const c = pick(pool);
+    game.clues.push(c);
+    return c;
   }
   function newRound() {
     const cfg = ROUNDS[game.i];
     const friend = pick(KEYS.filter(k => !game.used.includes(k)));
     game.used.push(friend);
-    const fakes = cfg.clues.slice(0, cfg.n - 1).map(c => ({ fake: true, clue: c }));
-    game.round = { cfg, friend, cands: shuffle([{ fake: false }].concat(fakes)), done: false, sniffed: [], tries: 0 };
+    const name = charName(friend), taken = [];
+    const fakes = Array.from({ length: cfg.n - 1 }, () => {
+      const clue = drawClue(cfg.tier, taken);
+      taken.push(clue);
+      return { fake: true, clue, pos: { x: rnd(42, 58), y: rnd(-2, 10), side: Math.random() < 0.5 ? "left" : "right" } };
+    });
+    // Ce que dit chacun : le vrai dit son nom ; un faux dit son nom… sauf si son indice est dans ce qu'il dit.
+    const all = [{ fake: false }].concat(fakes).map(c => {
+      const s = S().speech;
+      if (c.clue === "fakename") c.fakeName = pick(s.sillyNames);
+      if (c.clue === "nearname") c.fakeName = nearName(name);
+      c.line = c.clue === "fakename" || c.clue === "nearname" ? pick(s.hello).split("{name}").join(c.fakeName)
+        : c.clue === "ask" ? pick(s.ask).split("{name}").join(name)
+        : c.clue === "boast" ? pick(s.boast).split("{name}").join(name)
+        : pick(s.hello).split("{name}").join(name);
+      return c;
+    });
+    game.round = { cfg, friend, cands: shuffle(all), done: false, sniffed: [], tries: 0 };
     render(true);
   }
 
+  function candHTML(c, k, friend, w, size) {
+    const look = c.fake && LOOK[c.clue] ? LOOK[c.clue] : "";
+    const part = c.fake && (c.clue === "colourTop" || c.clue === "colourBottom")
+      ? charHTML(friend, w, "bc-part " + (c.clue === "colourTop" ? "bc-part-top" : "bc-part-bottom")) : "";
+    const drawn = c.fake && DRAW[c.clue] ? DRAW[c.clue](c.pos, size) : "";
+    return `<div class="bc-slot"><button type="button" class="bc-talk" data-t="${k}" aria-label="🔊">${esc(c.line)}</button>
+      <button type="button" class="bc-cand" data-k="${k}">${charHTML(friend, w, look)}${part}${drawn}<span class="bc-mark" hidden></span></button></div>`;
+  }
+
   function render(first) {
-    const r = game.round, name = charName(r.friend), w = Math.round(150 * Math.min(1.15, Math.max(0.75, r.cfg.size)));
+    const r = game.round, name = charName(r.friend), w = Math.round(140 * r.cfg.size);
     box.innerHTML = `
       <div class="bc-top"><h2>🛡️ ${B().title} · ${S().name}</h2><span class="bc-step">${game.i + 1} / ${ROUNDS.length}</span>
         <button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button></div>
       <div class="bc-scene">
         <div class="bc-photo"><span class="bc-photo-lbl">📸 ${esc(name)}</span>${charHTML(r.friend, 70)}</div>
-        <div class="bc-cands">${r.cands.map((c, k) => `<button type="button" class="bc-cand${c.fake && c.clue === "colour" ? " bc-colour" : ""}" data-k="${k}" style="--s:${r.cfg.size}">
-          ${charHTML(r.friend, w)}${c.fake ? CLUE[c.clue] : ""}<span class="bc-mark" hidden></span></button>`).join("")}</div>
+        <div class="bc-cands">${r.cands.map((c, k) => candHTML(c, k, r.friend, w, r.cfg.size)).join("")}</div>
         <div class="bc-fx" hidden></div>
       </div>
       <div class="bc-guide">${zmFace()}<p class="bc-say"></p></div>
       <p class="bc-btns"><button class="act" type="button" data-b="ask">${B().ask}</button><button class="act ghost" type="button" data-b="sniff">${B().sniff}</button></p>`;
     box.querySelectorAll(".bc-cand").forEach(b => { b.onclick = () => choose(+b.dataset.k); });
+    // Toucher la bulle : on réentend ce que dit le personnage (toucher le personnage, c'est le choisir).
+    box.querySelectorAll(".bc-talk").forEach(b => { b.onclick = () => { talk++; speak(r.cands[+b.dataset.t].line, { gender: "f" }); }; });
     box.querySelector("[data-b=ask]").onclick = ask;
     box.querySelector("[data-b=sniff]").onclick = sniff;
     box.querySelector("[data-b=voice]").onclick = () => {
@@ -133,15 +204,26 @@ const BabyCyber = (() => {
       box.querySelector("[data-b=voice]").textContent = voice ? B().voiceOn : B().voiceOff;
     };
     const call = (r.cands.length > 2 ? S().callMany : S().call).split("{name}").join(name);
-    say(first && game.i === 0 && !r.tries ? S().intro + " " + call : call);
+    // ZeMowg parle, puis chaque personnage dit sa phrase (sa bulle s'allume pendant ce temps).
+    const me = say(first && game.i === 0 && !r.tries ? S().intro + " " + call : call).then(async () => {
+      const id = talk;
+      for (let k = 0; k < r.cands.length; k++) {
+        if (talk !== id || game.round !== r || r.done) return;
+        const bub = box.querySelector(`.bc-talk[data-t="${k}"]`);
+        if (bub) bub.classList.add("on");
+        await speak(r.cands[k].line, { gender: "f" });
+        if (bub) bub.classList.remove("on");
+      }
+    });
+    return me;
   }
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   function record(choice, clue) {
     const r = game.round;
     log().push({ player: Store.player, game: game.id, scene: "faux_ami", round: game.i + 1, n: r.cands.length, choice, clue: clue || null, sniffed: r.sniffed.length > 0, time: Date.now() });
     Store.save();
   }
+  const clueText = c => S().clueSaid[c.clue].split("{fake}").join(c.fakeName || "");
 
   // Démasquer : le déguisement tombe, le Loup Masqué apparaît.
   function unmask(k, quiet) {
@@ -156,7 +238,8 @@ const BabyCyber = (() => {
     p.innerHTML = `<button class="act" type="button" data-b="go">${label}</button>`;
     p.querySelector("[data-b=go]").onclick = fn;
   }
-  function lock() { game.round.done = true; box.querySelectorAll(".bc-cand").forEach(b => { b.disabled = true; }); }
+  function lock() { game.round.done = true; talk++; box.querySelectorAll(".bc-cand").forEach(b => { b.disabled = true; }); }
+  const nextLabel = () => (game.i + 1 < ROUNDS.length ? B().next : "🏁 " + B().next);
 
   function choose(k) {
     const r = game.round;
@@ -170,8 +253,8 @@ const BabyCyber = (() => {
       if (typeof Sound !== "undefined") Sound.sfx("ok");
       const firstFake = r.cands.find(x => x.fake);
       r.cands.forEach((x, j) => { if (x.fake) setTimeout(() => unmask(j), 700); });
-      say(pick(S().good).split("{name}").join(charName(r.friend)) + (firstFake ? " " + S().clueSaid[firstFake.clue] : ""));
-      return endButtons(game.i + 1 < ROUNDS.length ? B().next : "🏁 " + B().next, next);
+      say(pick(S().good).split("{name}").join(charName(r.friend)) + (firstFake ? " " + clueText(firstFake) : ""));
+      return endButtons(nextLabel(), next);
     }
     // Un faux : le déguisement tombe, puis une conséquence comique, puis on rembobine.
     lock();
@@ -192,9 +275,11 @@ const BabyCyber = (() => {
       say(S().oops[kind]);
     }, 650);
     setTimeout(() => {
-      say(S().explain.replace("{clue}", S().clueSaid[c.clue]));
-      // On montre l'indice, puis on rembobine (même manche, les candidats mélangés).
+      say(S().explain.replace("{clue}", clueText(c)));
+      // On montre l'indice, puis on rembobine (même manche, les personnages mélangés).
       box.querySelector(`.bc-cand[data-k="${k}"]`).classList.add("bc-show-clue");
+      const bub = box.querySelector(`.bc-talk[data-t="${k}"]`);
+      if (bub && SPEECH.includes(c.clue)) bub.classList.add("bc-show-clue");
       endButtons(B().rewind, () => {
         r.cands = shuffle(r.cands);
         r.done = false;
@@ -212,7 +297,7 @@ const BabyCyber = (() => {
     game.asks++;
     r.cands.forEach((x, j) => { if (x.fake) unmask(j, true); else box.querySelector(`.bc-cand[data-k="${j}"]`).classList.add("bc-happy"); });
     say(S().askGood);
-    endButtons(game.i + 1 < ROUNDS.length ? B().next : "🏁 " + B().next, next);
+    endButtons(nextLabel(), next);
   }
 
   function sniff() {
@@ -246,7 +331,7 @@ const BabyCyber = (() => {
   }
 
   function start(t) { T = t; newGame(); }
-  function leave() { if ("speechSynthesis" in window && box && !box.hidden) speechSynthesis.cancel(); }
+  function leave() { talk++; if ("speechSynthesis" in window && box && !box.hidden) speechSynthesis.cancel(); }
   function texts(t) { T = t; }
   function init() { box = $("babycyber-screen"); }
   return { init, texts, start, leave };
