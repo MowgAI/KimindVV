@@ -35,9 +35,12 @@ const Voice = (() => {
   // Lit le texte ; options : lang (fr, en), gender (m, f), pitch ({ match, other } pour
   // remplacer la hauteur par défaut), rate (vitesse, multiplie la vitesse normale). La promesse est tenue à la fin de la lecture (false si
   // rien n'est lu : pas de voix dans la langue sur l'appareil).
-  function speak(text, { lang = "fr", gender = "m", pitch = null, rate = 1 } = {}) {
+  // name : le nom exact d'une voix choisie par l'enfant (menu « Voix de ZeMowg ») ; si elle n'existe
+  // pas sur cet appareil, on choisit comme d'habitude.
+  function speak(text, { lang = "fr", gender = "m", pitch = null, rate = 1, name = "" } = {}) {
     if (!ok || !text) return Promise.resolve(false);
-    const p = pick(lang, gender);
+    const named = name ? speechSynthesis.getVoices().find(v => v.name === name) : null;
+    const p = named ? { voice: named, match: true } : pick(lang, gender);
     if (!p) return Promise.resolve(false);
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -52,5 +55,12 @@ const Voice = (() => {
   }
   const stop = () => { if (ok) speechSynthesis.cancel(); };
 
-  return { speak, stop, ok };
+  // Les voix de la langue installées sur l'appareil, les plus naturelles en premier (pour un menu).
+  function voices(lang) {
+    if (!ok) return [];
+    const fine = v => /natural|online|premium|enhanced|amélior|neural|siri|google/i.test(v.name);
+    return speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace("_", "-").startsWith(lang)).sort((a, b) => fine(b) - fine(a));
+  }
+
+  return { speak, stop, ok, voices };
 })();

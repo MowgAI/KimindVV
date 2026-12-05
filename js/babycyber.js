@@ -70,7 +70,12 @@ const BabyCyber = (() => {
   /* ---------- La voix de ZeMowg, ses aboiements, les bruits ---------- */
   // ZeMowg se prononce « Zemog » (choix de l'auteure).
   const pronounce = t => t.replace(/ZeMowg/g, "Zemog").replace(/\p{Extended_Pictographic}|‍|️/gu, "");
-  const speak = (text, opts = {}) => (voice && typeof Voice !== "undefined" ? Voice.speak(pronounce(text), Object.assign({ lang: lang(), gender: "m" }, opts)) : Promise.resolve(false));
+  // La voix de ZeMowg : la même que sur sa page (zemowg/index.html) : un peu plus grave et posée, et
+  // la voix choisie dans le menu « Voix de ZeMowg » (même mémoire que sa page : même site).
+  const ZKEY = "kiboo.zemowg.voice.";
+  const zVoice = () => { try { return localStorage.getItem(ZKEY + lang()) || ""; } catch (e) { return ""; } };
+  const ZEMOWG = () => ({ gender: "m", name: zVoice(), rate: lang() === "fr" ? 0.78 : 0.86, pitch: { match: 0.95, other: 0.85 } });
+  const speak = (text, opts = {}) => (voice && typeof Voice !== "undefined" ? Voice.speak(pronounce(text), Object.assign({ lang: lang() }, opts.gender ? opts : ZEMOWG())) : Promise.resolve(false));
   // Écrit le texte dans la bulle de ZeMowg et le lit (spoken : un texte lu plus long que celui écrit).
   // ZeMowg ne dit pas « +1 étoile » ni « −1 étoile » (choix de l'auteure) : le compteur d'étoiles le montre.
   const noStars = s => String(s).replace(/\s*[+−-]\s?1\s*⭐/g, "").trim();
@@ -84,11 +89,22 @@ const BabyCyber = (() => {
   const growl = () => { if (sounds) A.growl(); };
   const scare = v => { if (sounds) A.scare(v); };
   // Les boutons du haut : faire taire ZeMowg, couper les bruits.
-  // quit : un bouton « ← Retour » pour quitter la partie en cours.
-  const topBtns = quit => `${quit ? `<button class="act ghost" type="button" data-b="quit">${B().back}</button>` : ""}<button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button><button class="act ghost" type="button" data-b="sounds">${sounds ? B().ambOn : B().ambOff}</button>`;
+  // quit : un bouton « ← Retour » pour quitter la partie en cours. Le menu des voix : sur l'accueil seulement.
+  const voiceMenu = () => {
+    const list = typeof Voice !== "undefined" ? Voice.voices(lang()) : [], cur = zVoice();
+    if (!list.length) return "";
+    return `<label class="bc-voices">🎙️ <select data-b="vmenu" aria-label="${esc(B().voicePick)}"><option value="">${B().voiceAuto}</option>${list.map(v => `<option value="${esc(v.name)}"${v.name === cur ? " selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label>`;
+  };
+  const topBtns = (quit, menu) => `${quit ? `<button class="act ghost" type="button" data-b="quit">${B().back}</button>` : ""}<button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button><button class="act ghost" type="button" data-b="sounds">${sounds ? B().ambOn : B().ambOff}</button>${menu ? voiceMenu() : ""}`;
   function wireTop(onQuit) {
     const v = box.querySelector("[data-b=voice]"), s = box.querySelector("[data-b=sounds]"), q = box.querySelector("[data-b=quit]");
     if (q && onQuit) q.onclick = () => { talk++; if ("speechSynthesis" in window) speechSynthesis.cancel(); onQuit(); };
+    const vm = box.querySelector("[data-b=vmenu]");
+    if (vm) vm.onchange = () => {
+      try { localStorage.setItem(ZKEY + lang(), vm.value); } catch (e) { /* idem */ }
+      talk++;
+      speak(B().voiceTest);                      // pour entendre tout de suite la voix choisie
+    };
     if (v) v.onclick = () => {
       voice = !voice;
       try { localStorage.setItem(VOICE_KEY, voice ? "1" : "0"); } catch (e) { /* idem */ }
@@ -511,7 +527,7 @@ const BabyCyber = (() => {
   function hub() {
     walk = null; game = null; stopAuto(); A.stopAmbient();
     const h = myHero();
-    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${B().title}</h2>${topBtns()}</div>
+    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${B().title}</h2>${topBtns(false, true)}</div>
       <div class="bc-end">${zmFace()}<p class="bc-say"></p></div>
       <div class="bw-worlds">
         <button type="button" class="bw-world bw-game" data-g="faux_ami" style="--sky:#BAE6FD;--ground:#D9F99D"><span class="bw-world-decor">🕵️ ${A.villainSVG("vampire", "bw-mini")}</span><b>${S().name}</b><small>${lang() === "fr" ? "Trouve le vrai ami !" : "Find the real friend!"}</small></button>

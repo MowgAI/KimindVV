@@ -1104,3 +1104,7 @@ body.on-menu #btn-home { display: inline-flex; }
 .bw-fly-star.down { color: #DC2626; animation-name: bw-star-down; }
 @keyframes bw-star-up { to { top: -40px; opacity: 0; } }
 @keyframes bw-star-down { to { top: 36px; opacity: 0; } }
+
+/* BabyCyber : le menu « Voix de ZeMowg » (voix installées sur l'appareil). */
+.bc-voices { display: inline-flex; align-items: center; gap: 4px; }
+.bc-voices select { font: inherit; max-width: 220px; padding: 6px 8px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); }

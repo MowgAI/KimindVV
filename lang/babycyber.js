@@ -14,6 +14,7 @@ window.BABYCYBER = {
     hub: "Choisis un jeu, et joue avec ZeMowg !",
     voiceOn: "🔊 ZeMowg parle", voiceOff: "🔇 ZeMowg se tait",
     ambOn: "🐦 Sons", ambOff: "🔕 Sons",
+    voicePick: "Voix de ZeMowg", voiceAuto: "Voix automatique", voiceTest: "Coucou, c'est ZeMowg ! Tu aimes ma voix ?",
     ask: "🧑‍🧒 Je demande à un grand", sniff: "🐾 ZeMowg, renifle !", next: "Suivant ▶", again: "🔁 Rejouer", back: "← Retour", rewind: "⏪ On rembobine",
     // Les méchants (tous dessinés à part ; chacun son bruit qui fait peur… pour rire).
     villains: {
@@ -118,6 +119,7 @@ window.BABYCYBER = {
     hub: "Choose a game, and play with ZeMowg!",
     voiceOn: "🔊 ZeMowg talks", voiceOff: "🔇 ZeMowg is quiet",
     ambOn: "🐦 Sounds", ambOff: "🔕 Sounds",
+    voicePick: "ZeMowg's voice", voiceAuto: "Automatic voice", voiceTest: "Hi, it's ZeMowg! Do you like my voice?",
     ask: "🧑‍🧒 I ask a grown-up", sniff: "🐾 ZeMowg, sniff!", next: "Next ▶", again: "🔁 Play again", back: "← Back", rewind: "⏪ Rewind",
     villains: {
       wolf: { name: "the Masked Wolf", Name: "The Masked Wolf", of: "set by the Masked Wolf" },
