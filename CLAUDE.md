@@ -101,6 +101,9 @@ Même site (mowgai.github.io), donc même localStorage que Kiboo :
 
 ## À rappeler à l'auteur au début de la prochaine session
 
+- Prononciation de ZeMowg à trancher : la page du dépôt MowgAI/ZeMowg dit « Zeu-moug », l'auteure a dit « Zemog » à Claude (KibooM dit « Zemog ») ; mettre la même partout une fois décidé (MowgAI/ZeMowg puis recopier zemowg/, et js/babycyber.js).
+- Questions d'Ego proposées, à valider : prudence, audace, peurs, parler aux inconnus, famille, « devant un écran, je suis… ».
+- Voix : possibilité d'enregistrer les phrases de ZeMowg avec une vraie voix humaine (plutôt qu'un service en ligne, pour que tout reste sur l'appareil).
 - Ajouter des indices, par exemple pour la version la plus difficile (KimMinmaxus, niveau Difficile).
 - Chercher d'autres variantes de Kimind.
 - Récompenses (l'auteure veut en parler ensemble, plus tard) : comme dans Kiboo : par exemple, Play Kiboo bloqué au départ, et des parties de Kiboo débloquées par des succès dans les exercices. À faire seulement quand l'auteur le demande.
