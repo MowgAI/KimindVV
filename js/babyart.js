@@ -244,12 +244,18 @@ const BabyArt = (() => {
       } else AMBIENT.forest(c);
     },
     beach: c => {
-      const t = c.currentTime, d = 3.2, n = noise(c), out = c.createGain(), lp = c.createBiquadFilter();   // une vague
-      lp.type = "lowpass"; lp.frequency.setValueAtTime(300, t); lp.frequency.linearRampToValueAtTime(1200, t + 1.2); lp.frequency.linearRampToValueAtTime(250, t + d);
-      out.gain.setValueAtTime(0.0001, t); out.gain.linearRampToValueAtTime(0.08, t + 1.2); out.gain.linearRampToValueAtTime(0.0001, t + d);
-      n.connect(lp); lp.connect(out); out.connect(c.destination); n.start(t); n.stop(t + d);
-      if (Math.random() < 0.4) {   // une mouette : « kiaa »
-        const t2 = t + 1.5, g = c.createGain(); env(c, g, t2, 0.02, 0.06, 0.45); g.connect(c.destination);
+      // Une longue vague : elle monte doucement (3 s), roule, puis se retire en écume (4 s).
+      const t = c.currentTime, d = 7.5;
+      const roll = noise(c), rollOut = c.createGain(), lp = c.createBiquadFilter();
+      lp.type = "lowpass"; lp.frequency.setValueAtTime(220, t); lp.frequency.linearRampToValueAtTime(900, t + 3); lp.frequency.linearRampToValueAtTime(180, t + d);
+      rollOut.gain.setValueAtTime(0.0001, t); rollOut.gain.linearRampToValueAtTime(0.09, t + 3); rollOut.gain.linearRampToValueAtTime(0.0001, t + d);
+      roll.loop = true; roll.connect(lp); lp.connect(rollOut); rollOut.connect(c.destination); roll.start(t); roll.stop(t + d);
+      const foam = noise(c), foamOut = c.createGain(), hp = c.createBiquadFilter();
+      hp.type = "highpass"; hp.frequency.value = 2500;
+      foamOut.gain.setValueAtTime(0.0001, t); foamOut.gain.linearRampToValueAtTime(0.0001, t + 2.6); foamOut.gain.linearRampToValueAtTime(0.025, t + 3.4); foamOut.gain.linearRampToValueAtTime(0.0001, t + 6.5);
+      foam.loop = true; foam.connect(hp); hp.connect(foamOut); foamOut.connect(c.destination); foam.start(t); foam.stop(t + d);
+      if (Math.random() < 0.25) {   // de temps en temps, une mouette : « kiaa »
+        const t2 = t + 4 + Math.random() * 2, g = c.createGain(); env(c, g, t2, 0.02, 0.06, 0.45); g.connect(c.destination);
         const o = c.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(1300, t2); o.frequency.exponentialRampToValueAtTime(850, t2 + 0.4);
         const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1600; f.Q.value = 4; o.connect(f); f.connect(g); o.start(t2); o.stop(t2 + 0.45);
       }
@@ -260,7 +266,8 @@ const BabyArt = (() => {
       if (Math.random() < 0.6) for (let i = 0; i < 3; i++) { const t2 = t + 0.8 + i * 0.09, g = c.createGain(); env(c, g, t2, 0.005, 0.04, 0.07); g.connect(c.destination); const o = c.createOscillator(); o.type = "square"; o.frequency.value = 1200 + Math.random() * 1400; o.connect(g); o.start(t2); o.stop(t2 + 0.08); }
     },
   };
-  const AMB_EVERY = { forest: [1800, 4200], village: [2500, 5000], beach: [3000, 4500], space: [2800, 3400] };
+  // Des sons espacés (sinon c'est lassant) : quelques secondes de silence entre deux.
+  const AMB_EVERY = { forest: [7000, 13000], village: [9000, 15000], beach: [12000, 18000], space: [9000, 14000] };
   function ambient(world) {
     stopAmbient();
     if (!world || !AMBIENT[world]) return;
@@ -270,7 +277,7 @@ const BabyArt = (() => {
       const [a, b] = AMB_EVERY[world];
       amb = setTimeout(loop, a + Math.random() * (b - a));
     };
-    amb = setTimeout(loop, 600);
+    amb = setTimeout(loop, 1500);
   }
   function stopAmbient() { clearTimeout(amb); amb = null; }
 
