@@ -207,6 +207,11 @@ window.EGO = {
     risk_aversion:     { icon: "🛡️", fr: "Prudence", en: "Caution" },
     individualism:     { icon: "🦅", fr: "Indépendance", en: "Independence" },
     altruism:          { icon: "🎁", fr: "Générosité", en: "Generosity" },
+    // Ajoutés à la demande de l'auteure (sagesse, audace, peur, sociabilité, famille) : utiles aussi pour BabyCyber.
+    boldness:          { icon: "🦁", fr: "Audace", en: "Daring" },
+    fearfulness:       { icon: "🦸", fr: "Courage", en: "Courage", inv: true },
+    approach:          { icon: "💬", fr: "Contact facile", en: "Easy to approach" },
+    family:            { icon: "🏡", fr: "Cœur de famille", en: "Family heart" },
   },
   personality: [
     { id: "p_stories", trait: "openness", fr: "J'aime inventer des histoires.", en: "I like making up stories." },
@@ -227,6 +232,11 @@ window.EGO = {
     { id: "p_sure", trait: "risk_aversion", fr: "Je préfère être sûr plutôt que tenter ma chance.", en: "I'd rather be sure than take a chance." },
     { id: "p_solo", trait: "individualism", fr: "Je préfère gagner seul qu'en équipe.", en: "I'd rather win alone than as a team." },
     { id: "p_others", trait: "altruism", fr: "Je suis content quand les autres gagnent aussi.", en: "I'm happy when others win too." },
+    { id: "p_newcare", trait: "risk_aversion", fr: "Je fais attention avant de faire quelque chose de nouveau.", en: "I'm careful before doing something new." },
+    { id: "p_dare", trait: "boldness", fr: "J'ose essayer, même quand j'ai un peu peur.", en: "I dare to try, even when I'm a little scared." },
+    { id: "p_fears", trait: "fearfulness", fr: "Il y a des choses qui me font peur.", en: "There are things that scare me." },
+    { id: "p_strangers", trait: "approach", fr: "J'aime parler à des gens que je ne connais pas.", en: "I like talking to people I don't know." },
+    { id: "p_family", trait: "family", fr: "J'aime passer du temps en famille.", en: "I like spending time with my family." },
   ],
 
   /* ---------- Chapitre 3 : les défis (seulement ce qui peut changer) ----------
@@ -278,6 +288,10 @@ window.EGO = {
     risk_aversion:     { fr: "tu réfléchis avant de te lancer", en: "you think before you leap" },
     individualism:     { fr: "tu sais te débrouiller par toi-même", en: "you can manage on your own" },
     altruism:          { fr: "la victoire des autres te fait plaisir aussi", en: "other people's wins make you happy too" },
+    boldness:          { fr: "tu oses te lancer, même quand c'est impressionnant", en: "you dare to have a go, even when it's daunting" },
+    fearfulness:       { fr: "tu as du courage à revendre", en: "you've got courage to spare" },
+    approach:          { fr: "tu vas facilement vers les autres", en: "you find it easy to go and talk to people" },
+    family:            { fr: "les moments en famille, c'est ton trésor", en: "family time is your treasure" },
   },
   portrait: [
     { id: "impatient", kind: "watch", prio: 9, all: [["s.reflect", "<=", -0.25], ["s.persist", "<=", -0.25]],
@@ -377,6 +391,11 @@ window.EGO = {
       options: [{ id: "none", icon: "😎", fr: "non, aucun", en: "no, none" }, { id: "blue", icon: "🐭", fr: "les animaux", en: "the animals" },
         { id: "green", icon: "🦖", fr: "les dinosaures", en: "the dinosaurs" }, { id: "red", icon: "🤖", fr: "les robots", en: "the robots" },
         { id: "yellow", icon: "👩‍🚒", fr: "les personnages des métiers", en: "the job characters" }] },
+    // Devant un écran, est-on le même ? (idée de l'auteure : certains enfants très sages dans la vraie vie
+    // changent devant un écran). Aucune réponse n'est « mauvaise ».
+    { id: "screen_self", fr: "Devant un écran, tu es…", en: "In front of a screen, you're…",
+      options: [{ id: "same", icon: "🙂", fr: "pareil que d'habitude", en: "the same as usual" }, { id: "braver", icon: "🦸", fr: "plus courageux, j'ose plus", en: "braver, I dare more" },
+        { id: "impatient", icon: "⚡", fr: "plus impatient", en: "more impatient" }, { id: "dunno", icon: "🤷", fr: "je ne sais pas", en: "I don't know" }] },
     { id: "outdoor_with", multi: true, fr: "Dehors, tu préfères jouer…", en: "Outside, you'd rather play…",
       options: [{ id: "friends", icon: "👫", fr: "avec des amis", en: "with friends" }, { id: "family", icon: "👨‍👩‍👧", fr: "en famille", en: "with family" },
         { id: "alone", icon: "🧍", fr: "par moi-même", en: "on my own" }] },

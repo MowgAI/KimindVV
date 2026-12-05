@@ -34,5 +34,13 @@ Copier tout le dossier dans le projet, sous le nom `zemowg/`, sans changer les n
 3. Texte de Xavier, *Vac le chien, un portrait pour traits* : seulement la courte citation de la page, pas le texte entier sans son accord.
 4. Voix : la voix d'homme la plus sympa de l'appareil (de préférence une voix « naturelle »). Un aboiement doux de temps en temps, pas souvent : la première fois qu'il parle, puis environ une fois sur cinq, jamais deux fois de suite. L'aboiement est fait en Web Audio (voir le script de `index.html`).
 5. Confidentialité : ce qu'on confie à ZeMowg reste sur l'appareil ; jamais envoyé sur un compte ou un serveur.
-6. Prononciation : ZeMowg se dit « Zemoug » et Mowgli « Mougli » (la voix les lit ainsi, voir `SAY` dans le script).
+6. Prononciation : ZeMowg se dit « Zeu-mog » (« ze » comme dans « le », surtout pas « zé » ; « mog » avec un g dur, choix de l'auteure) et Mowgli « Mougli » (la voix les lit ainsi, voir `SAY` dans le script).
 7. La phrase de bienvenue est provisoire.
+
+## Voix
+
+Par défaut, la meilleure voix d'homme de l'appareil (un peu plus grave et posée que la normale). Le menu « Voix de ZeMowg » permet d'en choisir une autre parmi celles de l'appareil ; le choix est gardé par langue dans le navigateur (`kiboo.zemowg.voice.fr`, `kiboo.zemowg.voice.en`).
+
+## À faire
+
+- Voix enregistrée : faire enregistrer par une comédienne ou un comédien les phrases fixes (bulle de bienvenue, histoire de Vac), en français et en anglais, et les jouer à la place de la synthèse vocale. ZeMowg aura alors la même voix sur tous les appareils.
