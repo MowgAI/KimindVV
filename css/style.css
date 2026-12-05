@@ -950,7 +950,7 @@ body.on-menu #btn-home { display: inline-flex; }
 .bc-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bc-top h2 { margin: 0; flex: 1 1 auto; }
 .bc-step { font-weight: 800; color: var(--ink-soft); }
-.bc-scene { position: relative; overflow: hidden; border-radius: 26px; margin: 10px 0; min-height: 300px; padding: 16px; background: linear-gradient(#BAE6FD 0 58%, #86EFAC 58% 100%); }
+.bc-scene { position: relative; overflow: hidden; border-radius: 26px; margin: 10px 0; min-height: 300px; padding: 16px; background: linear-gradient(#BAE6FD 0 58%, #ECFCCB 58% 100%); }
 .bc-photo { position: absolute; top: 12px; left: 12px; background: #fff; padding: 6px 6px 4px; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.25); rotate: -4deg; text-align: center; z-index: 2; }
 .bc-photo-lbl { display: block; font-size: 0.8rem; font-weight: 700; color: #1F2937; }
 .bc-img { display: block; background-repeat: no-repeat; mix-blend-mode: multiply; }
@@ -1049,3 +1049,50 @@ body.on-menu #btn-home { display: inline-flex; }
 .bw-actions .act { font-size: 1.05rem; }
 .bw-go { font-size: 1.3rem !important; padding: 12px 26px; }
 @media (max-width: 640px) { .bw-scene { height: 300px; } .bw-decor span { font-size: 2.4rem; } .bw-obj { font-size: 4.5rem; } }
+
+/* BabyCyber, version 3 : personnages détourés (plus de mélange de couleurs), méchants variés,
+   enfants qui marchent, fusée, nouvelles rencontres. */
+.bc-img { display: block; height: auto; mix-blend-mode: normal; user-select: none; -webkit-user-drag: none; }
+.bc-cand, .bw-char { isolation: isolate; }
+.bc-back { z-index: -1; }
+.bc-ghosty { opacity: 0.45; filter: drop-shadow(0 0 6px #fff); }
+.bc-float { position: relative; top: -18px; animation: bc-bob 1.6s ease-in-out infinite; }
+@keyframes bc-bob { 50% { top: -26px; } }
+.bc-flap { animation: bc-flap 0.35s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes bc-flap { to { transform: scaleY(0.6); } }
+.bc-wolf { position: absolute; inset: 0; width: 100%; height: 100%; animation: bc-unmask 0.6s ease-out both; }
+.bc-big { width: 100%; height: auto; }
+.bw-mini { width: 54px; height: 64px; vertical-align: middle; }
+.bw-meet.bc-unmasked .bc-clue, .bw-meet.bc-unmasked .bw-popup, .bw-meet.bc-unmasked .bw-game-obj { visibility: hidden; }
+.bw-meet .bc-wolf { position: absolute; inset: auto 0 0 0; height: 150px; width: 100%; }
+/* Le choix du personnage et de sa couleur de peau. */
+.bw-heroes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 8px 0 4px; }
+.bw-lbl { font-weight: 700; margin: 0 4px 0 12px; }
+.bw-hero-pick { border: 3px solid var(--line); border-radius: 18px; background: var(--panel); padding: 4px 10px; cursor: pointer; }
+.bw-hero-pick .bw-kid { width: 48px; height: 78px; }
+.bw-hero-pick[aria-pressed="true"], .bw-skin[aria-pressed="true"] { border-color: var(--brand); box-shadow: 0 0 0 3px #FDE68A; }
+.bw-skin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); cursor: pointer; }
+/* L'enfant qui marche : jambes et bras qui se balancent à chaque pas. */
+.bw-kid { width: 92px; height: 150px; overflow: visible; }
+.bw-leg, .bw-arm { transform-box: fill-box; transform-origin: 50% 0; }
+.bw-walk .bw-leg-f, .bw-walk .bw-arm-b { animation: bw-swing 0.5s ease-in-out; }
+.bw-walk .bw-leg-b, .bw-walk .bw-arm-f { animation: bw-swing 0.5s ease-in-out reverse; }
+@keyframes bw-swing { 25% { transform: rotate(-22deg); } 75% { transform: rotate(22deg); } }
+.bw-hero { left: 5%; }
+.bw-dog .zm-face { width: 44px; height: 44px; margin-left: -6px; }
+/* Dans l'espace : l'enfant vole sur une fusée. */
+.bw-flying { bottom: 20%; animation: bw-fly 1.4s ease-in-out infinite; }
+@keyframes bw-fly { 50% { margin-bottom: 12px; } }
+.bw-rocket { width: 150px; height: 64px; }
+.bw-flying .bw-kid { position: absolute; left: 50px; bottom: 30px; width: 46px; height: 76px; }
+.bw-flying .bw-dog { position: absolute; left: 100px; bottom: 34px; }
+.bw-flying .bw-dog .zm-face { width: 34px; height: 34px; }
+.bw-space .bw-decor span { top: 20%; }
+.bw-space .bw-decor span:nth-child(2n) { top: 58%; }
+/* Les nouvelles rencontres : le jeu « gratuit » et la fausse alerte virus. */
+.bw-game-obj { position: relative; }
+.bw-game-obj em { position: absolute; left: 50%; top: -6px; translate: -50% 0; font-size: 0.9rem; font-style: normal; font-weight: 800; color: #fff; background: #DC2626; border-radius: 999px; padding: 2px 8px; white-space: nowrap; animation: bw-blink 0.6s steps(2) infinite; }
+.bw-popup { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 150px; padding: 10px; background: #fff; border: 4px solid #DC2626; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.3); animation: bw-blink 0.5s steps(2) infinite; }
+.bw-popup b { color: #DC2626; font-size: 1.3rem; }
+.bw-popup i { font-style: normal; background: #DC2626; color: #fff; border-radius: 6px; padding: 4px 10px; font-weight: 700; }
+@keyframes bw-blink { 50% { border-color: #FDE047; } }
