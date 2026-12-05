@@ -232,7 +232,7 @@ const Parcours = (() => {
     Store.save();
     try { sessionStorage.setItem("kiboom-adventure", "1"); } catch (e) { /* stockage indisponible */ }
     hideToast();
-    if (c.game === "kiboo") { window.open(KIBOO_URL, "_blank", "noopener"); return; }
+    if (c.game === "kiboo") { const a = document.createElement("a"); a.href = KIBOO_URL; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); return; }
     if (typeof Home !== "undefined") Home.close();
     if (c.game === "atelier") { location.hash = Math.random() < 0.5 ? "invente" : "intrus"; return; }
     pending[c.game] = c.level;

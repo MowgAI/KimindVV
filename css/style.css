@@ -1108,3 +1108,6 @@ body.on-menu #btn-home { display: inline-flex; }
 /* BabyCyber : le menu « Voix de ZeMowg » (voix installées sur l'appareil). */
 .bc-voices { display: inline-flex; align-items: center; gap: 4px; }
 .bc-voices select { font: inherit; max-width: 220px; padding: 6px 8px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); }
+
+/* Cartes du menu qui sont des liens (Kiboo, ZeMowg) : même allure que les boutons. */
+a.version.version-link { text-decoration: none; color: inherit; cursor: pointer; }

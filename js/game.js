@@ -298,13 +298,16 @@
   // Menu en quatre parties, comme les rubriques de la page de lancement : Kimind (règles et
   // versions), Les KiJeux (les autres jeux, et Kiboo, qui est une autre application),
   // Amusement (la parade) et Personnalisation (Ego KibooM, statistiques, joueur).
+  // t.href : la carte est un vrai lien qui s'ouvre dans un autre onglet (Kiboo, ZeMowg) ; un vrai lien
+  // marche partout, même là où le navigateur bloque l'ouverture d'onglet en JavaScript.
   function menuCard(t, open, cls, action) {
-    const b = el("button", "version" + (cls ? " " + cls : ""));
-    b.type = "button";
+    const b = el(t.href ? "a" : "button", "version" + (cls ? " " + cls : ""));
+    if (t.href) { b.href = t.href; b.target = "_blank"; b.rel = "noopener"; open = null; b.classList.add("version-link"); }
+    else b.type = "button";
     if (t.image) { const img = el("img", "game-img"); img.src = t.image; img.alt = ""; b.append(img); }
     b.append(el("span", "version-name", t.name), el("span", "version-sub", t.subtitle), el("span", "version-desc", t.description));
     if (action) b.append(el("span", "act version-play" + (cls === "extra" ? " ghost" : ""), action));
-    if (open) b.addEventListener("click", open); else b.disabled = true;
+    if (open) b.addEventListener("click", open); else if (!t.href) b.disabled = true;
     return b;
   }
 
@@ -317,7 +320,7 @@
     // chronométrés, records personnels.
     challenge.append(menuCard(Object.assign({ image: "assets/cards/blue-10.webp", description: T.menuKichallenge.description + Kichallenge.recordLine() }, { name: T.menuKichallenge.name, subtitle: T.menuKichallenge.subtitle }), () => { location.hash = "kichallenge"; }, "game-card challenge-card", T.menuKichallenge.action));
     GAMES.forEach(g => games.append(menuCard(Object.assign({ image: g.image }, T.games[g.id]), () => { location.hash = g.id; }, "game-card", T.play)));
-    games.append(menuCard(Object.assign({ image: "assets/cards/red-2.webp" }, T.menuKiboo), () => window.open("https://mowgai.github.io/Kiboo/", "_blank", "noopener"), "game-card extra", T.menuKiboo.action + " ↗"));
+    games.append(menuCard(Object.assign({ image: "assets/cards/red-2.webp", href: "https://mowgai.github.io/Kiboo/" }, T.menuKiboo), null, "game-card extra", T.menuKiboo.action + " ↗"));
     // Les ateliers créatifs (js/creatif.js) : pas de bonne réponse, seulement des idées.
     // BabyCyber (js/babycyber.js) : la cybersécurité pour les 4–8 ans, avec ZeMowg.
     fun.append(menuCard(Object.assign({ image: "zemowg/zemowg.webp" }, window.BABYCYBER[$("lang").value === "en" ? "en" : "fr"].menu), () => { location.hash = "babycyber"; }, "extra", window.BABYCYBER[$("lang").value === "en" ? "en" : "fr"].menu.action));
@@ -330,7 +333,7 @@
     if (adv) perso.append(menuCard({ name: "🧭 " + T.parcours.title, subtitle: Store.player || "", description: adv.text }, adv.run, "extra for-you", T.parcours.go));
     if (Enquete.available()) perso.append(menuCard(T.menuEnquete, () => { location.hash = "enquete"; }, "extra", T.menuEnquete.action));
     perso.append(menuCard(T.menuEgo, () => { location.hash = "ego"; }, "extra", T.menuEgo.action));
-    perso.append(menuCard(Object.assign({ image: "zemowg/zemowg.webp" }, T.menuZemowg), () => ZeMowg.open(), "extra", T.menuZemowg.action + " ↗"));
+    perso.append(menuCard(Object.assign({ image: "zemowg/zemowg.webp", href: ZeMowg.pageUrl() }, T.menuZemowg), null, "extra", T.menuZemowg.action + " ↗"));
     perso.append(menuCard(T.menuStats, () => { location.hash = "stats"; }, "extra", T.menuStats.action));
     perso.append(menuCard(T.menuPlayer, () => Stats.askPlayer(), "extra", T.menuPlayer.action));
     perso.append(menuCard(T.menuSoon, null, "extra soon"));
