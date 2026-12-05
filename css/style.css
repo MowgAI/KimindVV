@@ -123,6 +123,10 @@ body.parade-open { overflow: hidden; }
 
 /* Les autres jeux (Kimba…) */
 .game-card .game-img { width: 72px; height: 72px; object-fit: contain; align-self: center; }
+/* Image d'une carte du menu qui n'est pas un KiJeu (ZeMowg, BabyCyber) : même taille, jamais à sa taille réelle
+   (sinon la photo de ZeMowg, large de 1 200 px, déborde et fait dézoomer les téléphones). */
+.version .game-img { width: 72px; height: 72px; object-fit: cover; object-position: 44% 42%; border-radius: 16px; align-self: center; flex: none; }
+.game-card .game-img { object-fit: contain; object-position: center; border-radius: 0; }
 .other-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
 .other-face { width: 72px; height: 72px; object-fit: contain; }
 .other-title { margin: 0; font-size: 1.6rem; }
@@ -1111,3 +1115,35 @@ body.on-menu #btn-home { display: inline-flex; }
 
 /* Cartes du menu qui sont des liens (Kiboo, ZeMowg) : même allure que les boutons. */
 a.version.version-link { text-decoration: none; color: inherit; cursor: pointer; }
+
+/* =====================================================================
+   VERSION TÉLÉPHONE (décision de l'auteure) : règles réservées aux petits écrans (< 640 px),
+   la version ordinateur ne change pas. Étape 1 : la page de lancement.
+   ===================================================================== */
+@media (max-width: 640px) {
+  .home-page { padding: 18px 14px 32px; }
+  .home-logo { font-size: 17vw; margin-top: 46px; }
+  .home-pitch { font-size: 1.25rem; }
+  .home-tools { gap: 6px; }
+  .home-tools button { padding: 8px 14px; }
+}
+/* Mode sombre de la page de lancement, sur téléphone. */
+@media (max-width: 640px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home { background: #15121F; color: #F1ECFA; --brand: #8B8BFF; }
+  :root:not([data-theme="light"]) .home-waves path { stroke: #8B8BFF; stroke-opacity: 0.22; }
+  :root:not([data-theme="light"]) .home-soon { color: #B9AED3; }
+  :root:not([data-theme="light"]) .home-langs button, :root:not([data-theme="light"]) .home-tools button { background: #221C33; }
+  :root:not([data-theme="light"]) .home-langs button[aria-pressed="true"], :root:not([data-theme="light"]) .home-tools button[aria-pressed="true"] { background: var(--brand); color: #15121F; }
+  :root:not([data-theme="light"]) .rub-title, :root:not([data-theme="light"]) .rub-body { background: #221C33; color: #F1ECFA; }
+  :root:not([data-theme="light"]) .rub-text { color: #DDD6EE; }
+  :root:not([data-theme="light"]) .rub-body .act { color: #15121F; }
+  :root:not([data-theme="light"]) .rub-body .act.ghost { background: #221C33; color: var(--brand); }
+  :root:not([data-theme="light"]) .rub-chip { background: #221C33; }
+  :root:not([data-theme="light"]) .rub-chip.wise { background: var(--brand); color: #15121F; }
+  :root:not([data-theme="light"]) .home .adv-card, :root:not([data-theme="light"]) .home .zm-card { background: #221C33; color: #F1ECFA; }
+  :root:not([data-theme="light"]) .home .adv-modes span { color: #B9AED3; }
+  :root:not([data-theme="light"]) .home .adv-modes button:not([aria-pressed="true"]) { background: #221C33; color: var(--brand); }
+  :root:not([data-theme="light"]) .rub-chip.sneaky { border-color: #F1ECFA; color: #F1ECFA; }
+  :root:not([data-theme="light"]) .rub-chip.unbeatable { background: #F1ECFA; border-color: #F1ECFA; color: #15121F; }
+  :root:not([data-theme="light"]) .rub-qs span { border-color: #F1ECFA; }
+}
