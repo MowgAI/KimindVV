@@ -145,10 +145,31 @@ const BabyArt = (() => {
     return ws;
   };
 
-  // L'aboiement de ZeMowg : deux « wouf » de labrador (souffle, voix rauque, formants de gueule).
+  // L'aboiement de ZeMowg : un vrai chien (assets/sounds/zemowg-bark.mp3, domaine public, voir
+  // assets/sounds/CREDITS.md), joué deux fois : « wouf wouf ». En secours (fichier pas encore chargé
+  // ou introuvable) : un aboiement fabriqué ici.
+  let barkBuf = null, barkLoading = null;
+  function loadBark(c) {
+    if (barkBuf || barkLoading || typeof fetch === "undefined") return;
+    barkLoading = fetch("assets/sounds/zemowg-bark.mp3").then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => c.decodeAudioData(b, ok, ko)))
+      .then(buf => { barkBuf = buf; }).catch(() => { barkLoading = null; });
+  }
   function bark() {
     const c = ctx();
     if (!c) return;
+    loadBark(c);
+    if (barkBuf) {
+      [[0, 1], [0.34, 0.93]].forEach(([x, rate]) => {
+        const s = c.createBufferSource(), g = c.createGain();
+        s.buffer = barkBuf; s.playbackRate.value = rate; g.gain.value = 0.9;
+        s.connect(g); g.connect(c.destination); s.start(c.currentTime + 0.02 + x);
+      });
+      return;
+    }
+    synthBark(c);
+  }
+  // L'aboiement fabriqué (deux « wouf » : souffle, voix rauque, formants de gueule).
+  function synthBark(c) {
     [0, 0.3].forEach((x, i) => {
       const t = c.currentTime + 0.02 + x, d = 0.2;
       const out = c.createGain();
@@ -280,6 +301,9 @@ const BabyArt = (() => {
     amb = setTimeout(loop, 1500);
   }
   function stopAmbient() { clearTimeout(amb); amb = null; }
+
+  // Charger l'aboiement dès que le son est permis (premier clic), pour qu'il soit prêt à temps.
+  for (const ev of ["pointerdown", "keydown"]) window.addEventListener(ev, () => { const c = ctx(); if (c) loadBark(c); }, { once: true, capture: true });
 
   return { VILLAINS, villainSVG, villainFor, DRAW, LOOK, charHTML, SKINS, HEROES, heroSVG, ROCKET, bark, growl, scare, ambient, stopAmbient };
 })();
