@@ -28,7 +28,8 @@ const ZeMowg = (() => {
   const face = (cls = "") => `<span class="zm-face ${cls}" aria-hidden="true"><img src="${IMG}" alt="" onerror="this.replaceWith('🔮')"></span>`;
   const aboutLink = () => `<a class="zm-about" href="${page()}" target="_blank" rel="noopener">${Z().about} ↗</a>`;
   // Ouvrir la page de ZeMowg (bouton « ZeMowg » de la page de lancement et du menu).
-  function open() { window.open(page(), "_blank", "noopener"); }
+  // (Par un vrai lien : window.open est bloqué dans certaines pages, par exemple la démo.)
+  function open() { const a = document.createElement("a"); a.href = page(); a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
 
   /* ---------- Ce que l'enfant a fait ---------- */
   function ctx() {
@@ -242,5 +243,5 @@ const ZeMowg = (() => {
   function count() { return planets().reduce((t, p) => t + p.facts.length, 0); }
 
   function texts(t) { T = t; }
-  return { texts, renderKnows, guessCardHTML, wire, pending, count, face, open };
+  return { texts, renderKnows, guessCardHTML, wire, pending, count, face, open, pageUrl: page };
 })();
