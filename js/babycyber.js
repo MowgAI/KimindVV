@@ -72,19 +72,23 @@ const BabyCyber = (() => {
   const pronounce = t => t.replace(/ZeMowg/g, "Zemog").replace(/\p{Extended_Pictographic}|‍|️/gu, "");
   const speak = (text, opts = {}) => (voice && typeof Voice !== "undefined" ? Voice.speak(pronounce(text), Object.assign({ lang: lang(), gender: "m" }, opts)) : Promise.resolve(false));
   // Écrit le texte dans la bulle de ZeMowg et le lit (spoken : un texte lu plus long que celui écrit).
+  // ZeMowg ne dit pas « +1 étoile » ni « −1 étoile » (choix de l'auteure) : le compteur d'étoiles le montre.
+  const noStars = s => String(s).replace(/\s*[+−-]\s?1\s*⭐/g, "").trim();
   function say(text, spoken) {
     talk++;
     const b = box && box.querySelector(".bc-say");
-    if (b) b.textContent = text;
-    return speak(spoken || text);
+    if (b) b.textContent = noStars(text);
+    return speak(noStars(spoken || text));
   }
   const bark = () => { if (sounds) A.bark(); };
   const growl = () => { if (sounds) A.growl(); };
   const scare = v => { if (sounds) A.scare(v); };
   // Les boutons du haut : faire taire ZeMowg, couper les bruits.
-  const topBtns = () => `<button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button><button class="act ghost" type="button" data-b="sounds">${sounds ? B().ambOn : B().ambOff}</button>`;
-  function wireTop() {
-    const v = box.querySelector("[data-b=voice]"), s = box.querySelector("[data-b=sounds]");
+  // quit : un bouton « ← Retour » pour quitter la partie en cours.
+  const topBtns = quit => `${quit ? `<button class="act ghost" type="button" data-b="quit">${B().back}</button>` : ""}<button class="act ghost" type="button" data-b="voice">${voice ? B().voiceOn : B().voiceOff}</button><button class="act ghost" type="button" data-b="sounds">${sounds ? B().ambOn : B().ambOff}</button>`;
+  function wireTop(onQuit) {
+    const v = box.querySelector("[data-b=voice]"), s = box.querySelector("[data-b=sounds]"), q = box.querySelector("[data-b=quit]");
+    if (q && onQuit) q.onclick = () => { talk++; if ("speechSynthesis" in window) speechSynthesis.cancel(); onQuit(); };
     if (v) v.onclick = () => {
       voice = !voice;
       try { localStorage.setItem(VOICE_KEY, voice ? "1" : "0"); } catch (e) { /* idem */ }
@@ -168,7 +172,7 @@ const BabyCyber = (() => {
   function render(first) {
     const r = game.round, name = charName(r.friend), w = Math.round(140 * r.cfg.size);
     box.innerHTML = `
-      <div class="bc-top"><h2>🛡️ ${B().title} · ${S().name}</h2><span class="bc-step">${game.i + 1} / ${ROUNDS.length}</span>${topBtns()}</div>
+      <div class="bc-top"><h2>🛡️ ${B().title} · ${S().name}</h2><span class="bc-step">${game.i + 1} / ${ROUNDS.length}</span>${topBtns(true)}</div>
       <div class="bc-scene">
         <div class="bc-photo"><span class="bc-photo-lbl">📸 ${esc(name)}</span>${A.charHTML(r.friend, 70)}</div>
         <div class="bc-cands">${r.cands.map((c, k) => candHTML(c, k, r.friend, w, r.cfg.size)).join("")}</div>
@@ -176,7 +180,7 @@ const BabyCyber = (() => {
       </div>
       <div class="bc-guide">${zmFace()}<p class="bc-say"></p></div>
       <p class="bc-btns"><button class="act" type="button" data-b="ask">${B().ask}</button><button class="act ghost" type="button" data-b="sniff">${B().sniff}</button></p>`;
-    wireTop();
+    wireTop(hub);
     box.querySelectorAll(".bc-cand").forEach(b => { b.onclick = () => choose(+b.dataset.k); });
     // Toucher la bulle : on réentend ce que dit le personnage (toucher le personnage, c'est le choisir).
     box.querySelectorAll(".bc-talk").forEach(b => { b.onclick = () => { talk++; speak(r.cands[+b.dataset.t].line, { gender: "f" }); }; });
@@ -340,7 +344,7 @@ const BabyCyber = (() => {
     walk = { id: "bw_" + Date.now().toString(36), wi, w, step: 0, i: 0, stars: 0, enc: null, busy: false, used: [], clues: [], met: 0 };
     walk.total = (w.types.length + 1) * STEP;
     const L = Math.ceil(walk.total * 90 / 140) + 12;
-    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${W().worlds[w.id].name}</h2><span class="bw-stars">⭐ <b>0</b></span>${topBtns()}</div>
+    box.innerHTML = `<div class="bc-top"><h2>🛡️ ${W().worlds[w.id].name}</h2><span class="bw-stars">⭐ <b>0</b></span>${topBtns(true)}</div>
       <div class="bw-progress"><i></i><span>🏁</span></div>
       <div class="bw-scene bw-${w.id}" style="--sky:${w.sky};--ground:${w.ground}">
         <div class="bw-decor">${Array.from({ length: L }, (_, k) => `<span style="left:${k * 140 + 60}px">${w.decor[k % w.decor.length]}</span>`).join("")}</div>
@@ -350,7 +354,7 @@ const BabyCyber = (() => {
       </div>
       <div class="bc-guide">${zmFace()}<p class="bc-say"></p></div>
       <p class="bc-btns bw-actions"></p>`;
-    wireTop();
+    wireTop(worlds);
     if (sounds) A.ambient(w.id);
     say(W().worlds[w.id].intro + " " + (w.auto ? W().autoHint : W().hint));
     if (w.auto) { actions("", () => {}); setTimeout(startAuto, 2500); } else showForward();
@@ -365,7 +369,15 @@ const BabyCyber = (() => {
     const el = box.querySelector(".bw-stars b");
     if (el) el.textContent = walk.stars;
     const s = box.querySelector(".bw-stars");
-    if (s && d) { s.classList.remove("bw-plus", "bw-minus"); void s.offsetWidth; s.classList.add(d > 0 ? "bw-plus" : "bw-minus"); }
+    if (s && d) {
+      s.classList.remove("bw-plus", "bw-minus"); void s.offsetWidth; s.classList.add(d > 0 ? "bw-plus" : "bw-minus");
+      // Une petite étoile qui s'envole (+1) ou qui tombe (−1), à la place de la phrase de ZeMowg.
+      const f = document.createElement("span");
+      f.className = "bw-fly-star " + (d > 0 ? "up" : "down");
+      f.textContent = (d > 0 ? "+1 " : "−1 ") + "⭐";
+      s.append(f);
+      setTimeout(() => f.remove(), 1300);
+    }
   }
   function showForward() { actions(`<button class="act bw-go" type="button" data-b="fwd">${W().forward}</button>`, p => { p.querySelector("[data-b=fwd]").onclick = forward; }); }
   function actions(html, wire) { const p = box.querySelector(".bw-actions"); p.innerHTML = html; wire(p); }
@@ -497,7 +509,7 @@ const BabyCyber = (() => {
 
   /* ---------- L'accueil de BabyCyber : choisir un jeu ---------- */
   function hub() {
-    walk = null; stopAuto(); A.stopAmbient();
+    walk = null; game = null; stopAuto(); A.stopAmbient();
     const h = myHero();
     box.innerHTML = `<div class="bc-top"><h2>🛡️ ${B().title}</h2>${topBtns()}</div>
       <div class="bc-end">${zmFace()}<p class="bc-say"></p></div>

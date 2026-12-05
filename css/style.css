@@ -1096,3 +1096,11 @@ body.on-menu #btn-home { display: inline-flex; }
 .bw-popup b { color: #DC2626; font-size: 1.3rem; }
 .bw-popup i { font-style: normal; background: #DC2626; color: #fff; border-radius: 6px; padding: 4px 10px; font-weight: 700; }
 @keyframes bw-blink { 50% { border-color: #FDE047; } }
+
+/* BabyCyber : l'étoile gagnée ou perdue s'affiche près du compteur (ZeMowg ne le dit pas). */
+.bw-stars { position: relative; }
+.bw-fly-star { position: absolute; left: 50%; top: 0; translate: -50% 0; font-size: 1.1rem; font-weight: 800; white-space: nowrap; pointer-events: none; animation: bw-star-up 1.2s ease-out forwards; }
+.bw-fly-star.up { color: #CA8A04; }
+.bw-fly-star.down { color: #DC2626; animation-name: bw-star-down; }
+@keyframes bw-star-up { to { top: -40px; opacity: 0; } }
+@keyframes bw-star-down { to { top: 36px; opacity: 0; } }
