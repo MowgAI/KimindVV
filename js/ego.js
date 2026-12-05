@@ -506,7 +506,8 @@ const Ego = (() => {
     const L = lang(), keys = Object.keys(EGO.personalityTraits);
     // Positions des étoiles (ciel de 400 × 260), reliées comme une constellation.
     const POS = [[40, 70], [95, 30], [150, 75], [205, 35], [260, 80], [320, 40], [370, 95],
-      [60, 170], [120, 215], [185, 165], [245, 220], [300, 170], [355, 215]];
+      [60, 170], [120, 215], [185, 165], [245, 220], [300, 170], [355, 215],
+      [25, 125], [125, 122], [230, 126], [335, 122]];                 // 4 étoiles de plus (prudence… cœur de famille)
     const level = k => { const v = r.traits[k]; return v === null ? null : EGO.personalityTraits[k].inv ? 1 - v : v; };
     const stars = keys.map((k, i) => {
       const v = level(k), [x, y] = POS[i];
@@ -515,7 +516,7 @@ const Ego = (() => {
         <circle cx="${x}" cy="${y}" r="${(rr * 2.4).toFixed(1)}" fill="url(#ego-glow)" opacity="${op.toFixed(2)}"></circle>
         <path d="${starPath(x, y, rr)}" fill="#FFE066" opacity="${op.toFixed(2)}"></path></g>`;
     }).join("");
-    const lines = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [2, 9], [4, 11]]
+    const lines = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [2, 9], [4, 11], [13, 14], [14, 15], [15, 16], [0, 13], [16, 6]]
       .map(([a, b]) => `<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}"></line>`).join("");
     const sorted = keys.filter(k => level(k) !== null).sort((a, b) => level(b) - level(a));
     box().innerHTML = `<div class="ego-sky-wrap">

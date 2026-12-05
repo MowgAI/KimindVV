@@ -84,7 +84,7 @@ LANGS.fr = {
     why: "Pourquoi ?",
     agree: "C'est vrai", agreed: "Tu es d'accord", fix: "Corriger", disagree: "Pas d'accord", disagreed: "🙅 Tu n'es pas d'accord : c'est noté", forget: "Oublie ça",
     idLabels: { age: "Âge :", birth_month: "Anniversaire :", school_class: "Classe :", gender: "Tu es :", home_language: "Langues à la maison :", country_live: "Tu vis :", country_love: "Le pays que tu adores :" },
-    likeLabels: { hobbies: "Tes passe-temps :", music_taste: "Ta musique :", break_pref: "En pause, tu préfères :", outdoor_with: "Dehors, tu joues :", sports: "Tes sports :",
+    likeLabels: { screen_self: "Devant un écran, tu es :", hobbies: "Tes passe-temps :", music_taste: "Ta musique :", break_pref: "En pause, tu préfères :", outdoor_with: "Dehors, tu joues :", sports: "Tes sports :",
       fav_team: "Ton équipe :", fav_player: "Ton joueur ou ta joueuse :", position: "Sur le terrain :", fav_sportsperson: "Ton sportif ou ta sportive :", fav_artist: "Ton artiste :", dislikes: "Ce que tu n'aimes pas :" },
     totFact: "Tu préfères :", universFact: "Ton univers :",
     superpower: "Ton super-pouvoir :", type: "Ton style :", goal: "Ton défi :", avatar: "Ton avatar",

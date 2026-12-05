@@ -83,7 +83,7 @@ LANGS.en = {
     why: "Why?",
     agree: "That's right", agreed: "You agree", fix: "Correct", disagree: "I disagree", disagreed: "🙅 You disagree: noted", forget: "Forget it",
     idLabels: { age: "Age:", birth_month: "Birthday:", school_class: "Class:", gender: "You are:", home_language: "Languages at home:", country_live: "You live in:", country_love: "The country you love:" },
-    likeLabels: { hobbies: "Your hobbies:", music_taste: "Your music:", break_pref: "On a break, you'd rather:", outdoor_with: "Outside, you play:", sports: "Your sports:",
+    likeLabels: { screen_self: "In front of a screen, you're:", hobbies: "Your hobbies:", music_taste: "Your music:", break_pref: "On a break, you'd rather:", outdoor_with: "Outside, you play:", sports: "Your sports:",
       fav_team: "Your team:", fav_player: "Your player:", position: "On the pitch:", fav_sportsperson: "Your sportsperson:", fav_artist: "Your artist:", dislikes: "What you don't like:" },
     totFact: "You prefer:", universFact: "Your universe:",
     superpower: "Your superpower:", type: "Your style:", goal: "Your challenge:", avatar: "Your avatar",

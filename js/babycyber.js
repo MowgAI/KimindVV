@@ -68,8 +68,8 @@ const BabyCyber = (() => {
   const zmFace = () => (typeof ZeMowg !== "undefined" ? ZeMowg.face("bc-zm") : `<span class="zm-face bc-zm">🐾</span>`);
 
   /* ---------- La voix de ZeMowg, ses aboiements, les bruits ---------- */
-  // ZeMowg se prononce « Zemog » (choix de l'auteure).
-  const pronounce = t => t.replace(/ZeMowg/g, "Zemog").replace(/\p{Extended_Pictographic}|‍|️/gu, "");
+  // ZeMowg se prononce « Zeu-mog » (choix de l'auteure ; comme sur sa page, zemowg/index.html).
+  const pronounce = t => t.replace(/ZeMowg/g, lang() === "fr" ? "Zeumogue" : "Zuh-mog").replace(/\p{Extended_Pictographic}|‍|️/gu, "");
   // La voix de ZeMowg : la même que sur sa page (zemowg/index.html) : un peu plus grave et posée, et
   // la voix choisie dans le menu « Voix de ZeMowg » (même mémoire que sa page : même site).
   const ZKEY = "kiboo.zemowg.voice.";
