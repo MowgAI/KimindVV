@@ -101,6 +101,7 @@ Même site (mowgai.github.io), donc même localStorage que Kiboo :
 
 ## À rappeler à l'auteur au début de la prochaine session
 
+- Version téléphone (décidée par l'auteure, pas encore commencée) : sur téléphone, KibooM est peu lisible et peu jouable (logo, ergonomie générale ; son téléphone est en mode sombre, à vérifier en priorité). Un seul projet, pas de copie : règles CSS réservées aux petits écrans (@media, largeur < 640 px), la version ordinateur ne doit pas changer d'un pixel (captures ordinateur avant/après pour le prouver). Étapes : état des lieux en captures écran par écran (format téléphone, mode clair et sombre), validé par l'auteure, puis corrections écran par écran (page de lancement et logo d'abord), testées sur son téléphone. Ensuite : proposer d'« ajouter KibooM à l'écran d'accueil » (icône, plein écran), seulement si l'utilisateur est d'accord.
 - Voix : possibilité d'enregistrer les phrases de ZeMowg avec une vraie voix humaine (plutôt qu'un service en ligne, pour que tout reste sur l'appareil).
 - Ajouter des indices, par exemple pour la version la plus difficile (KimMinmaxus, niveau Difficile).
 - Chercher d'autres variantes de Kimind.
