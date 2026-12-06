@@ -33,6 +33,12 @@ const Home = (() => {
   // « Continuer mon aventure » : l'avatar propose la suite (js/parcours.js).
   const forYou = () => (typeof Parcours !== "undefined" ? Parcours.cardHTML() : "");
 
+  // Le navigateur permet (ou plus) d'installer KibooM : on montre ou on cache le bouton.
+  document.addEventListener("kiboom-install", () => {
+    const b = $("home").querySelector("[data-a=install]");
+    if (b) b.hidden = !(typeof Install !== "undefined" && Install.can());
+  });
+
   function render() {
     const H = T.home;
     const box = $("home");
@@ -48,7 +54,8 @@ const Home = (() => {
             <button class="act home-ego" type="button" data-a="ego-guide">💬 ${H.egoGo}</button></div></div>
         <p class="home-slogan">${H.slogan}</p>
         <div class="home-tools" role="group">${["music", "sfx", "voice"].map(k => `<button type="button" data-tool="${k}" aria-pressed="${GameAudio.isOn(k)}">${GameAudio.label(k)}</button>`).join("")}
-          <button type="button" data-tool="player">👤 ${Store.player ? esc(Store.player) : T.stats.noPlayer}</button></div>
+          <button type="button" data-tool="player">👤 ${Store.player ? esc(Store.player) : T.stats.noPlayer}</button>
+          <button type="button" data-a="install" ${typeof Install !== "undefined" && Install.can() ? "" : "hidden"}>📲 ${H.install}</button></div>
         ${forYou()}
         ${typeof ZeMowg !== "undefined" ? ZeMowg.guessCardHTML() : ""}
         <div class="home-rubs">
@@ -119,6 +126,7 @@ const Home = (() => {
     if (typeof Parcours !== "undefined") Parcours.wire(box, render);
     if (typeof ZeMowg !== "undefined") ZeMowg.wire(box, render);
     box.querySelector("[data-a=ego]").onclick = () => { close(); location.hash = "ego"; };
+    box.querySelector("[data-a=install]").onclick = () => Install.go();
     box.querySelector("[data-a=ego-guide]").onclick = () => { close(); location.hash = "ego"; };
     box.querySelector("[data-a=stats]").onclick = () => { close(); location.hash = "stats"; };
     box.querySelector("[data-a=player]").onclick = () => Stats.askPlayer();

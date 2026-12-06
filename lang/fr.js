@@ -31,6 +31,7 @@ LANGS.fr = {
     soon: "Amuse-toi, apprends, et laisse-moi découvrir ce que tu aimes.",
     zemowg: "Qui est ZeMowg ?",
     egoGo: "Viens discuter avec moi dans Ego ZeMowg",
+    install: "Mettre KibooM sur l'écran d'accueil",
     slogan: "Joue. Apprends. Rejoue.",
     kiboo: { title: "Play Kiboo", text: "Le petit bridge, contre des robots qui ont chacun leur caractère.", go: "Jouer à Kiboo", tab: "Kiboo s'ouvre dans un autre onglet. Pour revenir à KibooM, retourne sur l'onglet KibooM.",
       robots: { kind: "Gentil", wise: "Sage", sneaky: "Rusé", unbeatable: "Imbattable" } },
