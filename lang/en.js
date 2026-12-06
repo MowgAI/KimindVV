@@ -30,6 +30,7 @@ LANGS.en = {
     soon: "Have fun, learn, and let me discover what you love.",
     zemowg: "Who is ZeMowg?",
     egoGo: "Come and chat with me in Ego ZeMowg",
+    install: "Add KibooM to your home screen",
     slogan: "Play. Learn. Replay.",
     kiboo: { title: "Play Kiboo", text: "Mini-bridge, against robots that each have their own personality.", go: "Play Kiboo", tab: "Kiboo opens in another tab. To come back to KibooM, go back to the KibooM tab.",
       robots: { kind: "Kind", wise: "Wise", sneaky: "Sneaky", unbeatable: "Unbeatable" } },
