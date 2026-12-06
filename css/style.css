@@ -331,8 +331,13 @@ body.home-open { overflow: hidden; }
 .home-zm .zm-face.big { width: 84px; height: 84px; }
 .home-zm .zm-face img { object-position: 50% 55%; transform: scale(1.2); transform-origin: 50% 55%; }
 .home-zm:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
-.home-guide .home-soon { position: relative; background: #fff; border: 2px solid var(--brand); border-radius: 18px; padding: 10px 16px; font-weight: 500; color: #333; }
-.home-guide .home-soon::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: inherit; border: inherit; border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); }
+.home-bubble { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: #fff; border: 2px solid var(--brand); border-radius: 18px; padding: 12px 16px; }
+.home-bubble::before { content: ""; position: absolute; left: -9px; top: 50%; width: 14px; height: 14px; background: inherit; border: inherit; border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); }
+.home-bubble .home-soon { font-weight: 500; color: #333; }
+.home-ego { font-size: 1.02rem; padding: 10px 18px; box-shadow: 0 4px 14px rgba(65,65,238,0.35); animation: home-ego-glow 2.4s ease-in-out infinite; }
+@keyframes home-ego-glow { 50% { box-shadow: 0 4px 22px rgba(65,65,238,0.6); } }
+@media (prefers-reduced-motion: reduce) { .home-ego { animation: none; } }
+.ego-lead .zm-face.ego-zm { width: 40px; height: 40px; vertical-align: middle; }
 .home-slogan { margin: 2px 0 12px; font-weight: 700; color: var(--brand); letter-spacing: 0.02em; }
 .home-langs { position: fixed; top: 12px; right: 12px; z-index: 3; display: flex; gap: 4px; }
 .home-langs button { font: inherit; font-weight: 600; cursor: pointer; padding: 3px 10px; border-radius: 999px; border: 2px solid var(--brand); background: #FFF; color: var(--brand); }
@@ -1140,7 +1145,8 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
   :root:not([data-theme="light"]) .home { background: #15121F; color: #F1ECFA; --brand: #8B8BFF; }
   :root:not([data-theme="light"]) .home-waves path { stroke: #8B8BFF; stroke-opacity: 0.22; }
   :root:not([data-theme="light"]) .home-soon { color: #B9AED3; }
-  :root:not([data-theme="light"]) .home-guide .home-soon { background: #221C33; color: #F1ECFA; }
+  :root:not([data-theme="light"]) .home-bubble .home-soon { color: #F1ECFA; }
+  :root:not([data-theme="light"]) .home-bubble { background: #221C33; }
   :root:not([data-theme="light"]) .home-langs button, :root:not([data-theme="light"]) .home-tools button { background: #221C33; }
   :root:not([data-theme="light"]) .home-langs button[aria-pressed="true"], :root:not([data-theme="light"]) .home-tools button[aria-pressed="true"] { background: var(--brand); color: #15121F; }
   :root:not([data-theme="light"]) .rub-title, :root:not([data-theme="light"]) .rub-body { background: #221C33; color: #F1ECFA; }

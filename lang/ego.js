@@ -582,7 +582,7 @@ window.EGO = {
       achiever:   { fr: "Tu aimes aller jusqu'au bout : continue {game} et vise le niveau suivant !", en: "You like seeing things through: carry on with {game} and aim for the next level!" },
       architect:  { fr: "Tu aimes comprendre : {game} est un vrai casse-tête de calcul.", en: "You like understanding: {game} is a real number puzzle." },
       spectateur: { fr: "Tu aimes observer : à {game}, tes yeux et ta mémoire vont faire des merveilles.", en: "You like watching: in {game}, your eyes and memory will work wonders." },
-      noEgo:      { fr: "Fais Ego KibooM pour que KibooM te propose des jeux rien que pour toi !", en: "Do Ego KibooM so KibooM can suggest games just for you!" },
+      noEgo:      { fr: "Viens discuter avec ZeMowg dans Ego ZeMowg : il te proposera des jeux rien que pour toi !", en: "Come and chat with ZeMowg in Ego ZeMowg: he'll suggest games just for you!" },
     },
   },
 

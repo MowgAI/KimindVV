@@ -44,7 +44,8 @@ const Home = (() => {
         <p class="home-pitch">${H.pitch}</p>
         <div class="home-guide">${typeof ZeMowg !== "undefined"
           ? `<a class="home-zm" href="${ZeMowg.pageUrl()}" target="_blank" rel="noopener" title="${H.zemowg}" aria-label="${H.zemowg}">${ZeMowg.face("big")}</a>` : ""}
-          <p class="home-soon">${H.soon}</p></div>
+          <div class="home-bubble"><p class="home-soon">${H.soon}</p>
+            <button class="act home-ego" type="button" data-a="ego-guide">💬 ${H.egoGo}</button></div></div>
         <p class="home-slogan">${H.slogan}</p>
         <div class="home-tools" role="group">${["music", "sfx", "voice"].map(k => `<button type="button" data-tool="${k}" aria-pressed="${GameAudio.isOn(k)}">${GameAudio.label(k)}</button>`).join("")}
           <button type="button" data-tool="player">👤 ${Store.player ? esc(Store.player) : T.stats.noPlayer}</button></div>
@@ -118,6 +119,7 @@ const Home = (() => {
     if (typeof Parcours !== "undefined") Parcours.wire(box, render);
     if (typeof ZeMowg !== "undefined") ZeMowg.wire(box, render);
     box.querySelector("[data-a=ego]").onclick = () => { close(); location.hash = "ego"; };
+    box.querySelector("[data-a=ego-guide]").onclick = () => { close(); location.hash = "ego"; };
     box.querySelector("[data-a=stats]").onclick = () => { close(); location.hash = "stats"; };
     box.querySelector("[data-a=player]").onclick = () => Stats.askPlayer();
     box.querySelectorAll("[data-tool]").forEach(b => { b.onclick = () => {
