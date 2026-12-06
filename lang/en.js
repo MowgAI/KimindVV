@@ -26,8 +26,9 @@ LANGS.en = {
   paradeEnd: "That's it! All forty Kiboo characters have said hello. Now, shall we play?",
   audio: { music: "Music", sfx: "Sounds", voice: "Voice", hello: "Hello! I'll read the game messages to you." },
   home: {
-    pitch: "<b>KibooM</b> is an app to <em>learn maths while having fun</em>, that <em>adapts to you</em>.",
-    soon: "KibooM is starting to adapt to you: do Ego KibooM and you'll get games and tips just for you.",
+    pitch: "Ze adaptive learning app by <em>ZeMowg</em>",
+    soon: "Have fun, learn, and let me discover what you love.",
+    zemowg: "Who is ZeMowg?",
     slogan: "Play. Learn. Replay.",
     kiboo: { title: "Play Kiboo", text: "Mini-bridge, against robots that each have their own personality.", go: "Play Kiboo", tab: "Kiboo opens in another tab. To come back to KibooM, go back to the KibooM tab.",
       robots: { kind: "Kind", wise: "Wise", sneaky: "Sneaky", unbeatable: "Unbeatable" } },

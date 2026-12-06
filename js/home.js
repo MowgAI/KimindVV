@@ -42,7 +42,9 @@ const Home = (() => {
       <div class="home-page">
         <h1 class="home-logo kiboom" aria-label="KibooM">${logoHTML()}</h1>
         <p class="home-pitch">${H.pitch}</p>
-        <p class="home-soon">${H.soon}</p>
+        <div class="home-guide">${typeof ZeMowg !== "undefined"
+          ? `<a class="home-zm" href="${ZeMowg.pageUrl()}" target="_blank" rel="noopener" title="${H.zemowg}" aria-label="${H.zemowg}">${ZeMowg.face("big")}</a>` : ""}
+          <p class="home-soon">${H.soon}</p></div>
         <p class="home-slogan">${H.slogan}</p>
         <div class="home-tools" role="group">${["music", "sfx", "voice"].map(k => `<button type="button" data-tool="${k}" aria-pressed="${GameAudio.isOn(k)}">${GameAudio.label(k)}</button>`).join("")}
           <button type="button" data-tool="player">👤 ${Store.player ? esc(Store.player) : T.stats.noPlayer}</button></div>

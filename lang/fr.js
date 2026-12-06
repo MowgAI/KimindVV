@@ -27,8 +27,9 @@ LANGS.fr = {
   paradeEnd: "Et voilà ! Les quarante personnages de Kiboo t'ont dit bonjour. Maintenant, on joue ?",
   audio: { music: "Musique", sfx: "Bruitages", voice: "Voix", hello: "Bonjour ! Je vais te lire les messages du jeu." },
   home: {
-    pitch: "<b>KibooM</b> est une appli pour <em>apprendre les maths en s'amusant</em>, qui <em>s'adapte à toi</em>.",
-    soon: "KibooM commence à s'adapter à toi : fais Ego KibooM, et tu auras des jeux et des conseils rien que pour toi.",
+    pitch: "Ze adaptive learning app by <em>ZeMowg</em>",
+    soon: "Amuse-toi, apprends, et laisse-moi découvrir ce que tu aimes.",
+    zemowg: "Qui est ZeMowg ?",
     slogan: "Joue. Apprends. Rejoue.",
     kiboo: { title: "Play Kiboo", text: "Le petit bridge, contre des robots qui ont chacun leur caractère.", go: "Jouer à Kiboo", tab: "Kiboo s'ouvre dans un autre onglet. Pour revenir à KibooM, retourne sur l'onglet KibooM.",
       robots: { kind: "Gentil", wise: "Sage", sneaky: "Rusé", unbeatable: "Imbattable" } },
