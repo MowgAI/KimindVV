@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Logos KibooM</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+  /* Page de travail : propositions d'icône pour KibooM (à choisir par l'auteure). Pas reliée à l'appli. */
+  :root { --bg: #F4F0FA; --ink: #1E1630; --card: #fff; --line: #DDD5EE; --brand: #4141EE; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15121F; --ink: #F1ECFA; --card: #221C33; --line: #3A3150; --brand: #8B8BFF; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 40px; background: var(--bg); color: var(--ink); font-family: Fredoka, sans-serif; }
+  h1 { font: 400 2rem "Luckiest Guy"; margin: 0 0 6px; color: var(--brand); }
+  p.lead { margin: 0 0 18px; max-width: 640px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .prop { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .prop h2 { margin: 0; font-size: 1.15rem; }
+  .prop p { margin: 0; font-size: 0.92rem; text-align: center; opacity: 0.85; }
+  .big { width: 168px; height: 168px; border-radius: 38px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+  .big svg, .ico svg { width: 100%; height: 100%; display: block; }
+  .screens { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .screen { flex: 1; border-radius: 16px; padding: 12px 6px 8px; display: flex; justify-content: space-around; }
+  .screen.dark { background: linear-gradient(160deg, #1B2340, #0B0F1E); color: #fff; }
+  .screen.light { background: linear-gradient(160deg, #CFE3FF, #F5E9FF); color: #111; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 500 11px system-ui, sans-serif; }
+  .ico { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .ico.other { background: #ddd; display: grid; place-items: center; font-size: 26px; }
+  .tiny { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+  .tiny .ico { width: 24px; height: 24px; border-radius: 6px; box-shadow: none; }
+  .vote { font: 600 1rem Fredoka; border: 2px solid var(--brand); color: var(--brand); background: none; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  .vote[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  .note { margin-top: 22px; max-width: 640px; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<h1>Logos KibooM</h1>
+<p class="lead">Propositions pour la petite icône de KibooM (écran d'accueil du téléphone et onglet du navigateur). Pour chacune : en grand, puis comme sur un téléphone (fond sombre et fond clair, icône découpée en rond comme sur Samsung), puis en tout petit (onglet). Touche « J’aime » sur tes préférées : ta liste s’affiche en bas de la page, tu n’auras plus qu’à me la dire.</p>
+<div class="grid" id="grid"></div>
+<p class="note" id="mine"></p>
+
+<script>
+/* Les icônes sont dessinées en SVG (carré 512 × 512) : elles restent nettes à toutes les tailles.
+   Tout le dessin important reste dans le cercle central, qui ne sera pas coupé par Android. */
+const STROKE = 'stroke="#000" stroke-linejoin="round" paint-order="stroke"';
+const letter = (ch, x, y, size, fill, rot = 0, sw = 16) =>
+  `<g transform="rotate(${rot} ${x} ${y})"><text x="${x + size * 0.05}" y="${y + size * 0.07}" font-family="Luckiest Guy" font-size="${size}" text-anchor="middle" fill="#000" ${STROKE} stroke-width="${sw}">${ch}</text>
+   <text x="${x}" y="${y}" font-family="Luckiest Guy" font-size="${size}" text-anchor="middle" fill="${fill}" ${STROKE} stroke-width="${sw}">${ch}</text></g>`;
+const eye = (cx, cy, rx, ry, look = 0, sw = 14) =>
+  `<ellipse cx="${cx + sw * 0.6}" cy="${cy + sw * 0.8}" rx="${rx}" ry="${ry}" fill="#000"/>
+   <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#FDF1E1" stroke="#000" stroke-width="${sw}"/>
+   <ellipse cx="${cx + look}" cy="${cy}" rx="${rx * 0.22}" ry="${ry * 0.36}" fill="#000"/>
+   <ellipse cx="${cx + look - rx * 0.06}" cy="${cy - ry * 0.14}" rx="${rx * 0.07}" ry="${ry * 0.1}" fill="#fff"/>`;
+const svg = (body, bg) => `<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">${bg}${body}</svg>`;
+const flat = c => `<rect width="512" height="512" fill="${c}"/>`;
+const grad = (a, b, id) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="512" height="512" fill="url(#${id})"/>`;
+
+const PROPS = [
+  { id: "A", name: "A. K + les yeux, fond jaune", text: "Le début du nom avec les deux yeux « OO » du logo : on reconnaît KibooM tout de suite.",
+    svg: () => svg(`<g transform="translate(256 256) scale(0.8) translate(-273 -238)">` + letter("K", 178, 352, 300, "#FF1F1F", -6) + eye(318, 268, 54, 62, 10) + eye(420, 268, 54, 62, 10) + `</g>`, flat("#FFC000")) },
+  { id: "B", name: "B. K + les yeux, fond bleu", text: "La même, sur le bleu de KibooM : plus calme, ressort bien sur un fond d'écran clair.",
+    svg: () => svg(`<g transform="translate(256 256) scale(0.8) translate(-273 -238)">` + letter("K", 178, 352, 300, "#FF1F1F", -6) + eye(318, 268, 54, 62, 10) + eye(420, 268, 54, 62, 10) + `</g>`, grad("#4F4FF5", "#2E2EC4", "gB")) },
+  { id: "C", name: "C. La tête KibooM", text: "Les deux yeux « OO » et un grand sourire en M : un petit personnage qui regarde l'enfant.",
+    svg: () => svg(eye(190, 220, 74, 84, 14, 16) + eye(322, 220, 74, 84, 14, 16) +
+      `<path d="M150 330 Q256 430 362 330" fill="none" stroke="#000" stroke-width="30" stroke-linecap="round" transform="translate(6 8)"/>
+       <path d="M150 330 Q256 430 362 330" fill="none" stroke="#FF7A1A" stroke-width="30" stroke-linecap="round"/>`, grad("#4F4FF5", "#7B2FE0", "gC")) },
+  { id: "D", name: "D. Une carte qui regarde", text: "Une carte de KibooM avec les deux yeux et un K dans les coins : les cartes et les yeux ensemble.",
+    svg: () => svg(`<g transform="rotate(-8 256 256)"><rect x="146" y="92" width="232" height="328" rx="26" fill="#000" transform="translate(10 12)"/>
+       <rect x="146" y="92" width="232" height="328" rx="26" fill="#fff" stroke="#000" stroke-width="12"/>
+       <rect x="164" y="110" width="196" height="292" rx="16" fill="none" stroke="#2563EB" stroke-width="10"/>
+       <text x="190" y="168" font-family="Luckiest Guy" font-size="56" text-anchor="middle" fill="#FF1F1F">K</text>
+       <text x="334" y="380" font-family="Luckiest Guy" font-size="56" text-anchor="middle" fill="#FF1F1F" transform="rotate(180 334 362)">K</text>
+       ${eye(214, 262, 40, 48, 8, 10)}${eye(306, 262, 40, 48, 8, 10)}</g>`, grad("#FFC000", "#FF8A00", "gD")) },
+  { id: "E", name: "E. Le grand K rouge", text: "La plus simple : se lit même en tout petit, mais ressemble moins à KibooM.",
+    svg: () => svg(letter("K", 256, 372, 330, "#FF1F1F", -6, 18), grad("#4F4FF5", "#2E2EC4", "gE")) },
+  { id: "F", name: "F. ZeMowg et ses yeux", text: "Le guide ZeMowg en photo, avec les yeux « OO » de KibooM en badge. (Photo : ZeMowg, création de l'artiste Xavier.)",
+    svg: () => svg(`<image href="../zemowg/zemowg.webp" x="-110" y="-30" width="732" height="517" preserveAspectRatio="xMidYMid slice"/>
+       <rect x="300" y="330" width="170" height="110" rx="55" fill="#FFC000" stroke="#000" stroke-width="10"/>
+       ${eye(352, 385, 30, 36, 5, 8)}${eye(420, 385, 30, 36, 5, 8)}`, flat("#5B4A3A")) },
+];
+
+let likes = [];
+try { likes = JSON.parse(localStorage.getItem("kiboom.logoLikes") || "[]"); } catch (e) {}
+const save = () => { try { localStorage.setItem("kiboom.logoLikes", JSON.stringify(likes)); } catch (e) {} };
+const showMine = () => { document.getElementById("mine").textContent = likes.length ? "Tes préférées : " + likes.sort().join(", ") + ". Dis-le-moi dans la conversation !" : ""; };
+
+const grid = document.getElementById("grid");
+for (const P of PROPS) {
+  const s = P.svg();
+  const app = (cls) => `<div class="app"><div class="ico">${s}</div>KibooM</div>`;
+  const other = (e, n) => `<div class="app"><div class="ico other">${e}</div>${n}</div>`;
+  const el = document.createElement("section");
+  el.className = "prop";
+  el.innerHTML = `<h2>${P.name}</h2><div class="big">${s}</div><p>${P.text}</p>
+    <div class="screens"><div class="screen dark">${other("📷", "Photos")}${app()}${other("☁️", "Météo")}</div>
+      <div class="screen light">${other("📷", "Photos")}${app()}${other("🎵", "Musique")}</div></div>
+    <div class="tiny"><div class="ico">${s}</div>Onglet du navigateur</div>
+    <button class="vote" type="button" aria-pressed="${likes.includes(P.id)}">❤️ J'aime</button>`;
+  // Chaque SVG doit avoir ses propres identifiants de dégradé (sinon ils se mélangent dans la page).
+  el.querySelectorAll("svg").forEach((g, i) => g.querySelectorAll("[id]").forEach(d => {
+    const id = d.id, nid = id + "-" + i; d.id = nid;
+    g.querySelectorAll(`[fill="url(#${id})"]`).forEach(x => x.setAttribute("fill", `url(#${nid})`));
+  }));
+  el.querySelector(".vote").onclick = e => {
+    likes = likes.includes(P.id) ? likes.filter(x => x !== P.id) : likes.concat(P.id);
+    e.currentTarget.setAttribute("aria-pressed", likes.includes(P.id)); save(); showMine();
+  };
+  grid.append(el);
+}
+showMine();
+</script>
+</body>
+</html>

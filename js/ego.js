@@ -176,7 +176,7 @@ const Ego = (() => {
     const avatar = Store.avatar;
     box().innerHTML = `<div class="ego-hub-head">
         ${avatar ? `<span class="card face ego-hub-avatar" style="background-image:url(${cardImg(avatar)})" role="img" aria-label="${esc(charName(avatar))}"></span>` : `<span class="ego-mirror" aria-hidden="true">🪞</span>`}
-        <div><p class="ego-lead">${CHAPTERS.some(c => last(c)) ? "" : E().welcome.replace("{name}", esc(Store.player || "")) + " "}${E().intro}</p><p class="ego-sub">${E().hubHint}</p>
+        <div><p class="ego-lead">${typeof ZeMowg !== "undefined" ? ZeMowg.face("ego-zm") + " " : ""}${CHAPTERS.some(c => last(c)) ? "" : E().welcome.replace("{name}", esc(Store.player || "")) + " "}${E().intro}</p><p class="ego-sub">${E().hubHint}</p>
           <button class="act ghost ego-change-avatar" type="button" data-a="avatar">🖼️ ${avatar ? E().changeAvatar : E().chooseAvatar}</button>
           <button class="act ghost ego-change-avatar" type="button" data-a="lines">✍️ ${T.repliques.button}</button></div>
       </div>
