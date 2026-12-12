@@ -48,10 +48,11 @@ const GameDesk = (() => {
   }
 
   function texts(sec, g) {
-    const name = (T.games[g.id] || {}).name || g.id;
-    sec.querySelector('[data-gd="games"]').textContent = T.nav ? T.nav.games : "KiJeux";
-    sec.querySelector('[data-gd="name"]').textContent = name;
-    sec.querySelector('[data-gd="this"]').textContent = D().thisGame || "";
+    if (g) {
+      sec.querySelector('[data-gd="games"]').textContent = T.nav ? T.nav.games : "KiJeux";
+      sec.querySelector('[data-gd="name"]').textContent = (T.games[g.id] || {}).name || g.id;
+      sec.querySelector('[data-gd="this"]').textContent = D().thisGame || "";
+    }
     const say = sec.querySelector('[data-gd="ready"]'); if (say && !say.dataset.said) say.textContent = D().ready || "";
     const av = Store.avatar;
     sec.querySelector(".gd-av").innerHTML = av ? `<img src="assets/cutouts/${av}.webp" alt="">` : "💬";
@@ -70,10 +71,56 @@ const GameDesk = (() => {
     if (mood.parentNode !== home.parent) { home.parent.insertBefore(mood, home.before); home.parent.insertBefore(chrono, home.before); }
   }
 
+  /* ---------- Kimind (une place à part) : même idée, avec son historique à droite ---------- */
+  let kmHome = null;                          // où remettre les boutons de Kimind et la phrase du jeu
+  function kimindOn(v) {
+    const scr = $("game-screen"), layout = scr.querySelector(".layout"), hist = scr.querySelector(".history-col");
+    if (!scr.classList.contains("gd")) {
+      scr.classList.add("gd", "gk");
+      kmHome = { btns: $("game-btns").parentNode, btnsBefore: $("game-btns").nextSibling, tag: $("tagline").parentNode, tagBefore: $("tagline").nextSibling };
+      const head = document.createElement("div");
+      head.className = "gk-head";
+      head.innerHTML = `<p class="gd-crumbs"><a href="#" data-gd="kimind"></a> › <span data-gd="name"></span></p>
+        <div class="other-head"><span class="gd-face gk-face" aria-hidden="true"><i>?</i><i>?</i></span>
+        <div><h2 class="other-title" data-gd="title"></h2></div><div class="other-ctrl"></div></div>`;
+      head.querySelector("a").onclick = e => { e.preventDefault(); const a = document.querySelector('#main-nav [data-nav="kimind"]'); if (a) a.click(); };
+      head.querySelector(".other-head > div:not(.other-ctrl)").append($("tagline"));
+      head.querySelector(".other-ctrl").append($("game-btns"));
+      scr.prepend(head);
+      const side = document.createElement("aside");
+      side.className = "gd-side gk-side";
+      side.innerHTML = `<div class="panel gd-coach"><span class="gd-av"></span><div class="gd-say" data-gd="ready"></div></div><div class="panel gd-box gd-mood"></div>`;
+      layout.insertBefore(side, hist); side.append(hist);
+    }
+    const V = (T.versions || {})[v.id] || {};
+    scr.querySelector('[data-gd="kimind"]').textContent = T.nav ? T.nav.kimind : "Kimind";
+    scr.querySelector('[data-gd="name"]').textContent = V.name || v.id;
+    scr.querySelector('[data-gd="title"]').textContent = V.name || v.id;
+    texts(scr, null);
+    const mood = $("mood-bar"), chrono = $("chrono-bar");
+    if (!home) home = { parent: mood.parentNode, before: chrono.nextSibling };
+    scr.querySelector(".gd-mood").append(mood);
+    scr.querySelector(".gk-head .other-ctrl").append(chrono);
+  }
+  function kimindOff() {
+    const scr = $("game-screen");
+    if (!scr.classList.contains("gd")) return;
+    unpark();
+    const head = scr.querySelector(".gk-head"), side = scr.querySelector(".gk-side"), hist = side && side.querySelector(".history-col");
+    if (kmHome) { kmHome.btns.insertBefore($("game-btns"), kmHome.btnsBefore); kmHome.tag.insertBefore($("tagline"), kmHome.tagBefore); }
+    if (hist) side.parentNode.insertBefore(hist, side);
+    if (side) side.remove();
+    if (head) head.remove();
+    scr.classList.remove("gd", "gk");
+  }
+
   function apply() {
     if (!T) return;
     const id = location.hash.slice(1), g = typeof GAMES !== "undefined" && GAMES.find(x => x.id === id);
-    document.body.classList.toggle("gd-on", !!(g && DESK.matches));
+    const v = typeof VERSIONS !== "undefined" && VERSIONS.find(x => x.id === id);
+    document.body.classList.toggle("gd-on", !!((g || v) && DESK.matches));
+    if (!v || !DESK.matches) kimindOff();
+    if (v && DESK.matches) { GAMES.forEach(x => undo($(x.screen))); kimindOn(v); return; }
     if (!g || !DESK.matches) {
       unpark();
       GAMES.forEach(x => undo($(x.screen)));
