@@ -1150,10 +1150,21 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
     background: var(--panel); box-shadow: 0 0 0 100vmax var(--panel), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
   header .logo { font-size: 1.9rem; }
   .main-nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
-  .main-nav a { padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
-  .main-nav a:hover, .main-nav a.on { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand-ink); }
-  .main-nav a.hot { color: #F26B00; }
-  .main-nav a.hot.on, .main-nav a.hot:hover { background: #FFF0E0; color: #E05A00; }
+  /* Chaque rubrique a sa couleur (choix de l'auteure) : Accueil le bleu KibooM, Kichallenge l'orange,
+     les autres les couleurs du logo, Ego ZeMowg un marron clair (ZeMowg est en chocolat). */
+  .main-nav a { --c: var(--brand); padding: 8px 14px; border-radius: 999px; font-weight: 600; color: var(--c); text-decoration: none; white-space: nowrap; }
+  .main-nav a[data-nav="kimind"] { --c: #E31B1B; }
+  .main-nav a[data-nav="challenge"] { --c: #F26B00; }
+  .main-nav a[data-nav="games"] { --c: #0093C4; }
+  .main-nav a[data-nav="fun"] { --c: #D99A00; }
+  .main-nav a[data-nav="ego"] { --c: #B27A4B; }
+  .main-nav a:hover, .main-nav a.on { background: color-mix(in srgb, var(--c) 13%, transparent); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .main-nav a { --c: #A9A9FF; } :root:not([data-theme="light"]) .main-nav a[data-nav="kimind"] { --c: #FF6B6B; } :root:not([data-theme="light"]) .main-nav a[data-nav="challenge"] { --c: #FF9A3D; } :root:not([data-theme="light"]) .main-nav a[data-nav="games"] { --c: #3CC4F0; } :root:not([data-theme="light"]) .main-nav a[data-nav="fun"] { --c: #FFC83D; } :root:not([data-theme="light"]) .main-nav a[data-nav="ego"] { --c: #D9A273; } }
+
+  /* ZeMowg en grand sur la page de lancement : la photo seule, allongée, sans rond ni cadre. */
+  .home-zm, .home-zm .zm-face, .home-zm .zm-face.big { border-radius: 16px; }
+  .home-zm .zm-face.big { width: 210px; height: 150px; background: none; box-shadow: none; }
+  .home-zm .zm-face img { object-position: 50% 58%; transform: scale(1.12); transform-origin: 50% 58%; }
   .nav-who { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; border: 0; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--page); white-space: nowrap; }
   .nav-who:hover { box-shadow: inset 0 0 0 2px var(--brand-soft); }
   .nav-who img { width: 34px; height: 34px; border-radius: 50%; object-fit: contain; background: var(--panel); padding: 2px; }
