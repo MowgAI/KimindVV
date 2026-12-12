@@ -429,6 +429,7 @@
     $("fun-title").textContent = T.funTitle;
     $("perso-title").textContent = T.persoTitle;
     Home.texts(T);
+    if (typeof GameDesk !== "undefined") GameDesk.texts(T);
     $("games-title").textContent = T.gamesTitle;
     GameAudio.texts(T);
     Stats.texts(T);
