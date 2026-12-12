@@ -149,7 +149,7 @@ const Ego = (() => {
     if (!T) return;
     $("ego-title").textContent = "🪞 " + E().title;
     $("ego-menu").textContent = "☰ " + T.menu;
-    ({ hub, quiz, family: familyStep, character: characterStep, result, challenge, done, avatarFamily, avatarCharacter, lines, tastes, knows, tot, univers }[step] || hub)();
+    ({ hub, quiz, family: familyStep, character: characterStep, result, challenge, done, avatarFamily, avatarCharacter, lines, tastes, knows, tot, univers, mentaliste }[step] || hub)();
     window.scrollTo(0, 0);
   }
 
@@ -195,10 +195,11 @@ const Ego = (() => {
             ${r && ch !== "identity" ? `<button class="act ghost" type="button" data-see="${ch}">${E().see}</button>` : ""}
           </div>
         </section>`;
-      }).join("")}${tastesCard()}${knowsCard()}</div>
+      }).join("")}${tastesCard()}${knowsCard()}${typeof Mentaliste !== "undefined" ? Mentaliste.cardHTML(6, E().toDo) : ""}</div>
       <p class="ego-change">🌱 ${E().mayChange}</p>`;
     on("[data-a=tastes]", () => { step = "tastes"; tastesRec = null; render(); });
     on("[data-a=knows]", () => { step = "knows"; render(); });
+    on("[data-a=mentaliste]", () => { step = "mentaliste"; render(); });
     on("[data-a=avatar]", () => { step = "avatarFamily"; render(); });
     on("[data-a=lines]", () => { step = "lines"; render(); });
     box().querySelectorAll("[data-start]").forEach(b => { b.onclick = () => begin(b.dataset.start, null); });
@@ -385,6 +386,8 @@ const Ego = (() => {
     on("[data-a=univers]", () => { step = "univers"; render(); });
   }
   // « Ceci ou cela ? » et « Mon univers » (js/gouts.js) : on revient ensuite à « Mes goûts ».
+  // « ZeMowg le mentaliste » (js/mentaliste.js) : il devine les goûts de l'enfant sur les cartes.
+  function mentaliste() { Mentaliste.start(box(), () => { step = "hub"; render(); }); }
   function tot() { Gouts.renderTot(box(), () => { step = "tastes"; render(); }); }
   function univers() { Gouts.renderUnivers(box(), () => { step = "tastes"; render(); }); }
 

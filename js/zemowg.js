@@ -158,6 +158,7 @@ const ZeMowg = (() => {
     const tot = Gouts.summary();
     if (tot.length) goo.push(fact("tot", Z().totFact + " " + tot.map(x => x.text).join(", "), "told", { fix: "tot" }));
     if (Gouts.univers().items.length) goo.push(fact("univers", Z().universFact, "told", { fix: "univers", html: Gouts.universLine() }));
+    if (typeof Mentaliste !== "undefined") Mentaliste.facts().forEach(f => goo.push(fact(f.id, f.text, "guess", { why: f.why })));
     out.push({ id: "tastes", icon: "❤️", facts: goo });
 
     // 👀 Ce que j'ai remarqué en jouant (traces des jeux), comparé à lui-même seulement.
