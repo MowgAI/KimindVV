@@ -1154,6 +1154,35 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
 .mt-talk .mt-say { box-shadow: none; padding: 0; background: none; }
 .mt-talk-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .mt-talk-form input { flex: 1 1 220px; font: inherit; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); }
+.mt-fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.mt-fam { background: var(--panel); border-radius: 18px; padding: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.08); border-top: 5px solid var(--fc, #888); display: flex; flex-direction: column; gap: 6px; }
+.mt-blue { --fc: #1F6FE5; } .mt-green { --fc: #22A45D; } .mt-red { --fc: #E5383B; } .mt-yellow { --fc: #F2B705; }
+.mt-fam h3 { margin: 0; }
+.mt-fam-cards { display: flex; gap: 4px; }
+.mt-fam-n { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.mt-fam-btns { margin: 4px 0 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.mt-bar { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.mt-bar i { display: block; height: 100%; background: var(--fc, var(--brand)); transition: width .3s; }
+.mt-note { margin: 0; color: var(--ink-soft); }
+.mt-tag { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+.mt-qs { display: flex; flex-direction: column; gap: 18px; }
+.mt-q p { margin: 0 0 8px; font-size: 1.2rem; font-weight: 700; }
+.mt-q div { display: flex; gap: 8px; flex-wrap: wrap; }
+.mt-opt { font-size: 1.1rem; padding: 10px 18px; }
+.mt-opt[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+.mt-rank { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.mt-rank li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--panel); border-radius: 14px; padding: 10px 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); cursor: grab; }
+.mt-rank li.dragging { opacity: .4; }
+.mt-pos { position: absolute; top: 6px; left: 8px; font-weight: 800; color: var(--brand-ink); }
+.mt-rank li:nth-child(-n+3) .mt-pos { color: #E0408A; }
+.card.mt-rk { --w: 64px; }
+.mt-rk-name { font-size: .85rem; font-weight: 600; text-align: center; }
+.mt-arrows { display: flex; gap: 4px; }
+.mt-arrows button { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--page); color: var(--ink); border-radius: 8px; padding: 2px 8px; cursor: pointer; }
+.mt-arrows button:disabled { opacity: .3; cursor: default; }
+.mt-r-dislike { border-left: 5px solid #8B8BA8; } .mt-r-fear { border-left: 5px solid #7C3AED; } .mt-r-like { border-left: 5px solid #E0408A; }
+.mt-rests { background: var(--panel); border-radius: 18px; padding: 12px 16px; display: grid; gap: 6px; }
+.mt-rest { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
 /* ==========================================================================
    VERSION ORDINATEUR (≥ 641 px), étape 1 de la maquette validée par l'auteure (maquette/index.html) :

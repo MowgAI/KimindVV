@@ -372,14 +372,23 @@ const Stats = (() => {
     // « Mon univers » : univers_sticker(Joueur, Type (emoji | card | text), Contenu), pour l'univers actuel.
     (d.tot || []).forEach(t => line("this_or_that(" + atom(Store.playerId(t.player || "joueur")) + ", " + atom(t.id) + ", " + t.answer + ", " + atom(new Date(t.time).toISOString()) + ")."));
     Object.entries(d.univers || {}).forEach(([p, u]) => (u.items || []).forEach(it => line("univers_sticker(" + atom(Store.playerId(p)) + ", " + (it.card ? "card, " + atom(it.card) : it.text ? "text, " + atom(it.text) : "emoji, " + atom(it.e)) + ").")));
-    // ZeMowg le mentaliste (js/mentaliste.js) : card_preference(Joueur, Carte, like | neutral | dislike, Date) ;
-    // mentalist_rule(Joueur, like | dislike, [Concepts], yes | bit | no, Date) ; mentalist_talk(Joueur, Sujet, Texte, Date) ;
-    // card_concept(Carte, Concept) : la BK des cartes (lang/bk-cartes.js), fermée par « est un ».
+    // ZeMowg le mentaliste (js/mentaliste.js), BK individuelle de l'enfant sur les cartes :
+    // card_like(Joueur, Carte, like | neutral | dislike, Date) ; card_fear(Joueur, Carte, yes | no, Date) (dernière étiquette) ;
+    // card_rank(Joueur, Famille, Rang, Carte) (dernier classement) ; mentalist_rule(Joueur, like | dislike | fear, [Concepts], yes | bit | no, Date) ;
+    // mentalist_talk(Joueur, Sujet, Texte, Date) ; card_concept(Carte, Concept) : la BK des cartes (lang/bk-cartes.js), fermée par « est un ».
     const ts = t => atom(new Date(t).toISOString());
-    (d.mentaliste || []).filter(m => m.card !== "*").forEach(m => line("card_preference(" + atom(Store.playerId(m.player || "joueur")) + ", " + atom(m.card) + ", " + m.answer + ", " + ts(m.time) + ")."));
-    (d.mentalRules || []).forEach(r => line("mentalist_rule(" + atom(Store.playerId(r.player || "joueur")) + ", " + r.pol + ", [" + r.h.map(atom).join(", ") + "], " + r.answer + ", " + ts(r.time) + ")."));
-    (d.mentalTalk || []).forEach(t => line("mentalist_talk(" + atom(Store.playerId(t.player || "joueur")) + ", " + atom(t.topic) + ", " + atom(t.text) + ", " + ts(t.time) + ")."));
-    if ((d.mentaliste || []).length && typeof Mentaliste !== "undefined") Mentaliste.bkFacts().forEach(b => b.concepts.forEach(c => line("card_concept(" + atom(b.card) + ", " + atom(c) + ").")));
+    if (typeof Mentaliste !== "undefined") {
+      const md = Mentaliste.exportData();
+      Object.entries(md.tags).forEach(([p, cards]) => Object.values(cards).forEach(r => {
+        const S = atom(Store.playerId(p || "joueur"));
+        if (r.like) line("card_like(" + S + ", " + atom(r.card) + ", " + r.like + ", " + ts(r.time) + ").");
+        if (r.fear) line("card_fear(" + S + ", " + atom(r.card) + ", " + r.fear + ", " + ts(r.time) + ").");
+      }));
+      Object.entries(md.ranks).forEach(([p, fams]) => Object.values(fams).forEach(r => r.order.forEach((c, i) => line("card_rank(" + atom(Store.playerId(p || "joueur")) + ", " + atom(r.family) + ", " + (i + 1) + ", " + atom(c) + ")."))));
+      (d.mentalRules || []).filter(r => r.h).forEach(r => line("mentalist_rule(" + atom(Store.playerId(r.player || "joueur")) + ", " + r.pol + ", [" + r.h.map(atom).join(", ") + "], " + r.answer + ", " + ts(r.time) + ")."));
+      (d.mentalTalk || []).forEach(t => line("mentalist_talk(" + atom(Store.playerId(t.player || "joueur")) + ", " + atom(t.topic) + ", " + atom(t.text) + ", " + ts(t.time) + ")."));
+      if ((d.cardTags || []).length) Mentaliste.bkFacts().forEach(b => b.concepts.forEach(c => line("card_concept(" + atom(b.card) + ", " + atom(c) + ").")));
+    }
     // BabyCyber (js/babycyber.js) : babycyber_choice(Joueur, Partie, Scène, Manche, real | fake | ask | sniff, Indice, Date) ;
     // babycyber_end(Joueur, Partie, Erreurs, Demandes à un grand).
     (d.babycyber || []).forEach(b => {
