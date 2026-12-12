@@ -39,9 +39,93 @@ const Home = (() => {
     if (b) b.hidden = !(typeof Install !== "undefined" && Install.can());
   });
 
+  /* ---------- Page de lancement, version ordinateur (maquette validée par l'auteure) ----------
+     Deux colonnes (logo, slogan, ZeMowg, « Continuer mon aventure » à gauche ; éventail de cartes à
+     droite), bannières Kimind et Kichallenge, les KiJeux avec leurs personnages (sans la carte, choisis
+     par l'auteure), Amusement, « Avec ZeMowg » et le pied de page pour les parents.
+     Le téléphone garde la page d'avant (render). */
+  const DESK = window.matchMedia("(min-width: 641px)");
+  DESK.addEventListener("change", () => { if (!$("home").hidden) render(); });
+  const GAME_ART = { kimba: "green-9", kiplus: "blue-1", kijun: "yellow-6", kipharaon: "red-7", kidory: "blue-6",
+    kibal: "yellow-5", kipotter: "green-7", kicompuzzle: "blue-2", kipuzzle: "blue-4", kiduel: "red-10" };
+  const FAMILY = { blue: "t-blue", green: "t-green", red: "t-red", yellow: "t-yellow" };
+  const FAN = [["green", 7, -150, -46, -18], ["red", 9, -100, -56, -8], ["blue", 10, -50, -62, 0], ["yellow", 5, 0, -56, 8], ["blue", 3, 50, -46, 18]];
+
+  function renderDesk() {
+    const H = T.home, D = H.desk, box = $("home");
+    const zmUrl = typeof ZeMowg !== "undefined" ? ZeMowg.pageUrl() : "zemowg/index.html";
+    const tile = (a, ic, title, text, cls = "", attrs = "") => `<${a ? "a" : "button"} class="hd-tile ${cls}" ${a ? `href="${a}" target="_blank" rel="noopener"` : 'type="button"'} ${attrs}><span class="hd-ic">${ic}</span><span><b>${title}</b><span>${text}</span></span></${a ? "a" : "button"}>`;
+    const games = (typeof GAMES !== "undefined" ? GAMES : []).filter(g => GAME_ART[g.id] && T.games[g.id]).map(g => {
+      const art = GAME_ART[g.id], G = T.games[g.id];
+      return `<button class="hd-game" type="button" data-game="${g.id}"><span class="hd-art ${FAMILY[art.split("-")[0]]}"><img src="assets/cutouts/${art}.webp" alt=""></span>
+        <span class="hd-body"><b>${G.name}</b><span>${G.subtitle}</span><span class="act">${T.versionPlay || D.play}</span></span></button>`;
+    }).join("");
+    box.innerHTML = `<div class="home-page home-desk">
+      <section class="hd-hero">
+        <div class="hd-left">
+          <h1 class="home-logo kiboom" aria-label="KibooM">${logoHTML()}</h1>
+          <p class="home-pitch">${H.pitch}</p>
+          <div class="home-guide">${typeof ZeMowg !== "undefined"
+            ? `<a class="home-zm" href="${zmUrl}" target="_blank" rel="noopener" title="${H.zemowg}" aria-label="${H.zemowg}">${ZeMowg.face("big")}</a>` : ""}
+            <div class="home-bubble"><p class="home-soon">${H.soon}</p>
+              <button class="act home-ego" type="button" data-a="ego-guide">💬 ${H.egoGo}</button></div></div>
+          ${forYou()}
+          <button class="act ghost hd-install" type="button" data-a="install" ${typeof Install !== "undefined" && Install.can() ? "" : "hidden"}>📲 ${H.install}</button>
+        </div>
+        <div class="hd-fan" aria-hidden="true"><div class="hd-blob"></div>${FAN.map(([c, v, x, y, r]) =>
+          `<img src="assets/cards/${c}-${v}.webp" alt="" style="translate:${x}% ${y}%;rotate:${r}deg">`).join("")}</div>
+      </section>
+      ${typeof ZeMowg !== "undefined" ? ZeMowg.guessCardHTML() : ""}
+      <div class="hd-features">
+        <button class="hd-feature kimind" type="button" data-go="kimind-title"><span><b>${H.kimind.title}</b><span>${H.kimind.text}</span></span>
+          <span class="hd-qcards">${"<i>?</i>".repeat(4)}</span><span class="hd-cta">${H.kimind.go}</span></button>
+        <button class="hd-feature chal" type="button" data-a="challenge"><span><b>${H.challenge.title}</b><span>${D.challenge}</span>${typeof Kichallenge !== "undefined" && Kichallenge.recordLine() ? `<em class="hd-record">🏆${Kichallenge.recordLine()}</em>` : ""}</span>
+          <img class="hd-chal-card" src="assets/cards/blue-10.webp" alt=""><span class="hd-cta">🔥 ${H.challenge.go}</span></button>
+      </div>
+      <div class="hd-sec"><h2>${H.games.title}</h2><button type="button" data-go="games-title">${D.all} →</button></div>
+      <div class="hd-games">${games}</div>
+      <div class="hd-sec"><h2>${H.fun.title}</h2></div>
+      <div class="hd-tiles">
+        ${tile("", `<img src="assets/cutouts/blue-6.webp" alt="">`, "BabyCyber", D.baby, "t-violet", 'data-a="babycyber"')}
+        ${tile("", "🧪", H.fun.invente, D.invente, "", 'data-a="invente"')}
+        ${tile("", "🔍", H.fun.intrus, D.intrus, "", 'data-a="intrus"')}
+        ${tile("", "🎪", H.fun.parade, D.parade, "", 'data-a="parade"')}
+      </div>
+      <div class="hd-sec"><h2>${D.withZm}</h2></div>
+      <div class="hd-tiles">
+        ${tile("", `<img src="zemowg/zemowg.webp" alt="">`, H.perso.ego, D.ego, "star", 'data-a="ego"')}
+        ${tile("", "📊", H.perso.stats, D.stats, "", 'data-a="stats"')}
+        ${tile(KIBOO_URL, `<img src="assets/cards/red-9.webp" alt="">`, H.kiboo.title + " ↗", D.kiboo)}
+        ${tile(zmUrl, "🐾", H.zemowg, D.zemowg + " ↗")}
+      </div>
+      <footer class="hd-foot"><div class="hd-foot-in">
+        <div><span class="kiboom hd-foot-logo" aria-label="KibooM">${logoHTML()}</span>
+          <h3>${D.parents}</h3><ul class="hd-checks">${D.promises.map(p => `<li>${p}</li>`).join("")}</ul></div>
+        <div><h3>KibooM</h3><ul><li><button type="button" data-a="stats">${H.perso.stats}</button></li><li><button type="button" data-a="player">${H.perso.player}</button></li><li><a href="${zmUrl}" target="_blank" rel="noopener">${H.zemowg} ↗</a></li></ul></div>
+        <div><h3>${D.credits}</h3><ul>${D.creditLines.map(c => `<li>${c}</li>`).join("")}</ul></div>
+      </div><p class="hd-foot-bottom">© MowgAI — KibooM, Ze adaptive learning app by ZeMowg</p></footer>
+    </div>`;
+    box.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { close(); location.hash = ""; setTimeout(() => $(b.dataset.go).scrollIntoView({ behavior: "smooth" }), 50); }; });
+    box.querySelectorAll("[data-game]").forEach(b => { b.onclick = () => { close(); location.hash = b.dataset.game; }; });
+    const on = (a, f) => box.querySelectorAll(`[data-a=${a}]`).forEach(b => { b.onclick = f; });
+    on("challenge", () => { close(); location.hash = "kichallenge"; });
+    on("babycyber", () => { close(); location.hash = "babycyber"; });
+    on("invente", () => { close(); location.hash = "invente"; });
+    on("intrus", () => { close(); location.hash = "intrus"; });
+    on("parade", () => { close(); Parade.open(T, $("lang").value); });
+    on("ego", () => { close(); location.hash = "ego"; });
+    on("ego-guide", () => { close(); location.hash = "ego"; });
+    on("stats", () => { close(); location.hash = "stats"; });
+    on("player", () => Stats.askPlayer(render));
+    on("install", () => Install.go());
+    if (typeof Parcours !== "undefined") Parcours.wire(box, render);
+    if (typeof ZeMowg !== "undefined") ZeMowg.wire(box, render);
+  }
+
   function render() {
     const H = T.home;
     const box = $("home");
+    if (DESK.matches && H.desk) return renderDesk();
     box.innerHTML = `${waves()}
       <div class="home-langs" role="group" aria-label="${T.language}">${Object.keys(LANGS).map(l =>
         `<button type="button" data-lang="${l}" aria-pressed="${l === $("lang").value}">${l.toUpperCase()}</button>`).join("")}</div>
