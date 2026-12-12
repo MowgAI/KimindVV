@@ -1130,6 +1130,72 @@ body.on-menu #btn-home { display: inline-flex; }
 /* Cartes du menu qui sont des liens (Kiboo, ZeMowg) : même allure que les boutons. */
 a.version.version-link { text-decoration: none; color: inherit; cursor: pointer; }
 
+/* ==========================================================================
+   VERSION ORDINATEUR (≥ 641 px), étape 1 de la maquette validée par l'auteure (maquette/index.html) :
+   la charte (ombres douces au lieu des grosses bordures, mêmes arrondis, boutons qui se soulèvent)
+   et la barre de navigation toujours en haut. Rien ici ne touche la version téléphone.
+   ========================================================================== */
+.main-nav, .nav-who { display: none; }
+@media (min-width: 641px) {
+  :root { --r: 18px; --nav-h: 68px;
+    --shadow: 0 1px 2px rgba(30,22,48,.06), 0 6px 20px rgba(30,22,48,.07);
+    --shadow-up: 0 2px 4px rgba(30,22,48,.08), 0 16px 34px rgba(30,22,48,.13); }
+  :root { --page: #F7F5FC; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #17111F; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35); --shadow-up: 0 2px 4px rgba(0,0,0,.45), 0 16px 34px rgba(0,0,0,.5); } }
+  :root[data-theme="dark"] { --page: #17111F; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35); --shadow-up: 0 2px 4px rgba(0,0,0,.45), 0 16px 34px rgba(0,0,0,.5); }
+
+  /* La barre de navigation : toute la largeur, collée en haut, au-dessus de la page de lancement. */
+  .wrap { padding-top: 0; }
+  header { position: sticky; top: 0; z-index: 30; min-height: var(--nav-h); flex-wrap: nowrap; gap: 20px; margin-bottom: 8px;
+    background: var(--panel); box-shadow: 0 0 0 100vmax var(--panel), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
+  header .logo { font-size: 1.9rem; }
+  .main-nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+  .main-nav a { padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--ink-soft); text-decoration: none; white-space: nowrap; }
+  .main-nav a:hover, .main-nav a.on { background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand-ink); }
+  .main-nav a.hot { color: #F26B00; }
+  .main-nav a.hot.on, .main-nav a.hot:hover { background: #FFF0E0; color: #E05A00; }
+  .nav-who { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; border: 0; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--page); white-space: nowrap; }
+  .nav-who:hover { box-shadow: inset 0 0 0 2px var(--brand-soft); }
+  .nav-who img { width: 34px; height: 34px; border-radius: 50%; object-fit: contain; background: var(--panel); padding: 2px; }
+  .nav-who-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); }
+  #btn-home, body.on-menu #btn-home, #player-btn { display: none; }
+  .head-right { flex-wrap: nowrap; }
+  #btn-settings { width: 42px; height: 42px; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); box-shadow: none; }
+  /* Les boutons de Kimind (Menu, Niveau…) passent sous la barre, sur leur propre ligne. */
+  header:has(#game-btns:not([hidden])) { flex-wrap: wrap; }
+  #game-btns:not([hidden]) { order: 5; flex-basis: 100%; justify-content: flex-end; padding-bottom: 10px; }
+  .head-right:has(#game-btns:not([hidden])) { display: contents; }
+  .head-settings { border: 0; box-shadow: var(--shadow-up); }
+
+  /* La page de lancement commence sous la barre ; la langue est dans ⚙️. */
+  .home { top: var(--nav-h); }
+  .home-langs { display: none; }
+  .menu-title, .other-head { scroll-margin-top: calc(var(--nav-h) + 12px); }
+  .play-col .statement { top: var(--nav-h); }
+  .history-col { top: calc(var(--nav-h) + 12px); max-height: calc(100vh - var(--nav-h) - 24px); }
+  .chrono-pill, .ch-banner { top: calc(var(--nav-h) + 8px); }
+  .rep-bubble { top: calc(var(--nav-h) + 10px); }
+
+  /* La charte : boutons (un principal plein, un secondaire en contour) qui se soulèvent. */
+  .act { transition: transform .15s, box-shadow .15s; box-shadow: 0 3px 10px color-mix(in srgb, var(--brand) 28%, transparent); }
+  .act:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 7px 16px color-mix(in srgb, var(--brand) 34%, transparent); }
+  .act.ghost { box-shadow: none; }
+  .act.ghost:not(:disabled):hover { box-shadow: 0 4px 12px rgba(30,22,48,.1); }
+  .act:disabled { box-shadow: none; }
+
+  /* Cartes du menu, panneaux, fenêtres : ombres douces au lieu des bordures. */
+  .versions { gap: 18px; }
+  .version { border: 0; border-radius: var(--r); box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s; }
+  .version:not(.soon):hover, .version:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-up); }
+  .version.extra { box-shadow: var(--shadow), inset 0 0 0 2px color-mix(in srgb, var(--brand) 14%, transparent); }
+  .version.for-you { box-shadow: var(--shadow), inset 0 0 0 2px var(--brand); }
+  .menu-title { font-size: 1.6rem; font-weight: 700; margin: 36px 0 16px; }
+  .panel, .statement, .history-col { border: 0; border-radius: var(--r); box-shadow: var(--shadow); }
+  .table { border-radius: var(--r); }
+  dialog { border: 0; border-radius: 22px; box-shadow: 0 24px 60px rgba(20,16,50,.3); }
+  select { border-width: 1px; border-radius: 999px; padding: 6px 12px; font-weight: 600; }
+}
+
 /* =====================================================================
    VERSION TÉLÉPHONE (décision de l'auteure) : règles réservées aux petits écrans (< 640 px),
    la version ordinateur ne change pas. Étape 1 : la page de lancement.
