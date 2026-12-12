@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette KibooM</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+/* Maquette de la version ordinateur « plus professionnelle » (pas reliée à l'appli : rien ne marche,
+   tout est pour voir). Charte : les couleurs des cartes en accent, le bleu KibooM pour les actions,
+   des ombres douces au lieu des grosses bordures, mêmes arrondis et mêmes espacements partout. */
+:root {
+  --brand: #4141EE; --brand-dark: #2E2EC4; --brand-soft: #ECECFE;
+  --red: #FF1F1F; --blue: #1D6BF3; --green: #16A34A; --yellow: #FFC000; --orange: #FF7A00;
+  --ink: #1E1630; --ink-soft: #5E5873; --line: #ECE8F4; --bg: #F7F5FC; --card: #fff;
+  --r: 18px; --shadow: 0 1px 2px rgba(30,22,48,.06), 0 6px 20px rgba(30,22,48,.07);
+  --shadow-up: 0 2px 4px rgba(30,22,48,.08), 0 16px 34px rgba(30,22,48,.13);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 Fredoka, system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* Logo (le même que dans l'appli) */
+.kiboom { display: inline-flex; align-items: center; gap: .02em; font-family: "Luckiest Guy"; line-height: 1; }
+.kiboom .kb { -webkit-text-stroke: .06em #000; paint-order: stroke fill; text-shadow: .05em .07em 0 #000; display: inline-block; }
+.kb-k { color: #FF1F1F; rotate: -6deg; } .kb-i { color: #00A3D9; rotate: -3deg; } .kb-b { color: #FFC000; rotate: 2deg; } .kb-m { color: #FF5500; rotate: 8deg; }
+.kiboom .kb-o { position: relative; width: .8em; height: .86em; border-radius: 50%; flex: none; background: #FDF1E1; border: .06em solid #000; box-shadow: .05em .07em 0 #000; }
+.kiboom .kb-o i { position: absolute; left: 50%; top: 50%; width: .17em; height: .3em; border-radius: 50%; background: #000; translate: -50% -50%; }
+
+/* Bandeau de la maquette (pour passer d'un écran à l'autre) */
+.mock-bar { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 8px; background: #1E1630; color: #fff; font-size: .9rem; }
+.mock-bar button { border: 0; border-radius: 999px; padding: 6px 14px; background: #3A3150; color: #fff; }
+.mock-bar button[aria-pressed=true] { background: var(--yellow); color: #1E1630; font-weight: 600; }
+
+/* 1. Barre de navigation, toujours la même */
+.nav { position: sticky; top: 42px; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav-in { max-width: 1240px; margin: 0 auto; padding: 10px 28px; display: flex; align-items: center; gap: 28px; }
+.nav .kiboom { font-size: 30px; }
+.nav-links { display: flex; gap: 4px; flex: 1; }
+.nav-links a { padding: 8px 14px; border-radius: 999px; font-weight: 500; color: var(--ink-soft); }
+.nav-links a:hover, .nav-links a.on { background: var(--brand-soft); color: var(--brand); }
+.nav-links a.hot { color: var(--orange); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.who { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; background: var(--bg); font-weight: 600; }
+.who img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #fff; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.1rem; }
+
+.page { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+.screen[hidden] { display: none; }
+
+/* Boutons : un principal plein, un secondaire en contour */
+.btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 600; font-size: 1rem; background: var(--brand); color: #fff; box-shadow: 0 4px 12px rgba(65,65,238,.3); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(65,65,238,.35); }
+.btn.ghost { background: #fff; color: var(--brand); box-shadow: inset 0 0 0 2px #D6D6FB; }
+.btn.small { padding: 8px 16px; font-size: .92rem; }
+
+/* 3. Page de lancement en deux colonnes */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 56px 0 40px; }
+.hero .kiboom { font-size: 92px; }
+.slogan { margin: 18px 0 24px; font-size: 1.6rem; font-weight: 600; }
+.slogan em { font-style: normal; color: var(--brand); }
+.guide { display: flex; align-items: center; gap: 16px; }
+.guide img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); flex: none; }
+.bubble { position: relative; background: #fff; border-radius: var(--r); padding: 14px 18px; box-shadow: var(--shadow); }
+.bubble::before { content: ""; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+.bubble p { margin: 0 0 10px; }
+.adventure { margin-top: 26px; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: var(--r); padding: 16px 18px; box-shadow: var(--shadow); border-left: 6px solid var(--yellow); }
+.adventure .mini { width: 54px; flex: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.15)); }
+.adventure h3 { margin: 0; font-size: 1rem; color: var(--ink-soft); font-weight: 500; }
+.adventure p { margin: 2px 0 0; font-weight: 600; font-size: 1.08rem; }
+.adventure .btn { margin-left: auto; }
+.fan { position: relative; height: 420px; }
+.blob { position: absolute; inset: 30px 10px 10px 40px; border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; background: radial-gradient(circle at 30% 30%, #FFE58A, #FFC000 70%); opacity: .9; }
+.fan img { position: absolute; width: 150px; border-radius: 10px; box-shadow: 0 12px 28px rgba(30,22,48,.25); left: 50%; top: 50%; }
+.tools { display: flex; gap: 8px; margin-top: 18px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: var(--shadow); font-size: .9rem; color: var(--ink-soft); }
+
+.sec-title { display: flex; align-items: baseline; justify-content: space-between; margin: 44px 0 16px; }
+.sec-title h2 { margin: 0; font-size: 1.6rem; }
+.sec-title a { color: var(--brand); font-weight: 600; }
+
+/* Kimind et Kichallenge : deux grandes bannières */
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.feature { position: relative; overflow: hidden; border-radius: 24px; padding: 28px; color: #fff; min-height: 210px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+.feature.kimind { background: linear-gradient(135deg, #4141EE, #2A1E8F); }
+.feature.chal { background: linear-gradient(135deg, #FF9A00, #FF5A1F); }
+.feature h3 { margin: 0; font: 400 2.2rem "Luckiest Guy"; letter-spacing: .02em; }
+.feature p { margin: 6px 0 0; max-width: 250px; opacity: .92; }
+.feature .btn { background: #fff; color: var(--ink); box-shadow: none; align-self: flex-start; }
+.qcards { position: absolute; right: 26px; top: 50%; translate: 0 -50%; display: flex; gap: 10px; }
+.qcards span { width: 58px; height: 82px; border-radius: 10px; background: #fff; display: grid; place-items: center; font: 400 2rem "Luckiest Guy"; color: var(--brand); rotate: -6deg; box-shadow: 0 8px 16px rgba(0,0,0,.2); }
+.qcards span:nth-child(2) { rotate: 3deg; translate: 0 -8px; } .qcards span:nth-child(3) { rotate: -2deg; } .qcards span:nth-child(4) { rotate: 7deg; translate: 0 -6px; }
+.chal-card { position: absolute; right: 34px; top: 50%; translate: 0 -50%; width: 120px; rotate: 8deg; border-radius: 10px; box-shadow: 0 12px 24px rgba(0,0,0,.25); }
+.record { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.22); font-weight: 600; font-size: .9rem; }
+
+/* 4. Cartes des jeux : même taille, personnage en grand, une ligne, un bouton */
+.games { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.game { background: #fff; border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; }
+.game:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); }
+.game .art { height: 132px; display: grid; place-items: end center; }
+.game .art img { height: 124px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
+.game .body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.game h4 { margin: 0; font-size: 1.15rem; }
+.game p { margin: 0 0 10px; color: var(--ink-soft); font-size: .92rem; flex: 1; }
+.game .btn { align-self: flex-start; }
+.t-blue { background: linear-gradient(#E4EEFF, #CFE0FF); } .t-red { background: linear-gradient(#FFE6E3, #FFD0CA); }
+.t-green { background: linear-gradient(#E1F7E8, #C8EFD5); } .t-yellow { background: linear-gradient(#FFF4CC, #FFE79A); }
+.t-violet { background: linear-gradient(#EFE6FF, #DFD0FF); }
+
+.small-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.tile { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: var(--r); padding: 16px; box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s; }
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
+.tile .ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 1.8rem; flex: none; overflow: hidden; }
+.tile .ic img { width: 100%; height: 100%; object-fit: cover; }
+.tile h4 { margin: 0; font-size: 1.05rem; } .tile p { margin: 0; color: var(--ink-soft); font-size: .88rem; }
+.tile.star { background: linear-gradient(135deg, #F1EDFF, #fff); box-shadow: var(--shadow), inset 0 0 0 2px #CFC6FF; }
+
+/* 6. Pied de page qui rassure les parents */
+.foot { margin-top: 64px; background: #1E1630; color: #D9D3E8; }
+.foot-in { max-width: 1240px; margin: 0 auto; padding: 40px 28px 28px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; }
+.foot h5 { margin: 0 0 10px; color: #fff; font-size: 1rem; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.foot li::before { content: "✓ "; color: var(--yellow); }
+.foot .links li::before { content: ""; }
+.foot .kiboom { font-size: 26px; margin-bottom: 10px; }
+.foot-bottom { border-top: 1px solid #3A3150; text-align: center; padding: 14px; font-size: .85rem; color: #9C93B3; }
+
+/* 5. Écran de jeu */
+.crumbs { padding: 22px 0 6px; color: var(--ink-soft); font-size: .92rem; }
+.crumbs a { color: var(--brand); font-weight: 500; }
+.ghead { display: flex; align-items: center; gap: 16px; }
+.ghead .face { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(#E4EEFF, #CFE0FF); display: grid; place-items: end center; overflow: hidden; flex: none; }
+.ghead .face img { height: 62px; }
+.ghead h1 { margin: 0; font-size: 1.9rem; line-height: 1.1; }
+.ghead p { margin: 2px 0 0; color: var(--ink-soft); }
+.toolbar { margin-left: auto; display: flex; align-items: center; gap: 10px; background: #fff; padding: 8px; border-radius: 999px; box-shadow: var(--shadow); }
+.toolbar label { display: flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--ink-soft); padding-left: 8px; }
+.toolbar select { font: inherit; font-weight: 600; color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; background: var(--bg); }
+.seg { display: flex; background: var(--bg); border-radius: 999px; padding: 3px; }
+.seg span { padding: 5px 10px; border-radius: 999px; font-size: .85rem; color: var(--ink-soft); }
+.seg span.on { background: #fff; color: var(--brand); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.game-layout { display: grid; grid-template-columns: 1fr 300px; gap: 22px; margin-top: 22px; }
+.board { background: #fff; border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
+.table { background: radial-gradient(ellipse at 50% 40%, #2F9E6A, #1C7A4F); padding: 44px 20px; display: flex; justify-content: center; gap: 16px; }
+.table img { width: 118px; border-radius: 10px; box-shadow: 0 10px 18px rgba(0,0,0,.3); }
+.table img:nth-child(1) { rotate: -4deg; } .table img:nth-child(3) { rotate: 4deg; }
+.answer { padding: 24px 28px; display: grid; gap: 18px; }
+.answer h3 { margin: 0; font-size: 1.1rem; }
+.ans-row { display: flex; gap: 22px; }
+.ans { display: flex; align-items: center; gap: 10px; }
+.slot { width: 56px; height: 70px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 1.4rem; border: 3px solid; background: #fff; }
+.slot.blue { border-color: var(--blue); color: var(--blue); box-shadow: 0 0 0 4px #D9E6FF; } .slot.yellow { border-color: var(--yellow); color: #B78900; }
+.nums { display: flex; gap: 8px; }
+.nums span { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 600; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.actions { display: flex; gap: 10px; }
+.side { display: grid; gap: 16px; align-content: start; }
+.panel { background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 16px; }
+.coach { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.coach img { width: 84px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.15)); }
+.coach .say { background: var(--brand-soft); color: var(--brand-dark); font-weight: 600; border-radius: 14px; padding: 10px 14px; position: relative; }
+.coach .say::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; background: var(--brand-soft); transform: translateX(-50%) rotate(45deg); }
+.panel h4 { margin: 0 0 8px; font-size: .95rem; color: var(--ink-soft); font-weight: 500; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 22px; height: 8px; border-radius: 4px; background: var(--line); } .dots i.ok { background: var(--green); } .dots i.ko { background: #FFB4AA; }
+.score { font-size: 1.5rem; font-weight: 700; margin-top: 6px; }
+.mood { display: flex; gap: 6px; } .mood span { font-size: 1.4rem; padding: 4px; border-radius: 10px; } .mood span.on { background: var(--brand-soft); }
+
+/* Notes de la maquette */
+.note { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #FF3D8B; color: #fff; font-weight: 700; font-size: .85rem; box-shadow: 0 3px 8px rgba(255,61,139,.4); vertical-align: middle; margin: 0 6px; }
+.legend { max-width: 1240px; margin: 30px auto 0; padding: 0 28px; }
+.legend div { background: #FFF0F6; border: 1px dashed #FF3D8B; border-radius: var(--r); padding: 16px 20px; }
+.legend ol { margin: 6px 0 0; padding-left: 22px; } .legend li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="mock-bar">Maquette (rien ne marche, c'est pour voir) :
+  <button type="button" data-s="home" aria-pressed="true">Page de lancement</button>
+  <button type="button" data-s="game" aria-pressed="false">Écran de jeu (Kimba)</button>
+  <button type="button" id="notes-btn" aria-pressed="true">Pastilles explicatives</button>
+</div>
+
+<nav class="nav"><div class="nav-in">
+  <a href="#" class="kiboom" aria-label="KibooM"><span class="kb kb-k">K</span><span class="kb kb-i">I</span><span class="kb kb-b">B</span><span class="kb-o"><i></i></span><span class="kb-o"><i></i></span><span class="kb kb-m">M</span></a>
+  <div class="nav-links"><a href="#" class="on" data-nav="home">Accueil</a><a href="#">Kimind</a><a href="#" class="hot">Kichallenge 🔥</a><a href="#" data-nav="game">KiJeux</a><a href="#">Amusement</a><a href="#">Ego ZeMowg</a></div>
+  <span class="note">2</span>
+  <div class="nav-right"><span class="who"><img src="../assets/cards/blue-3.webp" alt="">Léa</span><button class="icon-btn" type="button" title="Musique, bruitages, voix, langue">⚙️</button></div>
+</div></nav>
+
+<!-- ============ PAGE DE LANCEMENT ============ -->
+<main class="screen page" id="s-home">
+  <section class="hero">
+    <div>
+      <span class="kiboom" aria-label="KibooM"><span class="kb kb-k">K</span><span class="kb kb-i">I</span><span class="kb kb-b">B</span><span class="kb-o"><i></i></span><span class="kb-o"><i></i></span><span class="kb kb-m">M</span></span>
+      <p class="slogan">Ze adaptive learning app by <em>ZeMowg</em><span class="note">3</span></p>
+      <div class="guide"><img src="../zemowg/zemowg.webp" alt="ZeMowg">
+        <div class="bubble"><p>Amuse-toi, apprends, et laisse-moi découvrir ce que tu aimes.</p><button class="btn small" type="button">💬 Viens discuter avec moi dans Ego ZeMowg</button></div></div>
+      <div class="adventure"><img class="mini" src="../assets/cards/blue-3.webp" alt="">
+        <div><h3>🧭 Continuer mon aventure</h3><p>Kibal, niveau 2 : juste ce qu'il faut pour te faire réfléchir.</p></div>
+        <button class="btn" type="button">▶ C'est parti !</button></div>
+      <div class="tools"><span class="chip">🧑 Je choisis</span><span class="chip">🤖 KibooM choisit</span><span class="chip">🔮 ZeMowg devine… 1 question pour toi</span></div>
+    </div>
+    <div class="fan" aria-hidden="true"><div class="blob"></div>
+      <img src="../assets/cards/green-7.webp" style="translate:-150% -46%;rotate:-18deg" alt="">
+      <img src="../assets/cards/red-9.webp" style="translate:-100% -56%;rotate:-8deg" alt="">
+      <img src="../assets/cards/blue-10.webp" style="translate:-50% -62%;rotate:0deg" alt="">
+      <img src="../assets/cards/yellow-5.webp" style="translate:0% -56%;rotate:8deg" alt="">
+      <img src="../assets/cards/blue-3.webp" style="translate:50% -46%;rotate:18deg" alt="">
+    </div>
+  </section>
+
+  <div class="features">
+    <a class="feature kimind" href="#"><div><h3>Kimind</h3><p>Devine les couleurs et les valeurs des cartes cachées. Quatre versions !</p></div>
+      <div class="qcards"><span>?</span><span>?</span><span>?</span><span>?</span></div><span class="btn">Essayer</span></a>
+    <a class="feature chal" href="#"><div><h3>Kichallenge</h3><p>5 exercices au hasard, de Facile à Ultime. Bats ton propre record !</p><span class="record">🏆 Ton record (Moyen) : 3 min 12 s</span></div>
+      <img class="chal-card" src="../assets/cards/blue-10.webp" alt=""><span class="btn">Relever le défi</span></a>
+  </div>
+
+  <div class="sec-title"><h2>Les KiJeux <span class="note">4</span></h2><a href="#">Tout voir →</a></div>
+  <div class="games">
+    <a class="game" href="#"><div class="art t-blue"><img src="../assets/characters/archi.webp" alt=""></div><div class="body"><h4>Kimba</h4><p>Compte les cartes de chaque couleur.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/characters/lili.webp" alt=""></div><div class="body"><h4>Kiplus</h4><p>Additionne les cartes de chaque couleur.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/mary.webp" alt=""></div><div class="body"><h4>KiJun</h4><p>Range et additionne les couleurs.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-green"><img src="../assets/characters/fonzy.webp" alt=""></div><div class="body"><h4>Kipharaon</h4><p>Vide la pyramide pour atteindre la cible.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/characters/johnny.webp" alt=""></div><div class="body"><h4>KiDory</h4><p>Retiens les cartes, retrouve les paires.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/nath.webp" alt=""></div><div class="body"><h4>Kibal</h4><p>Où y a-t-il le plus de cartes ?</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/characters/galadriel.webp" alt=""></div><div class="body"><h4>KiPotter</h4><p>Quel nombre se cache sous la règle ?</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/ray.webp" alt=""></div><div class="body"><h4>Kicompuzzle</h4><p>Le calcul à trous.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-blue"><img src="../assets/characters/bea.webp" alt=""></div><div class="body"><h4>Kipuzzle</h4><p>Les dalles, contre Béa.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/poupetta.webp" alt=""></div><div class="body"><h4>Kiduel</h4><p>La bataille, contre Poupetta.</p><span class="btn small">Jouer</span></div></a>
+  </div>
+
+  <div class="sec-title"><h2>Amusement</h2></div>
+  <div class="small-tiles">
+    <a class="tile" href="#"><span class="ic t-violet"><img src="../zemowg/zemowg.webp" alt=""></span><div><h4>BabyCyber</h4><p>Pas si vite, petit malin ! (4–8 ans)</p></div></a>
+    <a class="tile" href="#"><span class="ic t-green">🧪</span><div><h4>Invente ton personnage</h4><p>Tête, corps, pieds… et un nom !</p></div></a>
+    <a class="tile" href="#"><span class="ic t-yellow">🔍</span><div><h4>Pourquoi ensemble ?</h4><p>Plein de bonnes réponses.</p></div></a>
+    <a class="tile" href="#"><span class="ic t-blue">🎉</span><div><h4>La parade</h4><p>Les 40 personnages défilent.</p></div></a>
+  </div>
+
+  <div class="sec-title"><h2>Avec ZeMowg</h2></div>
+  <div class="small-tiles">
+    <a class="tile star" href="#"><span class="ic"><img src="../zemowg/zemowg.webp" alt=""></span><div><h4>Ego ZeMowg</h4><p>Discute avec ton guide.</p></div></a>
+    <a class="tile" href="#"><span class="ic t-blue">📊</span><div><h4>Statistiques</h4><p>Tes progrès, comparés à toi.</p></div></a>
+    <a class="tile" href="#"><span class="ic t-yellow">🃏</span><div><h4>Play Kiboo</h4><p>Le petit bridge, contre des robots.</p></div></a>
+    <a class="tile" href="#"><span class="ic t-violet">🐶</span><div><h4>Qui est ZeMowg ?</h4><p>Son histoire ↗</p></div></a>
+  </div>
+</main>
+
+<!-- ============ ÉCRAN DE JEU ============ -->
+<main class="screen page" id="s-game" hidden>
+  <div class="crumbs"><a href="#">KiJeux</a> › Kimba</div>
+  <div class="ghead">
+    <span class="face"><img src="../assets/characters/archi.webp" alt=""></span>
+    <div><h1>Kimba</h1><p>Compte les cartes de chaque couleur.</p></div>
+    <div class="toolbar"><span class="note">5</span>
+      <label>Niveau <select><option>1 / 10</option></select></label>
+      <label>Aide <select><option>4 réponses au choix</option></select></label>
+      <label>⏱️ <span class="seg"><span class="on">Sans</span><span>Caché</span><span>Affiché</span></span></label>
+      <button class="btn ghost small" type="button">📖 Règles</button>
+    </div>
+  </div>
+  <div class="game-layout">
+    <div class="board">
+      <div class="table"><img src="../assets/cards/yellow-3.webp" alt=""><img src="../assets/cards/blue-6.webp" alt=""><img src="../assets/cards/blue-5.webp" alt=""></div>
+      <div class="answer">
+        <h3>Combien y a-t-il de cartes de chaque couleur ?</h3>
+        <div class="ans-row">
+          <div class="ans"><span class="slot blue">?</span><span class="slot yellow">?</span></div>
+          <div class="nums"><span>1</span><span>2</span><span>3</span></div>
+        </div>
+        <div class="actions"><button class="btn" type="button">Vérifier</button><button class="btn ghost" type="button">💡 Aide</button></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel coach"><img src="../assets/cards/blue-3.webp" alt=""><div class="say">Allez, on s'échauffe les neurones&nbsp;!</div><span class="note">6</span></div>
+      <div class="panel"><h4>Cette partie</h4><div class="dots"><i class="ok"></i><i class="ok"></i><i class="ko"></i><i></i><i></i></div><div class="score">2 / 3</div></div>
+      <div class="panel"><h4>Comment te sens-tu ?</h4><div class="mood"><span class="on">😌</span><span>😴</span><span>🧐</span><span>😀</span><span>😞</span></div></div>
+    </aside>
+  </div>
+</main>
+
+<div class="legend" id="legend"><div><b>Les pastilles <span class="note" style="margin:0">1</span>…</b>
+  <ol>
+    <li><b>Charte unique</b> : couleurs des cartes en accent, bleu KibooM pour les boutons, ombres douces au lieu des grosses bordures, mêmes arrondis partout.</li>
+    <li><b>Barre de navigation</b> toujours en haut, la même partout ; à droite, l'avatar du joueur et ⚙️ (musique, voix, langue).</li>
+    <li><b>Page de lancement en deux colonnes</b> : à gauche le logo, le slogan, ZeMowg et « Continuer mon aventure » ; à droite l'éventail de cartes.</li>
+    <li><b>Cartes de jeux</b> toutes de la même taille, personnage en grand sur la couleur de sa famille, une ligne, un bouton ; elles se soulèvent au survol.</li>
+    <li><b>Écran de jeu</b> : une seule barre d'outils (niveau, aide, chrono, règles) ; plateau sur un tapis de jeu.</li>
+    <li>L'avatar et sa bulle <b>rangés à droite</b>, avec le score de la partie et l'humeur, au lieu de flotter par-dessus.</li>
+    <li><b>Pied de page</b> qui rassure les parents (en bas de la page de lancement).</li>
+  </ol></div></div>
+
+<footer class="foot"><div class="foot-in">
+  <div><span class="kiboom" aria-label="KibooM"><span class="kb kb-k">K</span><span class="kb kb-i">I</span><span class="kb kb-b">B</span><span class="kb-o"><i></i></span><span class="kb-o"><i></i></span><span class="kb kb-m">M</span></span>
+    <h5>Pour les parents <span class="note">7</span></h5>
+    <ul><li>Pas de publicité, pas de compte à créer.</li><li>Les données de votre enfant restent sur cet appareil.</li><li>L'enfant est comparé à lui-même, jamais aux autres.</li></ul></div>
+  <div><h5>KibooM</h5><ul class="links"><li>À propos</li><li>Comment KibooM s'adapte</li><li>Statistiques et export</li></ul></div>
+  <div><h5>Crédits</h5><ul class="links"><li>Un projet MowgAI</li><li>Cartes : Kiboo</li><li>ZeMowg : création de l'artiste Xavier</li></ul></div>
+</div><div class="foot-bottom">© MowgAI — KibooM, Ze adaptive learning app by ZeMowg</div></footer>
+
+<script>
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("s-home").hidden = b.dataset.s !== "home";
+  document.getElementById("s-game").hidden = b.dataset.s !== "game";
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === b.dataset.s));
+  scrollTo(0, 0);
+});
+document.getElementById("notes-btn").onclick = e => {
+  const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+  e.currentTarget.setAttribute("aria-pressed", on);
+  document.querySelectorAll(".note").forEach(n => n.style.visibility = on ? "" : "hidden");
+  document.getElementById("legend").hidden = !on;
+};
+</script>
+</body>
+</html>
