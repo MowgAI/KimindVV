@@ -1316,11 +1316,40 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
   .gd-mood .mood { font-size: 1.4rem; background: var(--page); }
   .gd-mood .mood-said { flex-basis: 100%; margin: 6px 0 0; font-size: .9rem; }
   body.gd-on .rep-bubble { display: none !important; }
+  /* Kimind : en-tête comme les KiJeux, cartes cachées sur le tapis vert, avatar + humeur + historique à droite. */
+  .gk .gk-head .other-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; align-items: center; margin: 0 0 18px; }
+  .gk .gk-head .other-ctrl { grid-column: 1 / -1; justify-self: end; margin-left: 0; display: flex; align-items: center; }
+  .gk .gk-head #game-btns { flex-basis: auto; order: 0; padding: 0; justify-content: flex-start; flex-wrap: nowrap; }
+  .gk .tagline { margin: 2px 0 0; color: var(--ink-soft); }
+  .gk-face { background: linear-gradient(135deg, #4141EE, #2A1E8F); gap: 4px; display: flex; align-items: center; justify-content: center; }
+  .gk-face i { width: 22px; height: 31px; border-radius: 5px; background: #fff; color: #4141EE; font: 400 1.1rem "Luckiest Guy"; font-style: normal; display: grid; place-items: center; rotate: -6deg; }
+  .gk-face i + i { rotate: 6deg; }
+  .gk .layout { grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; }
+  .gk-side { position: sticky; top: calc(var(--nav-h) + 12px); display: grid; gap: 16px; }
+  .gk-side .history-col { position: static; max-height: calc(100vh - var(--nav-h) - 360px); min-height: 120px; }
+  .gk .table:not(.offer) { background: radial-gradient(ellipse at 50% 40%, #2F9E6A, #1C7A4F); }
+  .gk .table:not(.offer) .zone-title, .gk .table:not(.offer) .slot > :not(.card) { color: #fff; }
   @media (max-width: 1100px) {
     .game-other.gd { grid-template-columns: minmax(0, 1fr) 230px; }
     .gd .other-head { flex-wrap: wrap; }
     .gd .other-ctrl { flex-wrap: wrap; border-radius: 22px; }
   }
+
+  /* Étape 4 : les autres écrans (Ego ZeMowg, Statistiques, ateliers, enquête, Kichallenge) prennent la charte :
+     titre plus grand, ombres douces ; les bordures servent seulement à montrer le survol et le choix. */
+  .game-other:not(.gd) > .other-head { margin: 22px 0 18px; }
+  .game-other:not(.gd) > .other-head .other-title { font-size: 2rem; }
+  .ego-chapter, .ego-opt, .ego-fam, .ego-char, .intrus-card, .zm-planet, .enq-clue, .ego-portrait, .ego-challenge, .ch-diff { border-color: transparent; box-shadow: var(--shadow); }
+  .ego-chapter:not(.locked), .ego-opt, .ego-fam, .ego-char, .intrus-card { transition: transform .18s, box-shadow .18s, border-color .18s; }
+  .ego-chapter:not(.locked):hover, .ego-fam:hover, .ego-char:hover, .intrus-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
+  .ego-chapter { border-radius: var(--r); }
+  .ego-chapter.ego-tastes { border-color: #F472B6; box-shadow: var(--shadow); }
+  .ego-chapter.ego-knows { border-color: #C9A27E; box-shadow: var(--shadow); }
+  .ego-chapters { gap: 18px; }
+  .intrus-card.picked { box-shadow: var(--shadow-up), 0 0 0 3px var(--brand-soft); }
+  .inv-label, .inv-gallery li, .intrus-found, .ch-box { box-shadow: var(--shadow); }
+  .ch-box { max-width: 820px; margin-top: 22px; padding: 26px 30px; border-radius: 24px; }
+  .ch-diff[aria-pressed="true"], .ch-diff.on { border-color: var(--brand); }
 
   /* La charte : boutons (un principal plein, un secondaire en contour) qui se soulèvent. */
   .act { transition: transform .15s, box-shadow .15s; box-shadow: 0 3px 10px color-mix(in srgb, var(--brand) 28%, transparent); }
