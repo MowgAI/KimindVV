@@ -99,8 +99,8 @@ button { font: inherit; cursor: pointer; }
 .games { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
 .game { background: #fff; border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .18s, box-shadow .18s; }
 .game:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); }
-.game .art { height: 132px; display: grid; place-items: end center; }
-.game .art img { height: 124px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
+.game .art { height: 150px; display: grid; place-items: center; padding: 12px 8px 6px; }
+.game .art img { height: 128px; max-width: 90%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
 .game .body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .game h4 { margin: 0; font-size: 1.15rem; }
 .game p { margin: 0 0 10px; color: var(--ink-soft); font-size: .92rem; flex: 1; }
@@ -131,7 +131,7 @@ button { font: inherit; cursor: pointer; }
 .crumbs { padding: 22px 0 6px; color: var(--ink-soft); font-size: .92rem; }
 .crumbs a { color: var(--brand); font-weight: 500; }
 .ghead { display: flex; align-items: center; gap: 16px; }
-.ghead .face { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(#E4EEFF, #CFE0FF); display: grid; place-items: end center; overflow: hidden; flex: none; }
+.ghead .face { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: end center; overflow: hidden; flex: none; }
 .ghead .face img { height: 62px; }
 .ghead h1 { margin: 0; font-size: 1.9rem; line-height: 1.1; }
 .ghead p { margin: 2px 0 0; color: var(--ink-soft); }
@@ -219,16 +219,16 @@ button { font: inherit; cursor: pointer; }
 
   <div class="sec-title"><h2>Les KiJeux <span class="note">4</span></h2><a href="#">Tout voir →</a></div>
   <div class="games">
-    <a class="game" href="#"><div class="art t-blue"><img src="../assets/characters/archi.webp" alt=""></div><div class="body"><h4>Kimba</h4><p>Compte les cartes de chaque couleur.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/characters/lili.webp" alt=""></div><div class="body"><h4>Kiplus</h4><p>Additionne les cartes de chaque couleur.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/mary.webp" alt=""></div><div class="body"><h4>KiJun</h4><p>Range et additionne les couleurs.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-green"><img src="../assets/characters/fonzy.webp" alt=""></div><div class="body"><h4>Kipharaon</h4><p>Vide la pyramide pour atteindre la cible.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/characters/johnny.webp" alt=""></div><div class="body"><h4>KiDory</h4><p>Retiens les cartes, retrouve les paires.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/nath.webp" alt=""></div><div class="body"><h4>Kibal</h4><p>Où y a-t-il le plus de cartes ?</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/characters/galadriel.webp" alt=""></div><div class="body"><h4>KiPotter</h4><p>Quel nombre se cache sous la règle ?</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/ray.webp" alt=""></div><div class="body"><h4>Kicompuzzle</h4><p>Le calcul à trous.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-blue"><img src="../assets/characters/bea.webp" alt=""></div><div class="body"><h4>Kipuzzle</h4><p>Les dalles, contre Béa.</p><span class="btn small">Jouer</span></div></a>
-    <a class="game" href="#"><div class="art t-red"><img src="../assets/characters/poupetta.webp" alt=""></div><div class="body"><h4>Kiduel</h4><p>La bataille, contre Poupetta.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-green"><img src="../assets/cutouts/green-9.webp" alt=""></div><div class="body"><h4>Kimba</h4><p>Compte les cartes de chaque couleur.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-blue"><img src="../assets/cutouts/blue-1.webp" alt=""></div><div class="body"><h4>Kiplus</h4><p>Additionne les cartes de chaque couleur.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/cutouts/yellow-6.webp" alt=""></div><div class="body"><h4>KiJun</h4><p>Range et additionne les couleurs.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-red"><img src="../assets/cutouts/red-7.webp" alt=""></div><div class="body"><h4>Kipharaon</h4><p>Vide la pyramide pour atteindre la cible.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-blue"><img src="../assets/cutouts/blue-6.webp" alt=""></div><div class="body"><h4>KiDory</h4><p>Retiens les cartes, retrouve les paires.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/cutouts/yellow-5.webp" alt=""></div><div class="body"><h4>Kibal</h4><p>Où y a-t-il le plus de cartes ?</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-green"><img src="../assets/cutouts/green-7.webp" alt=""></div><div class="body"><h4>KiPotter</h4><p>Quel nombre se cache sous la règle ?</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-blue"><img src="../assets/cutouts/blue-2.webp" alt=""></div><div class="body"><h4>Kicompuzzle</h4><p>Le calcul à trous.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-yellow"><img src="../assets/cutouts/yellow-6.webp" alt=""></div><div class="body"><h4>Kipuzzle</h4><p>Les dalles, contre Béa.</p><span class="btn small">Jouer</span></div></a>
+    <a class="game" href="#"><div class="art t-red"><img src="../assets/cutouts/red-10.webp" alt=""></div><div class="body"><h4>Kiduel</h4><p>La bataille, contre Poupetta.</p><span class="btn small">Jouer</span></div></a>
   </div>
 
   <div class="sec-title"><h2>Amusement</h2></div>
@@ -252,7 +252,7 @@ button { font: inherit; cursor: pointer; }
 <main class="screen page" id="s-game" hidden>
   <div class="crumbs"><a href="#">KiJeux</a> › Kimba</div>
   <div class="ghead">
-    <span class="face"><img src="../assets/characters/archi.webp" alt=""></span>
+    <span class="face t-green"><img src="../assets/cutouts/green-9.webp" alt="" style="height:56px;align-self:center"></span>
     <div><h1>Kimba</h1><p>Compte les cartes de chaque couleur.</p></div>
     <div class="toolbar"><span class="note">5</span>
       <label>Niveau <select><option>1 / 10</option></select></label>
