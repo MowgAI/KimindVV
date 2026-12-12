@@ -169,6 +169,7 @@ LANGS.en = {
   menuKiboo: { name: "Kiboo", subtitle: "Mini-bridge", description: "The Kiboo card game, against robots that each have their own personality. It opens in another tab: to come back, go back to the KibooM tab.", action: "Play" },
   menuPlayer: { name: "Who's playing?", subtitle: "The player", description: "Pick your name or nickname: your results are kept under your name.", action: "Choose" },
   homeBtn: "Home",
+  nav: { home: "Home", kimind: "Kimind", challenge: "Kichallenge", games: "KiGames", fun: "Fun", ego: "Ego ZeMowg", who: "Who's playing?" },
   menuSoon: { name: "Coming soon", subtitle: "Getting to know you better", description: "Little games to get to know you better, and games that adapt to you (first in Kimba)." },
   coach: {
     forYou: "For you", go: "Let's go!", yourCharacter: "your favourite character",

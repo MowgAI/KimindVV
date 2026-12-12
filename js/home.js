@@ -137,22 +137,70 @@ const Home = (() => {
     box.querySelectorAll("[data-lang]").forEach(b => { b.onclick = () => onLang(b.dataset.lang); });
   }
 
+  /* ---------- La barre de navigation (version ordinateur) ----------
+     Toujours la même : Accueil, Kimind, Kichallenge, KiJeux, Amusement, Ego ZeMowg ; à droite, le joueur
+     (son avatar, personnage sans la carte) et ⚙️. Kimind, KiJeux et Amusement ouvrent la liste du menu
+     à la bonne rubrique. */
+  const NAV = [
+    { id: "home", go: () => open() },
+    { id: "kimind", menu: "kimind-title" },
+    { id: "challenge", hash: "kichallenge", hot: true },
+    { id: "games", menu: "games-title" },
+    { id: "fun", menu: "fun-title" },
+    { id: "ego", hash: "ego" },
+  ];
+  let navMenu = null;                     // rubrique du menu choisie dans la barre
+  function navCurrent() {
+    if (!$("home").hidden) return "home";
+    const h = location.hash.slice(1);
+    if (h === "kichallenge") return "challenge";
+    if (h === "ego") return "ego";
+    if (!h) return navMenu || "";
+    if (["invente", "intrus", "babycyber"].includes(h)) return "fun";
+    if (typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h)) return "kimind";
+    if (typeof GAMES !== "undefined" && GAMES.some(g => g.id === h)) return "games";
+    return "";
+  }
+  function renderNav() {
+    if (!T || !T.nav) return;
+    const cur = navCurrent(), nav = $("main-nav");
+    nav.innerHTML = NAV.map(n => `<a href="#${n.hash || ""}" data-nav="${n.id}" class="${n.id === cur ? "on" : ""}${n.hot ? " hot" : ""}"${n.id === cur ? ' aria-current="page"' : ""}>${T.nav[n.id]}${n.hot ? " 🔥" : ""}</a>`).join("");
+    nav.querySelectorAll("a").forEach(a => { a.onclick = e => {
+      e.preventDefault();
+      const n = NAV.find(x => x.id === a.dataset.nav);
+      navMenu = n.menu ? n.id : null;
+      if (n.go) return n.go();
+      close();
+      if (n.hash) { if (location.hash.slice(1) === n.hash) renderNav(); else location.hash = n.hash; return; }
+      const goMenu = () => { renderNav(); const t = $(n.menu); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); };
+      if (location.hash) { location.hash = ""; setTimeout(goMenu, 60); } else goMenu();
+    }; });
+    const who = $("nav-who"), av = Store.avatar;
+    who.innerHTML = (av ? `<img src="assets/cutouts/${av}.webp" alt="">` : `<span class="nav-who-ic" aria-hidden="true">👤</span>`) + `<span>${esc(Store.player || T.nav.who)}</span>`;
+    who.title = T.nav.who;
+  }
+  window.addEventListener("hashchange", () => { if (location.hash) navMenu = null; renderNav(); });
+  window.addEventListener("kiboom-player", () => renderNav());
+
   function open() {
     $("home").hidden = false;
     document.body.classList.add("home-open");
     render();
+    renderNav();
     $("home").scrollTop = 0;
   }
 
   function close() {
     $("home").hidden = true;
     document.body.classList.remove("home-open");
+    renderNav();
   }
 
   // Textes (au début et quand la langue change) ; la page ouverte est redessinée.
   function texts(t) {
     T = t;
     $("btn-home").textContent = "🏠 " + t.homeBtn;
+    renderNav();
     if (!$("home").hidden) render();
   }
 
@@ -160,6 +208,7 @@ const Home = (() => {
     onLang = setLang;
     $("logo-btn").addEventListener("click", open);
     $("btn-home").addEventListener("click", open);
+    $("nav-who").addEventListener("click", () => Stats.askPlayer(renderNav));
     // Le petit bouton ⚙️ ouvre et ferme les réglages ; un clic ailleurs les ferme.
     const panel = $("head-settings"), gear = $("btn-settings");
     gear.addEventListener("click", e => { e.stopPropagation(); const o = panel.classList.toggle("open"); gear.setAttribute("aria-expanded", o); });
