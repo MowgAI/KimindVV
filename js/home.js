@@ -46,8 +46,6 @@ const Home = (() => {
      Le téléphone garde la page d'avant (render). */
   const DESK = window.matchMedia("(min-width: 641px)");
   DESK.addEventListener("change", () => { if (!$("home").hidden) render(); });
-  const GAME_ART = { kimba: "green-9", kiplus: "blue-1", kijun: "yellow-6", kipharaon: "red-7", kidory: "blue-6",
-    kibal: "yellow-5", kipotter: "green-7", kicompuzzle: "blue-2", kipuzzle: "blue-4", kiduel: "red-10" };
   const FAMILY = { blue: "t-blue", green: "t-green", red: "t-red", yellow: "t-yellow" };
   const FAN = [["green", 7, -150, -46, -18], ["red", 9, -100, -56, -8], ["blue", 10, -50, -62, 0], ["yellow", 5, 0, -56, 8], ["blue", 3, 50, -46, 18]];
 

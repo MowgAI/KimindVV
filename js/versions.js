@@ -24,6 +24,9 @@ const VERSIONS = [
 
 /* Les autres jeux de cartes (inspirés des modules de KartOOn) : chacun a son écran à lui.
    Leur nom et leur description sont dans lang/fr.js et lang/en.js (games). */
+// Le personnage de chaque KiJeu sur ordinateur (personnage d'une carte, sans la carte ; choix de l'auteure).
+const GAME_ART = { kimba: "green-9", kiplus: "blue-1", kijun: "yellow-6", kipharaon: "red-7", kidory: "blue-6",
+  kibal: "yellow-5", kipotter: "green-7", kicompuzzle: "blue-2", kipuzzle: "blue-4", kiduel: "red-10" };
 const GAMES = [
   { id: "kimba", image: "assets/characters/archi.webp", screen: "kimba-screen", game: () => Kimba },
   { id: "kiplus", image: "assets/characters/lili.webp", screen: "kiplus-screen", game: () => Kiplus },

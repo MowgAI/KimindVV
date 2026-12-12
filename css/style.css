@@ -1280,6 +1280,48 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
     .hd-games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
+  /* Écrans des KiJeux (étape 3, js/gamedesk.js) : fil d'Ariane, personnage, barre d'outils, panneau à droite. */
+  .game-other.gd { display: grid; grid-template-columns: minmax(0, 1fr) 290px; column-gap: 22px; align-items: start; }
+  .gd > * { grid-column: 1; min-width: 0; }
+  .gd > .gd-crumbs, .gd > .other-head { grid-column: 1 / -1; }
+  .gd > .gd-side { grid-column: 2; grid-row: 3 / span 40; position: sticky; top: calc(var(--nav-h) + 12px); display: grid; gap: 16px; }
+  .gd-crumbs { margin: 16px 0 4px; color: var(--ink-soft); font-size: .92rem; }
+  .gd-crumbs a { color: #0093C4; font-weight: 600; text-decoration: none; }
+  .gd-crumbs a:hover { text-decoration: underline; }
+  .gd .other-head { margin: 0 0 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 16px; align-items: center; }
+  .gd .other-head .other-ctrl { grid-column: 1 / -1; justify-self: end; margin-left: 0; }
+  .gd-score:has(.status:empty) { display: none; }
+  .gd-face { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; flex: none; overflow: hidden; }
+  .gd-face .other-face { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.15)); }
+  .gd .other-title { font-size: 2rem; line-height: 1.1; }
+  .gd .other-ctrl { background: var(--panel); padding: 8px 10px; border-radius: 999px; box-shadow: var(--shadow); gap: 10px; flex-wrap: nowrap; }
+  .gd .other-ctrl .level-wrap { font-size: .9rem; color: var(--ink-soft); }
+  .gd .other-ctrl .level-wrap select { color: var(--ink); background: var(--page); }
+  .gd .other-ctrl .chrono-bar { margin: 0; gap: 4px; flex-wrap: nowrap; padding-left: 8px; border-left: 1px solid var(--line); font-size: .9rem; color: var(--ink-soft); }
+  .gd .other-ctrl .chrono-bar button { padding: 4px 10px; font-size: .85rem; }
+  .gd .table { border-radius: 22px; box-shadow: var(--shadow); }
+  .gd .cg-cards { background: radial-gradient(ellipse at 50% 40%, #2F9E6A, #1C7A4F); padding: 36px 20px; }
+  .gd .cg-cards .card { --w: 96px; box-shadow: 0 10px 18px rgba(0,0,0,.3); }
+  .gd .cg-panel { border-radius: 22px; }
+  .gd-coach { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 18px 16px; }
+  .gd-av { width: 96px; height: 96px; display: grid; place-items: center; font-size: 2.6rem; }
+  .gd-av img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.15)); }
+  .gd-say { position: relative; align-self: stretch; background: color-mix(in srgb, var(--brand) 11%, var(--panel)); color: var(--brand-ink); font-weight: 600; border-radius: 14px; padding: 10px 14px; }
+  .gd-say::before { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+  .gd-say.gd-pop { animation: ego-pop .4s ease-out; }
+  .gd-box h4 { margin: 0 0 6px; font-size: .95rem; color: var(--ink-soft); font-weight: 500; }
+  .gd-score .status { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .gd-mood .mood-bar { margin: 0; gap: 4px; }
+  .gd-mood .mood-lbl { flex-basis: 100%; margin: 0 0 4px; font-size: .95rem; }
+  .gd-mood .mood { font-size: 1.4rem; background: var(--page); }
+  .gd-mood .mood-said { flex-basis: 100%; margin: 6px 0 0; font-size: .9rem; }
+  body.gd-on .rep-bubble { display: none !important; }
+  @media (max-width: 1100px) {
+    .game-other.gd { grid-template-columns: minmax(0, 1fr) 230px; }
+    .gd .other-head { flex-wrap: wrap; }
+    .gd .other-ctrl { flex-wrap: wrap; border-radius: 22px; }
+  }
+
   /* La charte : boutons (un principal plein, un secondaire en contour) qui se soulèvent. */
   .act { transition: transform .15s, box-shadow .15s; box-shadow: 0 3px 10px color-mix(in srgb, var(--brand) 28%, transparent); }
   .act:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 7px 16px color-mix(in srgb, var(--brand) 34%, transparent); }

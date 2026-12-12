@@ -32,7 +32,7 @@ LANGS.fr = {
     zemowg: "Qui est ZeMowg ?",
     egoGo: "Viens discuter avec moi dans Ego ZeMowg",
     install: "Mettre KibooM sur l'écran d'accueil",
-    desk: { play: "Jouer", all: "Tout voir", challenge: "5 exercices au hasard, de Facile à Ultime. Bats ton propre record !",
+    desk: { play: "Jouer", thisGame: "Cette partie", ready: "À toi de jouer !", all: "Tout voir", challenge: "5 exercices au hasard, de Facile à Ultime. Bats ton propre record !",
       baby: "Pas si vite, petit malin ! (4–8 ans)", invente: "Tête, corps, pieds… et un nom !", intrus: "Plein de bonnes réponses.", parade: "Les 40 personnages défilent.",
       withZm: "Avec ZeMowg", ego: "Discute avec ton guide.", stats: "Tes progrès, comparés à toi.", kiboo: "Le petit bridge, contre des robots.", zemowg: "Son histoire",
       parents: "Pour les parents", promises: ["Pas de publicité, pas de compte à créer.", "Les données de votre enfant restent sur cet appareil.", "L'enfant est comparé à lui-même, jamais aux autres."],
