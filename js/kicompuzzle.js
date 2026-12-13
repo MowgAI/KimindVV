@@ -1,9 +1,12 @@
-/* Kicompuzzle (inspiré du « Bouche-trou de Ray » de KartOOn) : un calcul à trous
+/* Kicalc (s'appelait Kicompuzzle ; nom choisi par l'auteure ; dans le code et les données, l'identifiant
+   reste « kicompuzzle »). Inspiré du « Bouche-trou de Ray » de KartOOn : un calcul à trous
    « ▢ + ▢ = 10 » ; on pose des cartes de sa main dans les trous (un clic sur une carte la pose
    dans le trou libre suivant, un clic sur une carte posée la reprend) et on choisit les
-   opérations entre les trous (un clic change l'opération), pour atteindre le total.
+   opérations entre les trous (les signes possibles sont tous montrés entre deux trous ; on clique
+   sur celui qu'on veut), pour atteindre le total.
    Le calcul respecte les priorités (× avant + et −). Toute combinaison juste est acceptée.
-   10 niveaux, de 2 cartes avec « + » à 4 cartes avec +, − et ×. Juste du premier coup :
+   10 niveaux, de 2 cartes avec « + » à 4 cartes avec +, − et × ; la multiplication seulement à partir
+   du niveau 8 (choix de l'auteure : trop difficile avant), et des « − » dans les solutions dès qu'il est permis. Juste du premier coup :
    niveau suivant ; deux erreurs : la solution est montrée et le niveau redescend.
    Après une erreur, le jeu dit combien fait le calcul proposé. Aide (💡) : une carte de la
    solution est posée. Chaque calcul est enregistré pour les statistiques. */
@@ -16,10 +19,10 @@ const Kicompuzzle = (() => {
     { slots: 2, ops: ["+", "−"], hand: 4, max: 10 },
     { slots: 3, ops: ["+"], hand: 5, max: 8 },
     { slots: 3, ops: ["+", "−"], hand: 5, max: 10 },
-    { slots: 2, ops: ["×"], hand: 4, max: 5 },
-    { slots: 2, ops: ["+", "−", "×"], hand: 5, max: 10 },
+    { slots: 3, ops: ["+", "−"], hand: 6, max: 10 },
+    { slots: 4, ops: ["+", "−"], hand: 6, max: 10 },
+    { slots: 2, ops: ["+", "×"], hand: 4, max: 6 },
     { slots: 3, ops: ["+", "−", "×"], hand: 5, max: 10 },
-    { slots: 3, ops: ["+", "−", "×"], hand: 6, max: 10 },
     { slots: 4, ops: ["+", "−", "×"], hand: 6, max: 10 },
   ];
   const COLOURS = ["blue", "green", "red", "yellow"];
@@ -52,6 +55,8 @@ const Kicompuzzle = (() => {
       const deck = CardDeal.shuffle([].concat(...COLOURS.map(c => CardDeal.ofColour(c, lv.max, lv.max))));
       const sol = deck.slice(0, lv.slots);
       const ops = Array.from({ length: lv.slots - 1 }, () => lv.ops[rnd(lv.ops.length)]);
+      // Quand le « − » est permis, il apparaît souvent dans la solution (sinon on ne le voit jamais).
+      if (lv.ops.includes("−") && !ops.includes("−") && Math.random() < 0.6) ops[rnd(ops.length)] = "−";
       const target = evaluate(sol.map(c => c.value), ops);
       if (target < 1 || target > 50) continue;
       const hand = CardDeal.shuffle(sol.concat(deck.slice(lv.slots, lv.hand)));
@@ -125,18 +130,18 @@ const Kicompuzzle = (() => {
     calc.textContent = "";
     round.slots.forEach((c, i) => {
       if (i) {
-        const op = round.ops[i - 1];
-        const b = el("button", "cp-op" + (round.lv.ops.length > 1 ? " choose" : ""), op);
-        b.type = "button";
-        b.disabled = round.done || round.lv.ops.length === 1;
-        b.setAttribute("aria-label", T.kicompuzzle.op(op));
-        b.addEventListener("click", () => {
-          const ops = round.lv.ops;
-          round.ops[i - 1] = ops[(ops.indexOf(op) + 1) % ops.length];
-          say("");
-          render();
+        // Tous les signes possibles sont montrés ; on clique sur celui qu'on veut.
+        const op = round.ops[i - 1], box = el("div", "cp-ops");
+        round.lv.ops.forEach(o => {
+          const b = el("button", "cp-op" + (o === op ? " on" : ""), o);
+          b.type = "button";
+          b.disabled = round.done || round.lv.ops.length === 1;
+          b.setAttribute("aria-pressed", o === op);
+          b.setAttribute("aria-label", T.kicompuzzle.op(o));
+          b.addEventListener("click", () => { round.ops[i - 1] = o; say(""); render(); });
+          box.append(b);
         });
-        calc.append(b);
+        calc.append(box);
       }
       if (c) {
         const b = cardEl(c, "placed");
@@ -236,7 +241,7 @@ const Kicompuzzle = (() => {
     q("title").textContent = T.games.kicompuzzle.name;
     q("rule").textContent = T.kicompuzzle.rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("check").textContent = T.colourGames.check;
     q("help").textContent = "💡 " + T.colourGames.help;
     q("next").textContent = T.colourGames.next;

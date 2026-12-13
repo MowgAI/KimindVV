@@ -372,7 +372,7 @@ const KiJun = (() => {
     q("title").textContent = T.games.kijun.name;
     q("rule").textContent = T.kijun.rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("check").textContent = T.colourGames.check;
     q("next").textContent = T.colourGames.next;
     q("help").textContent = "💡 " + T.colourGames.help;

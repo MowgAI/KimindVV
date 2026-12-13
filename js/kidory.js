@@ -196,7 +196,7 @@ const KiDory = (() => {
     q("title").textContent = T.games.kidory.name;
     q("rule").textContent = T.kidory.rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("help").textContent = "👀 " + T.kidory.help;
     q("next").textContent = T.colourGames.next;
     const s = q("level");

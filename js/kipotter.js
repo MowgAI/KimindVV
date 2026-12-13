@@ -1,10 +1,13 @@
-/* KiPotter (inspiré de « La baguette de Galadriel » de KartOOn) : une règle graduée avec un
-   repère ; il faut trouver le nombre qui correspond au repère, parmi 3 ou 4 réponses (des
-   cartes quand la règle va jusqu'à 10). Une partie = 6 questions.
+/* KiPotter (inspiré de « La baguette de Galadriel » de KartOOn) : une baguette magique graduée
+   avec un repère ✦ (choix de l'auteure : une baguette plutôt qu'une règle, et un fond magique).
+   Deux sortes de questions, l'une après l'autre : trouver le nombre qui correspond au repère, parmi
+   3 ou 4 réponses ; et (idée de l'auteure) cliquer sur toutes les cartes inférieures à la valeur
+   du repère, puis valider. Des cartes quand la baguette va jusqu'à 10. Une partie = 6 questions.
    10 niveaux : règle de 0 à 10, puis 0 à 20, puis 0 à 100, avec de moins en moins de nombres
    écrits sur la règle et des réponses de plus en plus proches. 5 bonnes réponses ou plus :
    niveau suivant ; 2 ou moins : niveau précédent.
-   Aide (💡) : une mauvaise réponse est retirée. Chaque question est enregistrée. */
+   Aide (💡) : une mauvaise réponse est retirée ; pour « les cartes inférieures », la valeur du
+   repère est montrée. Chaque question est enregistrée (kind : find | lower). */
 const KiPotter = (() => {
   "use strict";
   // max : fin de la règle ; tick : écart entre deux graduations ; labels : nombres écrits
@@ -51,6 +54,25 @@ const KiPotter = (() => {
     return { target, choices, start: Date.now(), chosen: null };
   }
 
+  // « Clique sur les cartes inférieures à la valeur du repère » : 5 réponses, de part et d'autre
+  // (parfois la valeur elle-même, qui n'est pas inférieure).
+  function lowerQuestion(lv) {
+    const steps = lv.max / lv.multiple;
+    const target = lv.multiple * (2 + rnd(Math.max(1, steps - 3)));
+    const opts = new Set();
+    const span = Math.max(lv.multiple * 3, lv.near * 2);
+    for (let tries = 0; opts.size < 5 && tries < 500; tries++) {
+      const v = Math.max(1, Math.min(lv.max - (lv.max > 10 ? 1 : 0), target + (rnd(2 * span + 1) - span)));
+      if (v === target && Math.random() < 0.7) continue;
+      opts.add(v);
+    }
+    let l = [...opts];
+    if (!l.some(v => v < target)) l[0] = Math.max(1, target - lv.multiple);
+    if (!l.some(v => v > target)) l[1] = Math.min(lv.max, target + lv.multiple);
+    const choices = CardDeal.shuffle([...new Set(l)]).map(v => ({ value: v, colour: COLOURS[rnd(4)], removed: false, picked: false }));
+    return { kind: "lower", target, choices, start: Date.now(), showValue: false };
+  }
+
   function leave() {
     clearTimeout(timer);
     if (round && !round.done && round.inst) {
@@ -71,7 +93,7 @@ const KiPotter = (() => {
   }
 
   function nextQuestion() {
-    round.current = question(LEVELS[level - 1]);
+    round.current = round.n % 2 ? lowerQuestion(LEVELS[level - 1]) : Object.assign(question(LEVELS[level - 1]), { kind: "find" });
     round.locked = false;
     round.helpThis = false;
     say("");
@@ -101,10 +123,10 @@ const KiPotter = (() => {
         line.append(lab);
       }
     }
-    const marker = el("div", "np-marker" + (round.locked ? " shown" : ""), "◆");
+    const marker = el("div", "np-marker" + (round.locked ? " shown" : ""), "✦");
     marker.style.left = (c.target / lv.max * 100) + "%";
     marker.setAttribute("aria-label", T.kipotter.marker);
-    if (round.locked) marker.append(el("span", "np-value", c.target));
+    if (round.locked || c.showValue) marker.append(el("span", "np-value", c.target));
     line.append(marker);
   }
 
@@ -123,11 +145,16 @@ const KiPotter = (() => {
     q("play").hidden = round.done;
     q("next").hidden = !round.done;
     q("help").hidden = round.done;
+    q("check").hidden = true;
+    if (!round.done) q("help").textContent = "💡 " + (round.current.kind === "lower" ? T.kipotter.helpLower : T.kipotter.help);
     if (round.done) return;
     const c = round.current;
     renderLine(lv, c);
+    q("ask").textContent = c.kind === "lower" ? T.kipotter.askLower : T.kipotter.askFind;
     const zone = q("choices");
     zone.textContent = "";
+    q("check").hidden = c.kind !== "lower" || round.locked;
+    if (c.kind === "lower") return renderLower(lv, c, zone);
     c.choices.forEach(ch => {
       if (ch.removed) return;
       // Jusqu'à 10, les réponses sont des cartes ; au-delà, des nombres.
@@ -145,6 +172,37 @@ const KiPotter = (() => {
     q("help").disabled = round.locked || c.choices.filter(ch => !ch.removed).length <= 2;
   }
 
+  // « Les cartes inférieures » : on choisit plusieurs cartes, puis on valide.
+  function renderLower(lv, c, zone) {
+    c.choices.forEach(ch => {
+      const b = el("button", (lv.max <= 10 ? "card face np-card" : "act np-choice") + " np-pick");
+      b.type = "button";
+      if (lv.max <= 10) { b.style.backgroundImage = "url(assets/cards/" + ch.colour + "-" + ch.value + ".webp)"; b.setAttribute("aria-label", String(ch.value)); }
+      else b.textContent = ch.value;
+      b.setAttribute("aria-pressed", ch.picked);
+      if (round.locked) b.classList.add((ch.value < c.target) === ch.picked ? (ch.value < c.target ? "ok" : "dim") : "ko");
+      b.disabled = round.locked;
+      b.addEventListener("click", () => { ch.picked = !ch.picked; render(); });
+      zone.append(b);
+    });
+    q("check").disabled = round.locked;
+    q("help").disabled = round.locked || c.showValue;
+  }
+  function checkLower() {
+    if (round.locked) return;
+    const c = round.current, lv = LEVELS[level - 1];
+    const good = c.choices.every(ch => (ch.value < c.target) === ch.picked);
+    round.locked = true;
+    round.n++;
+    if (good) round.good++;
+    round.inst.tries.push({ kind: "lower", line: { max: lv.max, target: c.target }, picked: c.choices.filter(x => x.picked).map(x => x.value), expected: c.choices.filter(x => x.value < c.target).map(x => x.value), options: c.choices.map(x => x.value), success: good, time: Math.round((Date.now() - c.start) / 100) / 10, autonomous: !round.helpThis });
+    round.inst.feedback = good ? "appreciative" : "informative";
+    Store.save();
+    say(good ? T.kibal.good : T.kipotter.badLower(c.target), good);
+    render();
+    timer = setTimeout(() => (round.n >= QUESTIONS ? finish() : nextQuestion()), good ? 900 : 2200);
+  }
+
   function answer(ch) {
     if (round.locked) return;
     const c = round.current;
@@ -153,7 +211,7 @@ const KiPotter = (() => {
     round.locked = true;
     round.n++;
     if (good) round.good++;
-    round.inst.tries.push({ line: { max: LEVELS[level - 1].max, target: c.target }, choice: ch.value, options: c.choices.map(x => x.value), success: good, time: Math.round((Date.now() - c.start) / 100) / 10, autonomous: !round.helpThis });
+    round.inst.tries.push({ kind: "find", line: { max: LEVELS[level - 1].max, target: c.target }, choice: ch.value, options: c.choices.map(x => x.value), success: good, time: Math.round((Date.now() - c.start) / 100) / 10, autonomous: !round.helpThis });
     round.inst.feedback = good ? "appreciative" : "informative";
     Store.save();
     say(good ? T.kibal.good : T.kipotter.bad(c.target), good);
@@ -163,6 +221,14 @@ const KiPotter = (() => {
 
   function help() {
     const c = round.current;
+    if (c.kind === "lower") {
+      c.showValue = true;
+      round.helpThis = true;
+      round.inst.help++;
+      (round.inst.helps = round.inst.helps || []).push({ type: "show_value", colours: [], try: round.inst.tries.length, time: Math.round((Date.now() - round.inst.start) / 100) / 10 });
+      Store.save();
+      return render();
+    }
     const wrong = CardDeal.shuffle(c.choices.filter(ch => !ch.removed && ch.value !== c.target));
     if (!wrong.length) return;
     wrong[0].removed = true;
@@ -200,19 +266,23 @@ const KiPotter = (() => {
         </div>
       </div>
       <p class="status" data-r="progress"></p>
-      <div class="table np-zone" data-r="play">
+      <div class="table np-zone np-magic" data-r="play">
+        <div class="np-sparkles" aria-hidden="true">${"<i></i>".repeat(14)}</div>
+        <p class="np-ask" data-r="ask"></p>
         <div class="np-line" data-r="line"></div>
         <div class="np-choices" data-r="choices"></div>
       </div>
       <div class="panel cg-panel">
         <div class="pick-row">
           <button class="act ghost" type="button" data-r="help"></button>
+          <button class="act big" type="button" data-r="check" hidden></button>
           <button class="act big" type="button" data-r="next" hidden></button>
           <span class="cg-msg" data-r="msg" aria-live="polite"></span>
         </div>
       </div>
       <p class="status" data-r="score"></p>`;
     q("help").addEventListener("click", help);
+    q("check").addEventListener("click", checkLower);
     q("next").addEventListener("click", newRound);
     q("level").addEventListener("change", () => { level = Number(q("level").value); newRound(); });
     q("menu").addEventListener("click", () => Home.back());
@@ -223,8 +293,9 @@ const KiPotter = (() => {
     q("title").textContent = T.games.kipotter.name;
     q("rule").textContent = T.kipotter.rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("help").textContent = "💡 " + T.kipotter.help;
+    q("check").textContent = T.kipotter.check;
     q("next").textContent = T.colourGames.next;
     const s = q("level");
     s.textContent = "";

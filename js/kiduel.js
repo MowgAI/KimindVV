@@ -336,7 +336,7 @@ const Kiduel = (() => {
     q("title").textContent = T.games.kiduel.name;
     q("rule").textContent = T.kiduel.rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("help").textContent = "💡 " + T.kiduel.help;
     q("next").textContent = T.colourGames.next;
     const s = q("level");

@@ -209,8 +209,11 @@ body.parade-open { overflow: hidden; }
 .cp-calc { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
 .card.cp-card { --w: 76px; border: 0; padding: 0; cursor: pointer; }
 .cp-slot { width: 76px; aspect-ratio: 145 / 220; border-radius: 8px; border: 3px dashed var(--ink-soft); background: var(--panel); opacity: 0.7; }
-.cp-op { font: inherit; font-size: 2rem; font-weight: 700; width: 1.6em; height: 1.6em; border-radius: 12px; border: 3px solid transparent; background: var(--panel); color: var(--ink); }
-.cp-op.choose { cursor: pointer; border-color: var(--pick); }
+.cp-ops { display: flex; flex-direction: column; gap: 4px; }
+.cp-op { font: inherit; font-size: 1.6rem; font-weight: 700; width: 1.6em; height: 1.4em; line-height: 1; border-radius: 10px; border: 3px solid var(--line); background: var(--panel); color: var(--ink-soft); cursor: pointer; opacity: .6; }
+.cp-op.on { border-color: var(--pick); color: var(--ink); opacity: 1; }
+.cp-op:disabled { cursor: default; }
+.cp-ops:has(.cp-op:only-child) .cp-op { border-color: transparent; opacity: 1; font-size: 2rem; }
 .cp-eq { font-size: 2.2rem; font-weight: 700; margin-left: 6px; }
 @media (max-width: 560px) {
   .card.cp-card, .cp-slot { --w: 54px; width: 54px; }
@@ -228,6 +231,30 @@ body.parade-open { overflow: hidden; }
 .np-label { position: absolute; top: 42px; transform: translateX(-50%); font-weight: 600; color: var(--ink); }
 .np-marker { position: absolute; top: -26px; transform: translateX(-50%); font-size: 1.8rem; color: var(--pick); line-height: 1; }
 .np-value { position: absolute; top: -26px; left: 50%; transform: translateX(-50%); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+/* KiPotter : une baguette magique (bois, poignée, étoile au bout) sur un ciel magique scintillant. */
+.table.np-magic { position: relative; overflow: hidden; background: radial-gradient(ellipse at 30% 20%, #4B2E83, #24124A 70%); color: #F6EFFF; }
+.np-magic .np-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.np-sparkles i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #FFE58A; box-shadow: 0 0 8px 2px rgba(255,229,138,.7); animation: np-twinkle 2.4s ease-in-out infinite; }
+.np-sparkles i:nth-child(odd) { background: #C9B6FF; box-shadow: 0 0 8px 2px rgba(201,182,255,.7); width: 4px; height: 4px; }
+.np-sparkles i:nth-child(1) { left: 6%; top: 12%; } .np-sparkles i:nth-child(2) { left: 18%; top: 70%; animation-delay: .4s; } .np-sparkles i:nth-child(3) { left: 30%; top: 25%; animation-delay: 1.1s; }
+.np-sparkles i:nth-child(4) { left: 42%; top: 85%; animation-delay: .7s; } .np-sparkles i:nth-child(5) { left: 55%; top: 10%; animation-delay: 1.6s; } .np-sparkles i:nth-child(6) { left: 66%; top: 60%; animation-delay: .2s; }
+.np-sparkles i:nth-child(7) { left: 78%; top: 18%; animation-delay: 1.3s; } .np-sparkles i:nth-child(8) { left: 90%; top: 75%; animation-delay: .9s; } .np-sparkles i:nth-child(9) { left: 95%; top: 35%; animation-delay: 1.9s; }
+.np-sparkles i:nth-child(10) { left: 10%; top: 45%; animation-delay: 2.1s; } .np-sparkles i:nth-child(11) { left: 48%; top: 45%; animation-delay: .5s; } .np-sparkles i:nth-child(12) { left: 72%; top: 90%; animation-delay: 1.4s; }
+.np-sparkles i:nth-child(13) { left: 24%; top: 5%; animation-delay: .8s; } .np-sparkles i:nth-child(14) { left: 86%; top: 5%; animation-delay: 1.7s; }
+@keyframes np-twinkle { 0%, 100% { opacity: .2; scale: .6; } 50% { opacity: 1; scale: 1.2; } }
+@media (prefers-reduced-motion: reduce) { .np-sparkles i { animation: none; opacity: .6; } }
+.np-ask { position: relative; margin: 0; text-align: center; font-size: 1.25rem; font-weight: 700; }
+.np-magic .np-line { margin-right: 34px; }
+.np-magic .np-bar { top: 16px; height: 12px; border-radius: 6px; background: linear-gradient(#C08A5A, #7A4A24); box-shadow: 0 2px 6px rgba(0,0,0,.4), 0 0 14px rgba(255,229,138,.35); }
+.np-magic .np-bar::before { content: ""; position: absolute; left: -6px; top: -3px; width: 16%; height: 18px; border-radius: 9px; background: linear-gradient(#5A3214, #2E180A); }
+.np-magic .np-bar::after { content: "⭐"; position: absolute; right: -34px; top: 50%; translate: 0 -50%; font-size: 2.2rem; filter: drop-shadow(0 0 10px rgba(255,229,138,.9)); animation: np-twinkle 2.4s ease-in-out infinite; }
+.np-magic .np-tick { background: #FFE58A; }
+.np-magic .np-label { color: #F6EFFF; }
+.np-magic .np-marker { color: #FF7AD9; text-shadow: 0 0 10px rgba(255,122,217,.9); }
+.np-magic .np-value { color: #FFE58A; }
+.np-magic .np-choices { position: relative; }
+.np-pick[aria-pressed="true"] { box-shadow: 0 0 0 4px #FFE58A, 0 0 18px rgba(255,229,138,.8); translate: 0 -6px; }
+.np-pick.ok { box-shadow: 0 0 0 4px var(--ok); }
 .np-choices { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .card.np-card { --w: 80px; border: 0; padding: 0; cursor: pointer; }
 .np-choice { font-size: 1.6rem; min-width: 3.2em; padding: 10px 20px; }

@@ -74,22 +74,22 @@ const Home = (() => {
           `<img src="assets/cards/${c}-${v}.webp" alt="" style="translate:${x}% ${y}%;rotate:${r}deg">`).join("")}</div>
       </section>
       ${typeof ZeMowg !== "undefined" ? ZeMowg.guessCardHTML() : ""}
-      <div class="hd-features">
+      <div class="hd-features" data-sec="kimind">
         <button class="hd-feature kimind" type="button" data-go="kimind-title"><span><b>${H.kimind.title}</b><span>${H.kimind.text}</span></span>
           <span class="hd-qcards">${"<i>?</i>".repeat(4)}</span><span class="hd-cta">${H.kimind.go}</span></button>
         <button class="hd-feature chal" type="button" data-a="challenge"><span><b>${H.challenge.title}</b><span>${D.challenge}</span>${typeof Kichallenge !== "undefined" && Kichallenge.recordLine() ? `<em class="hd-record">🏆${Kichallenge.recordLine()}</em>` : ""}</span>
           <img class="hd-chal-card" src="assets/cards/blue-10.webp" alt=""><span class="hd-cta">🔥 ${H.challenge.go}</span></button>
       </div>
-      <div class="hd-sec"><h2>${H.games.title}</h2><button type="button" data-go="games-title">${D.all} →</button></div>
+      <div class="hd-sec" data-sec="games"><h2>${H.games.title}</h2><button type="button" data-go="games-title">${D.all} →</button></div>
       <div class="hd-games">${games}</div>
-      <div class="hd-sec"><h2>${H.fun.title}</h2></div>
+      <div class="hd-sec" data-sec="fun"><h2>${H.fun.title}</h2></div>
       <div class="hd-tiles">
         ${tile("", `<img src="assets/cutouts/blue-6.webp" alt="">`, "BabyCyber", D.baby, "t-violet", 'data-a="babycyber"')}
         ${tile("", "🧪", H.fun.invente, D.invente, "", 'data-a="invente"')}
         ${tile("", "🔍", H.fun.intrus, D.intrus, "", 'data-a="intrus"')}
         ${tile("", "🎪", H.fun.parade, D.parade, "", 'data-a="parade"')}
       </div>
-      <div class="hd-sec"><h2>${D.withZm}</h2></div>
+      <div class="hd-sec" data-sec="ego"><h2>${D.withZm}</h2></div>
       <div class="hd-tiles">
         ${tile("", `<img src="zemowg/zemowg.webp" alt="">`, H.perso.ego, D.ego, "star", 'data-a="ego"')}
         ${tile("", "📊", H.perso.stats, D.stats, "", 'data-a="stats"')}
@@ -151,7 +151,7 @@ const Home = (() => {
               <a class="act" href="${KIBOO_URL}" target="_blank" rel="noopener">${H.kiboo.go} ↗</a>
             </div>
           </section>
-          <section class="rub">
+          <section class="rub" data-sec="kimind">
             <h2 class="rub-title">${H.kimind.title}</h2>
             <div class="rub-body">
               <div class="rub-qs">${"<span>?</span>".repeat(4)}</div>
@@ -167,7 +167,7 @@ const Home = (() => {
               <button class="act" type="button" data-a="challenge">🔥 ${H.challenge.go}</button>
             </div>
           </section>
-          <section class="rub">
+          <section class="rub" data-sec="games">
             <h2 class="rub-title">${H.games.title}</h2>
             <div class="rub-body">
               <div class="rub-faces">${GUIDES.map(g => `<img src="assets/characters/${g}-face.webp" alt="">`).join("")}</div>
@@ -175,7 +175,7 @@ const Home = (() => {
               <button class="act" type="button" data-go="games-title">${H.games.go}</button>
             </div>
           </section>
-          <section class="rub">
+          <section class="rub" data-sec="fun">
             <h2 class="rub-title">${H.fun.title}</h2>
             <div class="rub-body">
               <div class="rub-fun">${card("blue", 1)}${card("green", 10)}${card("yellow", 2)}</div>
@@ -225,15 +225,16 @@ const Home = (() => {
      à la bonne rubrique. */
   const NAV = [
     { id: "home", go: () => open() },
-    { id: "kimind", menu: "kimind-title" },
+    { id: "kimind", sec: "kimind" },
     { id: "challenge", hash: "kichallenge", hot: true },
-    { id: "games", menu: "games-title" },
-    { id: "fun", menu: "fun-title" },
+    { id: "games", sec: "games" },
+    { id: "fun", sec: "fun" },
     { id: "ego", hash: "ego" },
   ];
   let navMenu = null;                     // rubrique du menu choisie dans la barre
+  let navSec = null;                      // rubrique de la page de lancement ouverte depuis la barre
   function navCurrent() {
-    if (!$("home").hidden) return "home";
+    if (!$("home").hidden) return navSec || "home";
     const h = location.hash.slice(1);
     if (h === "kichallenge") return "challenge";
     if (h === "ego") return "ego";
@@ -250,8 +251,9 @@ const Home = (() => {
     nav.querySelectorAll("a").forEach(a => { a.onclick = e => {
       e.preventDefault();
       const n = NAV.find(x => x.id === a.dataset.nav);
-      navMenu = n.menu ? n.id : null;
+      navMenu = null;
       if (n.go) return n.go();
+      if (n.sec) return openAt(n.sec);
       close();
       if (n.hash) { if (location.hash.slice(1) === n.hash) renderNav(); else location.hash = n.hash; return; }
       const goMenu = () => { renderNav(); const t = $(n.menu); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); };
@@ -264,15 +266,27 @@ const Home = (() => {
   window.addEventListener("hashchange", () => { if (location.hash) navMenu = null; renderNav(); });
   window.addEventListener("kiboom-player", () => renderNav());
 
-  function open() {
+  // La page de lancement, ouverte à une rubrique (« kimind », « games », « fun »…).
+  function openAt(sec) {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.dispatchEvent(new Event("hashchange"));
+    open(sec);
+  }
+
+  function open(sec) {
+    if (typeof sec !== "string") sec = null;          // (appelé aussi par un clic : l'événement n'est pas une rubrique)
+    navSec = sec;
     $("home").hidden = false;
     document.body.classList.add("home-open");
     render();
-    renderNav();
     $("home").scrollTop = 0;
+    const t = sec && $("home").querySelector(`[data-sec="${sec}"]`);
+    if (t) $("home").scrollTop = Math.max(0, t.getBoundingClientRect().top - $("home").getBoundingClientRect().top - 16);
+    renderNav();
   }
 
   function close() {
+    navSec = null;
     $("home").hidden = true;
     document.body.classList.remove("home-open");
     renderNav();
@@ -300,10 +314,14 @@ const Home = (() => {
   }
 
   // Les boutons « Menu » des jeux ramènent à la page de lancement (celle qu'on voit en ouvrant l'appli).
-  function back() {
+  function back(sec) {
+    const h = location.hash.slice(1);
+    if (!sec) sec = typeof GAMES !== "undefined" && GAMES.some(g => g.id === h) ? "games"
+      : typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h) ? "kimind"
+      : ["invente", "intrus", "babycyber"].includes(h) ? "fun" : null;
     if (location.hash) location.hash = "";
-    open();
+    open(sec);
   }
 
-  return { init, texts, open, close, back, logoHTML };
+  return { init, texts, open, openAt, close, back, logoHTML };
 })();

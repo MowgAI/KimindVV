@@ -50,7 +50,7 @@ const Creatif = (() => {
   function inventeRender() {
     const box = $("invente-body"), L = lang(), C = T.creatif;
     $("invente-title").textContent = "🧪 " + C.inventTitle;
-    $("invente-menu").textContent = "☰ " + T.menu;
+    $("invente-menu").textContent = "← " + (T.nav ? T.nav.fun : T.menu);
     if (!parts) parts = [any(KEYS), any(KEYS), any(KEYS)];
     const row = (i, label) => `<div class="inv-row"><button class="act ghost inv-arrow" type="button" data-m="${i}:-1" aria-label="${C.prev}">◀</button>
         <div class="inv-label"><b>${label}</b><span>${esc(charName(parts[i]))}</span></div>
@@ -172,7 +172,7 @@ const Creatif = (() => {
   function intrusRender(msg) {
     const box = $("intrus-body"), L = lang(), C = T.creatif;
     $("intrus-title").textContent = "🔍 " + C.intrusTitle;
-    $("intrus-menu").textContent = "☰ " + T.menu;
+    $("intrus-menu").textContent = "← " + (T.nav ? T.nav.fun : T.menu);
     if (!round) {
       const cards = deal();
       round = { id: "idea_" + Date.now().toString(36), player: Store.player, time: Date.now(), cards, total: allIdeas(cards).length, found: [], own: [], pick: null };

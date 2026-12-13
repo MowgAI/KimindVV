@@ -207,7 +207,7 @@ const Kibal = (() => {
     q("title").textContent = T.games.kibal.name;
     q("rule").textContent = T.kibal.rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("next").textContent = T.colourGames.next;
     const s = q("level");
     s.textContent = "";
