@@ -26,7 +26,7 @@ Tous les jeux de la liste sont faits ; les règles détaillées (niveaux, progre
 4. La pyramide de Fonzy → **Kipharaon** (fait, `js/kipharaon.js`)
 5. Retiens avec Johnny (mémory) → **KiDory** (fait, `js/kidory.js`)
 6. La balance de Nath → **Kibal** (fait, `js/kibal.js`)
-7. La baguette de Galadriel → **KiPotter** (fait, `js/kipotter.js` ; une baguette magique graduée sur un ciel scintillant, choix de l'auteure ; deux questions en alternance : trouver le nombre du repère ✦, et « clique sur les cartes inférieures à la valeur du repère » puis Valider)
+7. La baguette de Galadriel → **KiPotter** (fait, `js/kipotter.js` ; une baguette magique graduée sur un ciel scintillant, choix de l'auteure ; deux questions en alternance : trouver le nombre du repère ✦, et « clique sur les cartes inférieures / inférieures ou égales / supérieures / supérieures ou égales à la valeur du repère », tiré au hasard, puis Valider)
 8. Le bouche-trou de Ray (calcul à compléter) → **Kicalc** (s'appelait Kicompuzzle ; l'identifiant reste « kicompuzzle » dans le code et les données ; `js/kicompuzzle.js` ; tous les signes possibles montrés entre deux trous, des « − » dans les solutions, multiplication seulement à partir du niveau 8)
 9. Les dalles de Béa → **Kipuzzle** : retiré des KiJeux (l'auteure ne l'aimait pas) ; **BabyCyber prend sa place dans les KiJeux** (et n'est plus dans Amusement). Le code reste dans `js/kipuzzle.js`, non chargé ; ses parties passées restent dans les données.
 10. Joue avec Flo → pas fait (c'est déjà Kiboo)

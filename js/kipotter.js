@@ -1,8 +1,8 @@
 /* KiPotter (inspiré de « La baguette de Galadriel » de KartOOn) : une baguette magique graduée
    avec un repère ✦ (choix de l'auteure : une baguette plutôt qu'une règle, et un fond magique).
    Deux sortes de questions, l'une après l'autre : trouver le nombre qui correspond au repère, parmi
-   3 ou 4 réponses ; et (idée de l'auteure) cliquer sur toutes les cartes inférieures à la valeur
-   du repère, puis valider. Des cartes quand la baguette va jusqu'à 10. Une partie = 6 questions.
+   3 ou 4 réponses ; et (idée de l'auteure) cliquer sur toutes les cartes inférieures, inférieures ou
+   égales, supérieures ou supérieures ou égales à la valeur du repère (tirées au hasard), puis valider. Des cartes quand la baguette va jusqu'à 10. Une partie = 6 questions.
    10 niveaux : règle de 0 à 10, puis 0 à 20, puis 0 à 100, avec de moins en moins de nombres
    écrits sur la règle et des réponses de plus en plus proches. 5 bonnes réponses ou plus :
    niveau suivant ; 2 ou moins : niveau précédent.
@@ -56,21 +56,25 @@ const KiPotter = (() => {
 
   // « Clique sur les cartes inférieures à la valeur du repère » : 5 réponses, de part et d'autre
   // (parfois la valeur elle-même, qui n'est pas inférieure).
+  // rel : lt (<), le (≤), gt (>), ge (≥) ; la valeur du repère est plus souvent parmi les réponses avec ≤ et ≥.
+  const REL = { lt: (v, t) => v < t, le: (v, t) => v <= t, gt: (v, t) => v > t, ge: (v, t) => v >= t };
   function lowerQuestion(lv) {
+    const rel = ["lt", "le", "gt", "ge"][rnd(4)];
     const steps = lv.max / lv.multiple;
     const target = lv.multiple * (2 + rnd(Math.max(1, steps - 3)));
     const opts = new Set();
     const span = Math.max(lv.multiple * 3, lv.near * 2);
     for (let tries = 0; opts.size < 5 && tries < 500; tries++) {
       const v = Math.max(1, Math.min(lv.max - (lv.max > 10 ? 1 : 0), target + (rnd(2 * span + 1) - span)));
-      if (v === target && Math.random() < 0.7) continue;
+      if (v === target && Math.random() < (rel === "le" || rel === "ge" ? 0.2 : 0.6)) continue;
       opts.add(v);
     }
     let l = [...opts];
+    if ((rel === "le" || rel === "ge") && !l.includes(target) && Math.random() < 0.6) l[l.length - 1] = target;
     if (!l.some(v => v < target)) l[0] = Math.max(1, target - lv.multiple);
     if (!l.some(v => v > target)) l[1] = Math.min(lv.max, target + lv.multiple);
     const choices = CardDeal.shuffle([...new Set(l)]).map(v => ({ value: v, colour: COLOURS[rnd(4)], removed: false, picked: false }));
-    return { kind: "lower", target, choices, start: Date.now(), showValue: false };
+    return { kind: "lower", rel, target, choices, start: Date.now(), showValue: false };
   }
 
   function leave() {
@@ -150,7 +154,7 @@ const KiPotter = (() => {
     if (round.done) return;
     const c = round.current;
     renderLine(lv, c);
-    q("ask").textContent = c.kind === "lower" ? T.kipotter.askLower : T.kipotter.askFind;
+    q("ask").textContent = c.kind === "lower" ? T.kipotter.askCompare[c.rel] : T.kipotter.askFind;
     const zone = q("choices");
     zone.textContent = "";
     q("check").hidden = c.kind !== "lower" || round.locked;
@@ -180,7 +184,8 @@ const KiPotter = (() => {
       if (lv.max <= 10) { b.style.backgroundImage = "url(assets/cards/" + ch.colour + "-" + ch.value + ".webp)"; b.setAttribute("aria-label", String(ch.value)); }
       else b.textContent = ch.value;
       b.setAttribute("aria-pressed", ch.picked);
-      if (round.locked) b.classList.add((ch.value < c.target) === ch.picked ? (ch.value < c.target ? "ok" : "dim") : "ko");
+      const want = REL[c.rel](ch.value, c.target);
+      if (round.locked) b.classList.add(want === ch.picked ? (want ? "ok" : "dim") : "ko");
       b.disabled = round.locked;
       b.addEventListener("click", () => { ch.picked = !ch.picked; render(); });
       zone.append(b);
@@ -191,11 +196,11 @@ const KiPotter = (() => {
   function checkLower() {
     if (round.locked) return;
     const c = round.current, lv = LEVELS[level - 1];
-    const good = c.choices.every(ch => (ch.value < c.target) === ch.picked);
+    const good = c.choices.every(ch => REL[c.rel](ch.value, c.target) === ch.picked);
     round.locked = true;
     round.n++;
     if (good) round.good++;
-    round.inst.tries.push({ kind: "lower", line: { max: lv.max, target: c.target }, picked: c.choices.filter(x => x.picked).map(x => x.value), expected: c.choices.filter(x => x.value < c.target).map(x => x.value), options: c.choices.map(x => x.value), success: good, time: Math.round((Date.now() - c.start) / 100) / 10, autonomous: !round.helpThis });
+    round.inst.tries.push({ kind: "compare", rel: c.rel, line: { max: lv.max, target: c.target }, picked: c.choices.filter(x => x.picked).map(x => x.value), expected: c.choices.filter(x => REL[c.rel](x.value, c.target)).map(x => x.value), options: c.choices.map(x => x.value), success: good, time: Math.round((Date.now() - c.start) / 100) / 10, autonomous: !round.helpThis });
     round.inst.feedback = good ? "appreciative" : "informative";
     Store.save();
     say(good ? T.kibal.good : T.kipotter.badLower(c.target), good);
