@@ -181,7 +181,7 @@ const Coach = (() => {
       if (g === "persist_more") { const failed = mine.filter(i => (i.tries || []).length && !i.success).slice(-1)[0]; return pick(g, failed ? failed.game : "kijun"); }
       if (g === "stay_calm") return pick(g, "kimba");
       if (g === "act_more") return pick(g, "kibal");
-      if (g === "try_new") return pick(g, never[0] || "kipuzzle");
+      if (g === "try_new") return pick(g, never[0] || "kiduel");
       if (g === "ask_help") return pick(g, "kimba");
       if (g === "check_progress") return { hash: "stats", text: R[g][L], key: g };
     }

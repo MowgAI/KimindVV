@@ -7,7 +7,7 @@
 const Home = (() => {
   "use strict";
   const KIBOO_URL = "https://mowgai.github.io/Kiboo/";
-  const GUIDES = ["archi", "lili", "mary", "fonzy", "johnny", "nath", "galadriel", "ray", "bea", "poupetta"];
+  const GUIDES = ["archi", "lili", "mary", "fonzy", "johnny", "nath", "galadriel", "ray", "poupetta"];
   let T = null, onLang = null;
   const $ = id => document.getElementById(id);
 
@@ -57,7 +57,8 @@ const Home = (() => {
       const art = GAME_ART[g.id], G = T.games[g.id];
       return `<button class="hd-game" type="button" data-game="${g.id}"><span class="hd-art ${FAMILY[art.split("-")[0]]}"><img src="assets/cutouts/${art}.webp" alt=""></span>
         <span class="hd-body"><b>${G.name}</b><span>${G.subtitle}</span><span class="act">${T.versionPlay || D.play}</span></span></button>`;
-    }).join("");
+    }).join("") + `<button class="hd-game" type="button" data-a="babycyber"><span class="hd-art t-zm"><img class="hd-zm" src="zemowg/zemowg.webp" alt=""></span>
+        <span class="hd-body"><b>BabyCyber</b><span>${D.baby}</span><span class="act">${T.versionPlay || D.play}</span></span></button>`;
     box.innerHTML = `<div class="home-page home-desk">
       <section class="hd-hero">
         <div class="hd-left">
@@ -75,16 +76,21 @@ const Home = (() => {
       </section>
       ${typeof ZeMowg !== "undefined" ? ZeMowg.guessCardHTML() : ""}
       <div class="hd-features" data-sec="kimind">
-        <button class="hd-feature kimind" type="button" data-go="kimind-title"><span><b>${H.kimind.title}</b><span>${H.kimind.text}</span></span>
+        <button class="hd-feature kimind" type="button" data-a="kimind-versions"><span><b>${H.kimind.title}</b><span>${H.kimind.text}</span></span>
           <span class="hd-qcards">${"<i>?</i>".repeat(4)}</span><span class="hd-cta">${H.kimind.go}</span></button>
         <button class="hd-feature chal" type="button" data-a="challenge"><span><b>${H.challenge.title}</b><span>${D.challenge}</span>${typeof Kichallenge !== "undefined" && Kichallenge.recordLine() ? `<em class="hd-record">🏆${Kichallenge.recordLine()}</em>` : ""}</span>
           <img class="hd-chal-card" src="assets/cards/blue-10.webp" alt=""><span class="hd-cta">🔥 ${H.challenge.go}</span></button>
       </div>
+      <div class="hd-sec" data-sec="kimind-versions"><h2>${D.kimindVersions}</h2><button type="button" data-a="rules">📖 ${T.menuRules.name}</button></div>
+      <div class="hd-kimind">${(typeof VERSIONS !== "undefined" ? VERSIONS : []).map((v, i) => {
+        const V = T.versions[v.id] || {};
+        return `<button class="hd-km" type="button" data-km="${v.id}"><span class="hd-km-art">${"<i>?</i>".repeat(v.id === "kimind5" ? 5 : 4)}${v.signs ? `<em>${v.signs === "hidden" ? "± ?" : "±"}</em>` : ""}</span>
+          <span class="hd-body"><b>${V.name || v.id}</b><span>${V.subtitle || ""}</span><span class="act">${D.play}</span></span></button>`;
+      }).join("")}</div>
       <div class="hd-sec" data-sec="games"><h2>${H.games.title}</h2><button type="button" data-go="games-title">${D.all} →</button></div>
       <div class="hd-games">${games}</div>
       <div class="hd-sec" data-sec="fun"><h2>${H.fun.title}</h2></div>
       <div class="hd-tiles">
-        ${tile("", `<img src="assets/cutouts/blue-6.webp" alt="">`, "BabyCyber", D.baby, "t-violet", 'data-a="babycyber"')}
         ${tile("", "🧪", H.fun.invente, D.invente, "", 'data-a="invente"')}
         ${tile("", "🔍", H.fun.intrus, D.intrus, "", 'data-a="intrus"')}
         ${tile("", "🎪", H.fun.parade, D.parade, "", 'data-a="parade"')}
@@ -105,7 +111,10 @@ const Home = (() => {
     </div>`;
     box.querySelectorAll("[data-go]").forEach(b => { b.onclick = () => { close(); location.hash = ""; setTimeout(() => $(b.dataset.go).scrollIntoView({ behavior: "smooth" }), 50); }; });
     box.querySelectorAll("[data-game]").forEach(b => { b.onclick = () => { close(); location.hash = b.dataset.game; }; });
+    box.querySelectorAll("[data-km]").forEach(b => { b.onclick = () => { close(); location.hash = b.dataset.km; }; });
     const on = (a, f) => box.querySelectorAll(`[data-a=${a}]`).forEach(b => { b.onclick = f; });
+    on("rules", () => $("dlg-intro").showModal());
+    on("kimind-versions", () => { const t = box.querySelector('[data-sec="kimind-versions"]'); if (t) box.scrollTo({ top: t.offsetTop - 12, behavior: "smooth" }); });
     on("challenge", () => { close(); location.hash = "kichallenge"; });
     on("babycyber", () => { close(); location.hash = "babycyber"; });
     on("invente", () => { close(); location.hash = "invente"; });
@@ -173,6 +182,7 @@ const Home = (() => {
               <div class="rub-faces">${GUIDES.map(g => `<img src="assets/characters/${g}-face.webp" alt="">`).join("")}</div>
               <p class="rub-text">${H.games.text}</p>
               <button class="act" type="button" data-go="games-title">${H.games.go}</button>
+              <button class="act ghost" type="button" data-a="babycyber">🛡️ BabyCyber</button>
             </div>
           </section>
           <section class="rub" data-sec="fun">
@@ -180,8 +190,7 @@ const Home = (() => {
             <div class="rub-body">
               <div class="rub-fun">${card("blue", 1)}${card("green", 10)}${card("yellow", 2)}</div>
               <p class="rub-text">${H.fun.text}</p>
-              <button class="act" type="button" data-a="babycyber">🛡️ BabyCyber</button>
-              <button class="act ghost" type="button" data-a="invente">🧪 ${H.fun.invente}</button>
+              <button class="act" type="button" data-a="invente">🧪 ${H.fun.invente}</button>
               <button class="act ghost" type="button" data-a="intrus">🔍 ${H.fun.intrus}</button>
               <button class="act ghost" type="button" data-a="parade">🎪 ${H.fun.parade}</button>
             </div>
@@ -225,7 +234,7 @@ const Home = (() => {
      à la bonne rubrique. */
   const NAV = [
     { id: "home", go: () => open() },
-    { id: "kimind", sec: "kimind" },
+    { id: "kimind", sec: "kimind-versions" },
     { id: "challenge", hash: "kichallenge", hot: true },
     { id: "games", sec: "games" },
     { id: "fun", sec: "fun" },
@@ -234,12 +243,13 @@ const Home = (() => {
   let navMenu = null;                     // rubrique du menu choisie dans la barre
   let navSec = null;                      // rubrique de la page de lancement ouverte depuis la barre
   function navCurrent() {
-    if (!$("home").hidden) return navSec || "home";
+    if (!$("home").hidden) return navSec === "kimind-versions" ? "kimind" : navSec || "home";
     const h = location.hash.slice(1);
     if (h === "kichallenge") return "challenge";
     if (h === "ego") return "ego";
     if (!h) return navMenu || "";
-    if (["invente", "intrus", "babycyber"].includes(h)) return "fun";
+    if (h === "babycyber") return "games";
+    if (["invente", "intrus"].includes(h)) return "fun";
     if (typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h)) return "kimind";
     if (typeof GAMES !== "undefined" && GAMES.some(g => g.id === h)) return "games";
     return "";
@@ -280,7 +290,7 @@ const Home = (() => {
     document.body.classList.add("home-open");
     render();
     $("home").scrollTop = 0;
-    const t = sec && $("home").querySelector(`[data-sec="${sec}"]`);
+    const t = sec && ($("home").querySelector(`[data-sec="${sec}"]`) || $("home").querySelector(`[data-sec="${sec.split("-")[0]}"]`));
     if (t) $("home").scrollTop = Math.max(0, t.getBoundingClientRect().top - $("home").getBoundingClientRect().top - 16);
     renderNav();
   }
@@ -317,8 +327,8 @@ const Home = (() => {
   function back(sec) {
     const h = location.hash.slice(1);
     if (!sec) sec = typeof GAMES !== "undefined" && GAMES.some(g => g.id === h) ? "games"
-      : typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h) ? "kimind"
-      : ["invente", "intrus", "babycyber"].includes(h) ? "fun" : null;
+      : typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h) ? "kimind-versions"
+      : h === "babycyber" ? "games" : ["invente", "intrus"].includes(h) ? "fun" : null;
     if (location.hash) location.hash = "";
     open(sec);
   }
