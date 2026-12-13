@@ -272,6 +272,7 @@ const Home = (() => {
     const who = $("nav-who"), av = Store.avatar;
     who.innerHTML = (av ? `<img src="assets/cutouts/${av}.webp" alt="">` : `<span class="nav-who-ic" aria-hidden="true">👤</span>`) + `<span>${esc(Store.player || T.nav.who)}</span>`;
     who.title = T.nav.who;
+    $("set-lbl").textContent = " " + (T.nav.settings || "");
   }
   window.addEventListener("hashchange", () => { if (location.hash) navMenu = null; renderNav(); });
   window.addEventListener("kiboom-player", () => renderNav());

@@ -175,7 +175,7 @@ LANGS.fr = {
   menuKiboo: { name: "Kiboo", subtitle: "Le petit bridge", description: "Le jeu de cartes de Kiboo, contre des robots qui ont chacun leur caractère. Il s'ouvre dans un autre onglet : pour revenir, retourne sur l'onglet KibooM.", action: "Jouer" },
   menuPlayer: { name: "Qui joue ?", subtitle: "Le joueur", description: "Choisis ton prénom ou ton pseudo : tes résultats sont gardés à ton nom.", action: "Choisir" },
   homeBtn: "Accueil",
-  nav: { home: "Accueil", kimind: "Kimind", challenge: "Kichallenge", games: "KiJeux", fun: "Amusement", ego: "Ego ZeMowg", who: "Qui joue ?" },
+  nav: { home: "Accueil", kimind: "Kimind", challenge: "Kichallenge", games: "KiJeux", fun: "Amusement", ego: "Ego ZeMowg", who: "Qui joue ?", settings: "Réglages" },
   menuSoon: { name: "Bientôt", subtitle: "Encore mieux te connaître", description: "De petits jeux pour mieux te connaître, et des jeux qui s'adaptent à toi (d'abord dans Kimba)." },
   coach: {
     forYou: "Pour toi", go: "J'y vais !", yourCharacter: "ton personnage préféré",
