@@ -42,6 +42,8 @@ const Repliques = (() => {
     if (free.fav_artist && !no.includes("music")) personal.artist = free.fav_artist;
     const ctry = (lk.country_love || [])[0] && EGO.countries.find(c => c.id === lk.country_love[0]);
     if (ctry) personal.country = ctry[L];
+    if (free.happy_song && !no.includes("music")) personal.song = free.happy_song;
+    if (free.fav_sportsperson && !no.includes("sport")) personal.star = free.fav_sportsperson;
     return { personal, band: band(age()), hobbies: (e.hobbies || []).filter(h => !no.includes(h)), type: e.type, sensitive: e.emotivity >= 0.67 || e.neuroticism >= 0.67, evening: new Date().getHours() >= 19 };
   }
 
@@ -185,5 +187,15 @@ const Repliques = (() => {
     setInterval(watch, 400);
   }
 
-  return { init, texts, say, pick, addOwn, removeOwn, myOwn, OWN_MOMENTS };
+  /* Le bonjour de la page de lancement, avec ce qu'il nous a dit (idée de l'auteure : « Salut Ronaldo,
+     tu vas bien ? ») : son joueur, son équipe, son artiste, sa chanson, son pays de rêve, sinon son prénom. */
+  function greeting() {
+    if (!Store.player || !R().greet) return "";
+    const p = profile().personal, L = lang() === "en" ? 1 : 0, opts = [];
+    Object.entries(p).forEach(([k, val]) => (R().greet[k] || []).forEach(l => opts.push(l[L].split("{" + k + "}").join(val).split("{name}").join(Store.player))));
+    if (!opts.length) (R().greet.name || []).forEach(l => opts.push(l[L].split("{name}").join(Store.player)));
+    return opts.length ? opts[Math.floor(Math.random() * opts.length)] : "";
+  }
+
+  return { init, texts, say, pick, addOwn, removeOwn, myOwn, OWN_MOMENTS, greeting };
 })();

@@ -912,6 +912,25 @@ body.on-menu #btn-home { display: inline-flex; }
 
 /* Mes goûts : questions qui s'ouvrent selon les réponses, couleurs des équipes, pays. */
 .taste-sub { border-left: 4px solid var(--brand); }
+/* ZeMowg pose les questions de « Mes goûts » comme dans une discussion. */
+.taste-talk { border-left: 4px solid #B27A4B; }
+.taste-ask { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.taste-ask p { margin: 0; background: color-mix(in srgb, #B27A4B 12%, var(--panel)); border-radius: 14px; padding: 8px 12px; font-weight: 600; }
+/* « Ce que ZeMowg sait de moi » : des rubriques qu'on ouvre d'un clic. */
+.zm-planets:has(details) { grid-template-columns: 1fr; }
+details.zm-planet { padding: 0; }
+details.zm-planet > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+details.zm-planet > summary::-webkit-details-marker { display: none; }
+details.zm-planet > summary::after { content: "▸"; margin-left: 4px; color: var(--ink-soft); transition: rotate .2s; }
+details.zm-planet[open] > summary::after { rotate: 90deg; }
+details.zm-planet > :not(summary) { margin: 0 16px 14px; }
+.zm-p-icon { font-size: 1.5rem; }
+.zm-p-name { flex: 1; }
+.zm-p-count { min-width: 28px; text-align: center; border-radius: 999px; background: var(--page); color: var(--ink-soft); font-size: .9rem; padding: 2px 8px; }
+.zm-open-hint { margin: 6px 0; color: var(--ink-soft); }
+.zm-mentalist { border-color: #7C3AED; }
+/* Le bonjour personnalisé de ZeMowg sur la page de lancement. */
+.home-hello { margin: 0; font-weight: 700; font-size: 1.1rem; color: #B27A4B; }
 .taste-colors { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%); border: 1px solid rgba(0,0,0,0.3); }
 .taste-select { font: inherit; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--ink); min-width: 220px; }
 

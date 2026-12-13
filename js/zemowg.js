@@ -158,8 +158,10 @@ const ZeMowg = (() => {
     const tot = Gouts.summary();
     if (tot.length) goo.push(fact("tot", Z().totFact + " " + tot.map(x => x.text).join(", "), "told", { fix: "tot" }));
     if (Gouts.univers().items.length) goo.push(fact("univers", Z().universFact, "told", { fix: "univers", html: Gouts.universLine() }));
-    if (typeof Mentaliste !== "undefined") Mentaliste.facts().forEach(f => goo.push(fact(f.id, f.text, f.src || "guess", f.why ? { why: f.why } : {})));
     out.push({ id: "tastes", icon: "❤️", facts: goo });
+    // 🔮 ZeMowg le mentaliste (js/mentaliste.js) : sa propre rubrique (choix de l'auteure).
+    const ment = typeof Mentaliste !== "undefined" ? Mentaliste.facts().map(f => fact(f.id, f.text, f.src || "guess", Object.assign({ fix: "mentaliste" }, f.why ? { why: f.why } : {}))) : [];
+    out.push({ id: "mentalist", icon: "🔮", facts: ment });
 
     // 👀 Ce que j'ai remarqué en jouant (traces des jeux), comparé à lui-même seulement.
     const seen = [];
@@ -207,6 +209,7 @@ const ZeMowg = (() => {
     return out;
   }
 
+  const openPlanets = new Set();             // les rubriques ouvertes restent ouvertes quand la page se redessine
   // La page (section 5 d'Ego). go(action) : ouvrir le chapitre ou l'espace à corriger.
   function renderKnows(box, go) {
     const ps = planets(), src = { told: "💬 " + Z().srcTold, seen: "👀 " + Z().srcSeen, guess: "🔮 " + Z().srcGuess };
@@ -223,11 +226,13 @@ const ZeMowg = (() => {
     box.innerHTML = `<div class="zm-head">${face("big")}<div><h3 class="ego-question">${Z().knowsTitle}</h3><p class="ego-sub">${Z().knowsIntro}</p><p class="zm-credit">${aboutLink()} · ${Z().credit}</p></div></div>
       ${pend.length ? `<section class="zm-guesses"><h4>${Z().guessTitle}</h4>${pend.slice(0, 3).map(id => `<div class="zm-guess"><p>${esc(guessText(id))}</p>${guessButtons(id)}</div>`).join("")}</section>` : ""}
       ${surp.length ? `<section class="zm-surprises"><h4>😮 ${Z().surprisesTitle}</h4><ul>${surp.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}
-      <div class="zm-planets">${ps.map(p => `<section class="zm-planet zm-${p.id}"><h4>${p.icon} ${Z().planets[p.id]}</h4>
+      <p class="zm-open-hint">${Z().openHint}</p>
+      <div class="zm-planets">${ps.map(p => `<details class="zm-planet zm-${p.id}"${openPlanets.has(p.id) ? " open" : ""} data-p="${p.id}"><summary><span class="zm-p-icon">${p.icon}</span><span class="zm-p-name">${Z().planets[p.id]}</span><span class="zm-p-count">${p.facts.length}</span></summary>
         ${p.facts.length ? `<ul>${p.facts.map(factHTML).join("")}</ul>` : `<p class="zm-empty">${Z().empty[p.id]}</p>${Z().emptyFix[p.id] ? `<button class="act ghost" type="button" data-fix="${p.id === "seen" || p.id === "confirmed" ? "" : p.id}">${Z().emptyFix[p.id]}</button>` : ""}`}
-      </section>`).join("")}</div>
+      </details>`).join("")}</div>
       <p class="ego-change">🔒 ${Z().privacy}</p>`;
     wire(box, () => renderKnows(box, go));
+    box.querySelectorAll("details[data-p]").forEach(d => { d.ontoggle = () => { if (d.open) openPlanets.add(d.dataset.p); else openPlanets.delete(d.dataset.p); }; });
     box.querySelectorAll("[data-fb]").forEach(b => {
       b.onclick = () => {
         feedback().push({ player: Store.player, fact: b.closest("[data-f]").dataset.f, answer: b.dataset.fb, time: Date.now() });

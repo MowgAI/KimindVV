@@ -30,6 +30,14 @@ const Home = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const card = (c, v) => `<span class="card face home-mini" style="background-image:url(assets/cards/${c}-${v}.webp)"></span>`;
 
+  // Le bonjour personnalisé de ZeMowg (js/repliques.js : son joueur, son équipe, sa chanson…), le même pendant la visite.
+  let helloText = null, helloFor = null;
+  function hello() {
+    if (typeof Repliques === "undefined" || !Store.player) return "";
+    if (helloFor !== Store.player + $("lang").value) { helloText = Repliques.greeting(); helloFor = Store.player + $("lang").value; }
+    return helloText ? `<p class="home-hello">${esc(helloText)}</p>` : "";
+  }
+
   // « Continuer mon aventure » : l'avatar propose la suite (js/parcours.js).
   const forYou = () => (typeof Parcours !== "undefined" ? Parcours.cardHTML() : "");
 
@@ -66,7 +74,7 @@ const Home = (() => {
           <p class="home-pitch">${H.pitch}</p>
           <div class="home-guide">${typeof ZeMowg !== "undefined"
             ? `<a class="home-zm" href="${zmUrl}" target="_blank" rel="noopener" title="${H.zemowg}" aria-label="${H.zemowg}">${ZeMowg.face("big")}</a>` : ""}
-            <div class="home-bubble"><p class="home-soon">${H.soon}</p>
+            <div class="home-bubble">${hello()}<p class="home-soon">${H.soon}</p>
               <button class="act home-ego" type="button" data-a="ego-guide">💬 ${H.egoGo}</button></div></div>
           ${forYou()}
           <button class="act ghost hd-install" type="button" data-a="install" ${typeof Install !== "undefined" && Install.can() ? "" : "hidden"}>📲 ${H.install}</button>
@@ -141,7 +149,7 @@ const Home = (() => {
         <p class="home-pitch">${H.pitch}</p>
         <div class="home-guide">${typeof ZeMowg !== "undefined"
           ? `<a class="home-zm" href="${ZeMowg.pageUrl()}" target="_blank" rel="noopener" title="${H.zemowg}" aria-label="${H.zemowg}">${ZeMowg.face("big")}</a>` : ""}
-          <div class="home-bubble"><p class="home-soon">${H.soon}</p>
+          <div class="home-bubble">${hello()}<p class="home-soon">${H.soon}</p>
             <button class="act home-ego" type="button" data-a="ego-guide">💬 ${H.egoGo}</button></div></div>
         <p class="home-slogan">${H.slogan}</p>
         <div class="home-tools" role="group">${["music", "sfx", "voice"].map(k => `<button type="button" data-tool="${k}" aria-pressed="${GameAudio.isOn(k)}">${GameAudio.label(k)}</button>`).join("")}
@@ -286,6 +294,7 @@ const Home = (() => {
 
   function open(sec) {
     if (typeof sec !== "string") sec = null;          // (appelé aussi par un clic : l'événement n'est pas une rubrique)
+    helloFor = null;                                  // un nouveau bonjour à chaque visite
     navSec = sec;
     $("home").hidden = false;
     document.body.classList.add("home-open");
