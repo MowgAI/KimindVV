@@ -309,7 +309,7 @@ const Kipuzzle = (() => {
     q("rule").textContent = T.kipuzzle.rule;
     q("lbl-level").textContent = T.level;
     q("lbl-hand").textContent = T.kipuzzle.yourCards;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("end").textContent = T.kipuzzle.endTurn;
     q("draw").textContent = "🂠 " + T.kipuzzle.draw;
     q("undo").textContent = "↶ " + T.kipuzzle.undoAll;

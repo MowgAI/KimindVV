@@ -285,7 +285,7 @@ const Kipharaon = (() => {
     q("rule").textContent = T.kipharaon.rule;
     q("lbl-level").textContent = T.level;
     q("lbl-target").textContent = T.kipharaon.target;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("draw").textContent = "🎁 " + T.kipharaon.draw;
     q("clear").textContent = T.kipharaon.clear;
     q("next").textContent = T.colourGames.next;

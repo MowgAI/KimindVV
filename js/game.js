@@ -435,7 +435,7 @@
     Stats.texts(T);
     Ego.texts(T);
     GAMES.forEach(g => g.game().texts(T));
-    $("lbl-menu").textContent = T.menu;
+    $("lbl-menu").textContent = T.nav ? T.nav.kimind : T.menu;
     renderMenu();
     $("lbl-level").textContent = T.level;
     $("btn-new").textContent = T.newGame;

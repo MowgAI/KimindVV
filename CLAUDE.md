@@ -8,7 +8,7 @@
 - Versions dans le menu : `js/versions.js` ; moteur : `js/kimind.js` ; affichage : `js/game.js` ; textes : `lang/fr.js`.
 - Tests du moteur : `node tests/kimind.test.js`.
 - Redessiner un écran de jeu ne doit pas faire bouger la page (render garde window.scrollY) ; la zone de réponse (.cg-panel) reste collée en bas de l'écran.
-- Les boutons « ☰ Menu » des jeux ramènent à la page de lancement (Home.back()), pas à la liste du menu.
+- Les boutons de retour des jeux (« ← KiJeux », « ← Kimind », « ← Amusement ») ramènent à la bonne rubrique de la page de lancement (Home.back() devine la rubrique d'après l'écran), pas à la liste du menu ; la barre du haut aussi (Kimind, KiJeux, Amusement : Home.openAt(rubrique) ; repères data-sec sur la page de lancement).
 - Barre du haut allégée : Musique, Bruitages, Voix, Qui joue et la langue sont sur la page de lancement (home-tools) ; dans les écrans, un petit bouton ⚙️ les ouvre (head-settings) ; « 🏠 Accueil » seulement sur la liste du menu.
 - À chaque changement de JS ou de CSS : augmenter le numéro `?v=` dans `index.html` (sinon le navigateur garde les anciens fichiers en cache).
 
@@ -26,9 +26,9 @@ Tous les jeux de la liste sont faits ; les règles détaillées (niveaux, progre
 4. La pyramide de Fonzy → **Kipharaon** (fait, `js/kipharaon.js`)
 5. Retiens avec Johnny (mémory) → **KiDory** (fait, `js/kidory.js`)
 6. La balance de Nath → **Kibal** (fait, `js/kibal.js`)
-7. La baguette de Galadriel (règle graduée) → **KiPotter** (fait, `js/kipotter.js`)
-8. Le bouche-trou de Ray (calcul à compléter) → **Kicompuzzle** (fait, `js/kicompuzzle.js`)
-9. Les dalles de Béa → **Kipuzzle** (fait, `js/kipuzzle.js`)
+7. La baguette de Galadriel → **KiPotter** (fait, `js/kipotter.js` ; une baguette magique graduée sur un ciel scintillant, choix de l'auteure ; deux questions en alternance : trouver le nombre du repère ✦, et « clique sur les cartes inférieures à la valeur du repère » puis Valider)
+8. Le bouche-trou de Ray (calcul à compléter) → **Kicalc** (s'appelait Kicompuzzle ; l'identifiant reste « kicompuzzle » dans le code et les données ; `js/kicompuzzle.js` ; tous les signes possibles montrés entre deux trous, des « − » dans les solutions, multiplication seulement à partir du niveau 8)
+9. Les dalles de Béa → **Kipuzzle** (fait, `js/kipuzzle.js` ; l'auteure ne l'aime pas : à remplacer, par quoi ? à lui demander)
 10. Joue avec Flo → pas fait (c'est déjà Kiboo)
 11. La bataille (le personnage s'appelle Poupetta, plus Yavin) → **Kiduel** (fait, `js/kiduel.js`)
 

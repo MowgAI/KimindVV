@@ -337,7 +337,7 @@ function ColourGame(opts) {
     q("title").textContent = T.games[id].name;
     q("rule").textContent = T[id].rule;
     q("lbl-level").textContent = T.level;
-    q("menu").textContent = "☰ " + T.menu;
+    q("menu").textContent = "← " + (T.nav ? T.nav.games : T.menu);
     q("check").textContent = T.colourGames.check;
     q("help").textContent = "💡 " + T.colourGames.help;
     q("lbl-help").textContent = T.colourGames.helpType;
