@@ -283,17 +283,11 @@ const Mentaliste = (() => {
     const uniq = new Set();
     for (let i = items.length - 1; i >= 0; i--) { if (uniq.has(items[i].id)) items.splice(i, 1); else uniq.add(items[i].id); }
     const talks = surprises(t);
-    // Pourquoi il a peur (idée de l'auteure) : pas seulement quoi, mais ce qui fait peur chez eux.
-    const scary = DECK.filter(k => t[k] && t[k].fear === "yes");
-    const fearWhy = scary.length ? `<div class="mt-talk mt-fearwhy" data-topic="fear_why"><p class="mt-say">${esc(X().fearWhy.replace("{names}", names(scary.slice(0, 4))))}</p>
-      <div class="mt-chips">${X().fearReasons.map((r, i) => `<button type="button" class="act ghost mt-chip" data-chip="${i}" aria-pressed="false">${r}</button>`).join("")}</div>
-      <div class="mt-talk-form"><input type="text" maxlength="200" placeholder="${esc(X().fearOther)}"><button class="act" type="button" data-t="send">💬 ${X().send}</button></div></div>` : "";
     box.innerHTML = `<div class="mt-box">${head(X().reveal)}
       ${items.length ? "" : `<p class="mt-say">${X().blur}</p>`}
       <ul class="mt-rules">${items.map(it => `<li class="mt-r-${it.target}${it.alt ? " mt-alt" : ""}" data-rule="${esc(it.id)}">${it.html}
         <p class="mt-fb"><button class="act" type="button" data-fb="yes">${X().right}</button><button class="act ghost" type="button" data-fb="bit">${X().bit}</button><button class="act ghost" type="button" data-fb="no">${X().wrong}</button></p></li>`).join("")}</ul>
       ${rest ? `<div class="mt-rests"><p class="mt-note">${X().restTitle}</p>${rest}</div>` : ""}
-      ${fearWhy}
       ${talks.map(tk => `<div class="mt-talk" data-topic="${esc(tk.id)}"><p class="mt-say">${esc(X().surprise + tk.text)} ${esc(X().explain)}</p>
         <div class="mt-talk-form"><input type="text" maxlength="200" placeholder="${esc(X().send)}…"><button class="act" type="button" data-t="send">💬 ${X().send}</button><button class="act ghost" type="button" data-t="dunno">${X().dunno}</button></div></div>`).join("")}
       <p class="pick-row"><button class="act ghost" type="button" data-m="back">← ${X().back}</button></p></div>`;
@@ -373,8 +367,6 @@ const Mentaliste = (() => {
     FAMS.forEach(f => { const r = ranking(f); if (r) out.push({ id: "mental_top_" + f, src: "told", text: X().factTop.replace("{family}", X().families[f].toLowerCase()).replace("{names}", names(r.slice(0, 3))) }); });
     const scary = DECK.filter(k => t[k] && t[k].fear === "yes");
     if (scary.length) out.push({ id: "mental_fears", src: "told", text: X().factFears.replace("{names}", names(scary.slice(0, 6))) });
-    const why = talkLog().filter(x => x.player === Store.player && x.topic === "fear_why").pop();
-    if (why && why.text !== "(dunno)") out.push({ id: "mental_fear_why", src: "told", text: X().factFearWhy.replace("{x}", why.text) });
     return out.concat(ruleFacts());
   }
   function ruleFacts() {

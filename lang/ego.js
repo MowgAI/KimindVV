@@ -411,7 +411,7 @@ window.EGO = {
         { id: "skiing", icon: "⛷️", fr: "le ski", en: "skiing" }, { id: "climbing", icon: "🧗", fr: "l'escalade", en: "climbing" }] },
     // Questions qui s'ouvrent selon les réponses (when) : on n'approfondit que ce que l'enfant aime.
     // Équipes : noms seulement (pas de logos ni de photos : marques et droits d'image), avec leurs couleurs.
-    { id: "fav_team", when: lk => (lk.sports || []).includes("football"), fr: "Ton équipe de foot préférée ?", en: "Your favourite football team?",
+    { id: "fav_team", ask: { fr: "Tu aimes le foot ! ⚽ Raconte-moi…", en: "You like football! ⚽ Tell me more…" }, when: lk => (lk.sports || []).includes("football"), fr: "Ton équipe de foot préférée ?", en: "Your favourite football team?",
       options: [
         { id: "france", icon: "🇫🇷", fr: "l'équipe de France", en: "France", colors: ["#002395", "#ED2939"] },
         { id: "psg", icon: "⚽", fr: "le PSG", en: "PSG", colors: ["#004170", "#DA291C"] },
@@ -436,8 +436,11 @@ window.EGO = {
       options: [{ id: "goal", icon: "🧤", fr: "dans les buts", en: "in goal" }, { id: "defence", icon: "🛡️", fr: "en défense", en: "in defence" },
         { id: "midfield", icon: "🔄", fr: "au milieu", en: "in midfield" }, { id: "attack", icon: "⚡", fr: "en attaque", en: "up front" },
         { id: "watch", icon: "📺", fr: "je ne joue pas, je regarde", en: "I don't play, I watch" }] },
-    { id: "fav_sportsperson", type: "free", when: lk => (lk.sports || []).some(s => s !== "football"), fr: "Un sportif ou une sportive que tu adores ?", en: "A sportsperson you love?" },
-    { id: "fav_artist", type: "free", when: lk => !(lk.dislikes || []).includes("music") && ((lk.music_taste || []).some(m => m !== "dunno") || (lk.hobbies || []).includes("music")), fr: "Un chanteur, une chanteuse ou un groupe que tu adores ?", en: "A singer or band you love?" },
+    { id: "fav_sportsperson", type: "free", ask: { fr: "Tu fais du sport ! 🏅 Et ton idole ?", en: "You do sport! 🏅 And your hero?" }, when: lk => (lk.sports || []).some(s => s !== "football"), fr: "Un sportif ou une sportive que tu adores ?", en: "A sportsperson you love?" },
+    { id: "fav_artist", type: "free", ask: { fr: "Tu aimes la musique ! 🎵 Dis-m'en plus…", en: "You like music! 🎵 Tell me more…" }, when: lk => !(lk.dislikes || []).includes("music") && ((lk.music_taste || []).some(m => m !== "dunno") || (lk.hobbies || []).includes("music")), fr: "Un chanteur, une chanteuse ou un groupe que tu adores ?", en: "A singer or band you love?" },
+    // Une chanson qui met de bonne humeur (idée de l'auteure) : ZeMowg la propose quand un exercice est raté.
+    { id: "happy_song", type: "free", ask: { fr: "Et une chanson qui te met de bonne humeur ? Je te la rappellerai quand ça ne va pas 🎶", en: "And a song that puts you in a good mood? I'll remind you of it when things go wrong 🎶" },
+      fr: "Une chanson qui te met de bonne humeur ?", en: "A song that puts you in a good mood?" },
     { id: "country_live", type: "select", list: "countries", fr: "Le pays où tu vis ?", en: "The country you live in?" },
     { id: "country_love", type: "select", list: "countries", fr: "Un pays que tu adores, ou dont tu rêves ?", en: "A country you love, or dream of?" },
     // Ce que l'enfant n'aime pas : on ne lui en parle pas (un enfant qui déteste le foot n'entend jamais « Buuut ! »).

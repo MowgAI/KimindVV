@@ -162,25 +162,52 @@ window.REPLIQUES = {
      {team} (son équipe), {artist} (son artiste), {country} (le pays qu'il adore). Utilisées seulement s'il l'a dit. */
   personal: {
     player: {
+      fail: [["Même {player} rate des penalties ! On retente ?", "Even {player} misses penalties! Shall we try again?"]],
+      start: [["Salut {player} ! Prêt pour le match ? ⚽", "Hi {player}! Ready for the match? ⚽"]],
       success: [["Une frappe digne de {player} !", "A strike worthy of {player}!"], ["{player} applaudirait !", "{player} would be clapping!"]],
       fast: [["Plus rapide que {player} sur un contre !", "Faster than {player} on a counter-attack!"]],
       record: [["Même {player} n'a jamais fait ça !", "Even {player} has never done that!"]],
       levelUp: [["{player} t'attend au niveau du dessus !", "{player} is waiting for you on the next level!"]],
     },
     team: {
+      fail: [["Même {team} perd parfois un match. Le prochain est pour toi !", "Even {team} lose a match sometimes. The next one's yours!"]],
       success: [["Allez {team} ! ⚽", "Come on {team}! ⚽"]],
       streak: [["{team} enchaîne les victoires !", "{team} keep on winning!"]],
       levelUp: [["{team} monte au classement !", "{team} climb the table!"]],
       record: [["Les supporters de {team} chantent ton nom !", "The {team} fans are singing your name!"]],
     },
     artist: {
+      fail: [["Mets un peu de {artist} dans ta tête, et on repart ! 🎧", "Put a bit of {artist} in your head, and off we go again! 🎧"]],
       success: [["Ça mérite une chanson de {artist} 🎤", "That deserves a song by {artist} 🎤"]],
       record: [["{artist} va écrire une chanson sur ton record !", "{artist} is going to write a song about your record!"]],
+    },
+    // Sa chanson qui met de bonne humeur (« Mes goûts ») : quand ça ne va pas (idée de l'auteure).
+    song: {
+      fail: [["Et si tu écoutais « {song} » ? Tu m'as dit qu'elle te met de bonne humeur 🎵", "How about listening to “{song}”? You told me it puts you in a good mood 🎵"],
+        ["Un petit air de « {song} » dans la tête, et on réessaie ? 🎶", "A little bit of “{song}” in your head, and we try again? 🎶"]],
+      ragequit: [["Pause musique ? « {song} », ça te remet toujours le sourire 🎵", "Music break? “{song}” always brings your smile back 🎵"]],
+      levelDown: [["Pas grave ! Fredonne « {song} » et on y retourne 🎶", "No worries! Hum “{song}” and back we go 🎶"]],
+      success: [["Ça mérite de danser sur « {song} » ! 💃", "That deserves a dance to “{song}”! 💃"]],
+    },
+    star: {
+      success: [["{star} serait fier de toi ! 🏅", "{star} would be proud of you! 🏅"]],
+      fail: [["Même {star} s'entraîne des heures. On recommence ?", "Even {star} trains for hours. Shall we go again?"]],
     },
     country: {
       start: [["Prochaine escale : {country} ✈️ ! Mais d'abord, un petit exercice.", "Next stop: {country} ✈️! But first, a little exercise."]],
       levelUp: [["Encore un niveau, et direction {country} ✈️ !", "One more level, and off to {country} ✈️!"]],
     },
+  },
+
+  // Le bonjour de la page de lancement (Repliques.greeting) : {name} = son prénom ou pseudo.
+  greet: {
+    player: [["Salut {player} ! Tu vas bien ? 😄", "Hi {player}! How are you? 😄"], ["Hé {player}, prêt pour un nouveau match ? ⚽", "Hey {player}, ready for a new match? ⚽"]],
+    team: [["Salut {name} ! Alors, {team} a gagné ? ⚽", "Hi {name}! So, did {team} win? ⚽"]],
+    star: [["Salut {name} ! On s'entraîne comme {star} aujourd'hui ? 🏅", "Hi {name}! Shall we train like {star} today? 🏅"]],
+    artist: [["Salut {name} ! Tu as écouté {artist} aujourd'hui ? 🎤", "Hi {name}! Have you listened to {artist} today? 🎤"]],
+    song: [["Salut {name} ! « {song} » dans la tête, et c'est parti ! 🎵", "Hi {name}! “{song}” in your head, and off we go! 🎵"]],
+    country: [["Salut {name} ! Un jour, direction {country} ✈️ ! En attendant, on joue ?", "Hi {name}! One day, off to {country} ✈️! Meanwhile, shall we play?"]],
+    name: [["Salut {name} ! Tu vas bien ? 😄", "Hi {name}! How are you? 😄"], ["Coucou {name} ! Content de te revoir 🐾", "Hello {name}! Glad to see you again 🐾"]],
   },
 
   evening: {

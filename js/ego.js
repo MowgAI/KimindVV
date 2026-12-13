@@ -349,7 +349,8 @@ const Ego = (() => {
       body = `<div class="taste-opts">${q.options.map(o => `<button type="button" class="taste-opt" data-o="${o.id}" aria-pressed="${(lk[q.id] || []).includes(o.id)}"${o.colors ? ` style="--c1:${o.colors[0]};--c2:${o.colors[1]}"` : ""}>${o.colors ? `<i class="taste-colors"></i>` : o.icon + " "}${esc(o[L])}</button>`).join("")}</div>`;
     }
     const ph = q.type === "free" ? T.tastes.freeOnly : T.tastes.free;
-    return `<section class="taste-q${q.when ? " taste-sub" : ""}" data-q="${q.id}"><h4>${q[L]}</h4>${body}
+    const ask = q.ask ? `<div class="taste-ask">${typeof ZeMowg !== "undefined" ? ZeMowg.face() : "🔮"}<p>${esc(q.ask[L])}</p></div>` : "";
+    return `<section class="taste-q${q.when ? " taste-sub" : ""}${q.ask ? " taste-talk" : ""}" data-q="${q.id}">${ask}<h4>${q[L]}</h4>${body}
       ${q.type === "select" ? "" : `<input class="taste-free" type="text" maxlength="80" placeholder="${esc(ph)}" value="${esc(free[q.id] || "")}">`}</section>`;
   }
   function tastes() {
@@ -408,7 +409,7 @@ const Ego = (() => {
     on("[data-a=back]", () => { step = "hub"; render(); });
     ZeMowg.renderKnows(box().querySelector(".zm-box"), action => {
       if (action === "tastes") { step = "tastes"; tastesRec = null; render(); }
-      else if (action === "tot" || action === "univers") { step = action; render(); }
+      else if (action === "tot" || action === "univers" || action === "mentaliste") { step = action; render(); }
       else if (action === "avatar") { step = "avatarFamily"; render(); }
       else if (action === "personality" && last("personality")) { chapter = "personality"; current = last("personality"); step = "result"; render(); }
       else if (CHAPTERS.includes(action) && unlocked(action)) begin(action, null);
