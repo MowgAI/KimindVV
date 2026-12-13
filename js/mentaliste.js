@@ -57,7 +57,8 @@ const Mentaliste = (() => {
       if (G[k] === "f") s.add("feminine"); else if (G[k] === "m" && fam !== "red") s.add("masculine");
       if (B.color[ch]) s.add("color:" + B.color[ch]);
       if (B.legs[ch] === 4) s.add("legs:4");
-      s.add(+k.split("-")[1] > 5 ? "rank:big" : "rank:small");
+      const v = +k.split("-")[1];
+      s.add(v <= 3 ? "rank:small" : v <= 7 ? "rank:medium" : "rank:big");
       FEATS[k] = new Set([...s].filter(f => BK().concepts[f]));
     });
     return FEATS;
@@ -89,46 +90,54 @@ const Mentaliste = (() => {
   }
 
   /* ---------- L'apprentissage (ILP léger) ---------- */
-  // soft : les cartes « bof », qui pèsent un peu contre une règle trop large (sans compter comme des négatifs).
-  function learn(pos, neg, F, max = 3, soft = []) {
+  /* Algorithme glouton à graines (comme Progol ou Aleph ; idée de l'auteure) : on part d'une carte au
+     hasard parmi les exemples pas encore expliqués (la graine), on cherche les règles construites avec SES
+     traits (un ou deux) qui couvrent d'autres exemples « proches » et rejettent tous les négatifs ; la
+     meilleure est gardée, on retire les exemples qu'elle couvre, et on recommence jusqu'à ce que tous les
+     exemples soient couverts. Pour chaque graine, ZeMowg garde aussi 2 autres explications possibles :
+     l'enfant valide celles qui sont vraies.
+     soft : les cartes « bof », qui pèsent un peu contre une règle trop large (sans être des négatifs). */
+  function learn(pos, neg, F, max = 5, soft = []) {
     const has = (k, h) => h.every(f => F(k).has(f));
-    const all = pos.concat(neg, soft);
     const deck = h => DECK.filter(k => h.every(f => F(k).has(f))).length;
-    const rules = [];
-    let left = pos.slice();
-    while (rules.length < max && left.length >= 2) {
-      const singles = [...new Set(left.flatMap(k => [...F(k)]))].filter(f => left.filter(k => F(k).has(f)).length >= 2);
-      const hyps = singles.map(f => [f]);
-      for (let i = 0; i < singles.length; i++) for (let j = i + 1; j < singles.length; j++) hyps.push([singles[i], singles[j]]);
-      let best = null;
-      const key = h => left.filter(k => has(k, h)).join() + "|" + neg.filter(k => has(k, h)).join() + "|" + soft.filter(k => has(k, h)).join();
-      const singleKeys = new Set(singles.map(f => key([f])));
+    const cover = (l, h) => l.filter(k => has(k, h));
+    const rules = [], alone = [];
+    let left = pos.slice().sort(() => Math.random() - 0.5);    // la graine : une carte au hasard
+    while (left.length && rules.length < max) {
+      const seed = left[0], fs = [...F(seed)];
+      const hyps = fs.map(f => [f]);
+      for (let i = 0; i < fs.length; i++) for (let j = i + 1; j < fs.length; j++) hyps.push([fs[i], fs[j]]);
+      const seen = new Set(), scored = [];
       hyps.forEach(h => {
-        const P = left.filter(k => has(k, h)), N = neg.filter(k => has(k, h));
-        if (P.length < 2) return;
-        if (h.length === 2 && singleKeys.has(key(h))) return;       // une seule idée suffit pour dire la même chose
-        // Une paire doit vraiment préciser : couvrir moins d'exemples que chacun de ses deux traits seuls.
-        if (h.length === 2 && h.some(f => all.filter(k => has(k, [f])).length === all.filter(k => has(k, h)).length)) return;
-        const prec = (P.length + 1) / (P.length + N.length + 2);
-        if (prec < 0.75) return;
+        const P = cover(pos, h), L = cover(left, h), N = cover(neg, h), B = cover(soft, h);
+        if (N.length || P.length < 2) return;                              // rejette tous les négatifs
+        // Une paire doit vraiment préciser chacun de ses deux traits (sinon, une seule idée suffit).
+        if (h.length === 2 && h.some(f => cover(pos.concat(soft, neg), [f]).length === P.length + B.length)) return;
         const fams = new Set(P.map(k => k.split("-")[0])).size;
-        let s = P.length * prec + 0.25 * Math.log2(Math.max(2, deck(h))) - 0.35 * soft.filter(k => has(k, h)).length;
+        let s = L.length + 0.3 * P.length + 0.25 * Math.log2(Math.max(2, deck(h))) - 0.5 * B.length;
         if (h.length === 2) s -= 0.6;
         if (h.some(f => kind(f) === "surface")) s -= 2;
+        if (h.some(f => kind(f) === "value")) s -= 1;
         if (h.some(f => kind(f) === "trait" || kind(f) === "personal")) s += fams > 1 ? 1 : 0.4;
-        if (!best || s > best.s) best = { h, P, N, s };
+        scored.push({ h, P, L, s });
       });
-      if (!best) break;
-      const r = { h: best.h, pos: pos.filter(k => has(k, best.h)), except: best.N };
-      // Les exceptions ont-elles un point commun qu'aucun exemple couvert n'a ? (« … sauf les ours »)
-      if (r.except.length) {
-        const common = [...F(r.except[0])].filter(f => r.except.every(k => F(k).has(f)) && !r.pos.some(k => F(k).has(f)) && kind(f) !== "surface");
-        if (common.length) r.exceptWhy = common.sort((a, b) => deck([b]) - deck([a]))[0];
+      scored.sort((a, b) => b.s - a.s);
+      const keep = [];
+      for (const c of scored) {                                            // explications vraiment différentes
+        const k = c.P.join();
+        if (seen.has(k) && keep.length) continue;
+        // pas une simple précision de la première (« féminins de grande valeur » après « féminins »)
+        if (keep.length && keep[0].h.every(f => c.h.includes(f))) continue;
+        if (keep.length && c.h.some(f => kind(f) === "surface")) continue;   // pas de couleur ni de pattes en « Ou peut-être »
+        seen.add(k); keep.push(c);
+        if (keep.length === 3) break;
       }
-      rules.push(r);
+      if (!keep.length) { alone.push(seed); left = left.slice(1); continue; }
+      const [best, ...alts] = keep;
+      rules.push({ h: best.h, pos: best.P, except: [], seed, alts: alts.map(a => ({ h: a.h, pos: a.P })) });
       left = left.filter(k => !has(k, best.h));
     }
-    rules.rest = left;                                // les cartes qu'aucune règle n'explique encore
+    rules.rest = alone.concat(left);                  // les cartes qu'aucune règle n'explique encore
     return rules;
   }
   // « les robots qui te font peur » ; « les dinosaures à cornes » ; sinon « les robots… et tout ce qui vole ».
@@ -137,7 +146,7 @@ const Mentaliste = (() => {
     const [a, b] = h, noun = f => kind(f) === "family" || kind(f) === "concept";
     if (noun(a) && adj(b)) return say(a) + " " + adj(b);
     if (noun(b) && adj(a)) return say(b) + " " + adj(a);
-    if (adj(b)) return say(a) + " " + adj(b);
+    if (adj(b)) return say(a) + ", " + adj(b);
     return say(a) + (lang() === "en" ? " that are also " : " qui sont aussi ") + say(b).replace(/^(les|la|le|l'|tout ce qui|ceux qui) ?/, "");
   }
   function readMind() {
@@ -259,22 +268,32 @@ const Mentaliste = (() => {
   const ruleId = (target, h) => target + ":" + h.join("+");
   function reveal() {
     const m = readMind(), t = tags();
-    const block = (target, r) => {
+    const block = (target, r, alt) => {
       const line = { like: X().likes, dislike: X().dislikes, fear: X().fears }[target].replace("{x}", ruleText(r.h));
-      const icon = { like: "💜", dislike: "🙃", fear: "😱" }[target];
-      let html = `<p class="mt-rule">${icon} ${esc(line.charAt(0).toUpperCase() + line.slice(1))}</p>
+      const icon = alt ? "🤔" : { like: "💜", dislike: "🙃", fear: "😱" }[target];
+      let html = `<p class="mt-rule">${icon} ${alt ? esc(X().orMaybe) + " " : ""}${esc(alt ? line : line.charAt(0).toUpperCase() + line.slice(1))}</p>
         <p class="mt-why">${esc(X().examples.replace("{names}", names(r.pos)))} ${r.pos.map(k => card(k, "mt-mini")).join("")}</p>`;
-      if (r.except.length) html += `<p class="mt-why">${esc(r.exceptWhy ? X().except.replace("{x}", say(r.exceptWhy)) : X().exceptNames.replace("{names}", names(r.except)))} ${r.except.map(k => card(k, "mt-mini")).join("")}</p>`;
-      return { id: ruleId(target, r.h), target, r, html };
+      if (r.except && r.except.length) html += `<p class="mt-why">${esc(r.exceptWhy ? X().except.replace("{x}", say(r.exceptWhy)) : X().exceptNames.replace("{names}", names(r.except)))} ${r.except.map(k => card(k, "mt-mini")).join("")}</p>`;
+      return { id: ruleId(target, r.h), target, r: Object.assign({ except: [] }, r), html, alt };
     };
-    const items = [].concat(m.like.map(r => block("like", r)), m.dislike.map(r => block("dislike", r)), m.fear.map(r => block("fear", r)));
+    // Pour chaque graine : la meilleure explication, puis les autres possibles (l'enfant valide chacune).
+    const group = (target, r) => [block(target, r)].concat((r.alts || []).map(a => block(target, a, true)));
+    const items = [].concat(...m.like.map(r => group("like", r)), ...m.dislike.map(r => group("dislike", r)), ...m.fear.map(r => group("fear", r)));
     const rest = ["like", "dislike", "fear"].filter(x => (m[x].rest || []).length).map(x => `<p class="mt-rest">${{ like: "💜", dislike: "🙃", fear: "😱" }[x]} ${esc(X().rest[x].replace("{names}", names(m[x].rest)))} ${m[x].rest.map(k => card(k, "mt-mini")).join("")}</p>`).join("");
+    const uniq = new Set();
+    for (let i = items.length - 1; i >= 0; i--) { if (uniq.has(items[i].id)) items.splice(i, 1); else uniq.add(items[i].id); }
     const talks = surprises(t);
+    // Pourquoi il a peur (idée de l'auteure) : pas seulement quoi, mais ce qui fait peur chez eux.
+    const scary = DECK.filter(k => t[k] && t[k].fear === "yes");
+    const fearWhy = scary.length ? `<div class="mt-talk mt-fearwhy" data-topic="fear_why"><p class="mt-say">${esc(X().fearWhy.replace("{names}", names(scary.slice(0, 4))))}</p>
+      <div class="mt-chips">${X().fearReasons.map((r, i) => `<button type="button" class="act ghost mt-chip" data-chip="${i}" aria-pressed="false">${r}</button>`).join("")}</div>
+      <div class="mt-talk-form"><input type="text" maxlength="200" placeholder="${esc(X().fearOther)}"><button class="act" type="button" data-t="send">💬 ${X().send}</button></div></div>` : "";
     box.innerHTML = `<div class="mt-box">${head(X().reveal)}
       ${items.length ? "" : `<p class="mt-say">${X().blur}</p>`}
-      <ul class="mt-rules">${items.map(it => `<li class="mt-r-${it.target}" data-rule="${esc(it.id)}">${it.html}
+      <ul class="mt-rules">${items.map(it => `<li class="mt-r-${it.target}${it.alt ? " mt-alt" : ""}" data-rule="${esc(it.id)}">${it.html}
         <p class="mt-fb"><button class="act" type="button" data-fb="yes">${X().right}</button><button class="act ghost" type="button" data-fb="bit">${X().bit}</button><button class="act ghost" type="button" data-fb="no">${X().wrong}</button></p></li>`).join("")}</ul>
       ${rest ? `<div class="mt-rests"><p class="mt-note">${X().restTitle}</p>${rest}</div>` : ""}
+      ${fearWhy}
       ${talks.map(tk => `<div class="mt-talk" data-topic="${esc(tk.id)}"><p class="mt-say">${esc(X().surprise + tk.text)} ${esc(X().explain)}</p>
         <div class="mt-talk-form"><input type="text" maxlength="200" placeholder="${esc(X().send)}…"><button class="act" type="button" data-t="send">💬 ${X().send}</button><button class="act ghost" type="button" data-t="dunno">${X().dunno}</button></div></div>`).join("")}
       <p class="pick-row"><button class="act ghost" type="button" data-m="back">← ${X().back}</button></p></div>`;
@@ -293,13 +312,17 @@ const Mentaliste = (() => {
     window.scrollTo(0, 0);
   }
   function wireTalk(root) {
+    root.querySelectorAll("[data-chip]").forEach(c => { c.onclick = () => c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") !== "true"); });
     root.querySelectorAll("[data-t]").forEach(b => { b.onclick = () => {
       const wrap = b.closest("[data-topic]"), input = wrap.querySelector("input");
-      const text = b.dataset.t === "dunno" ? "(dunno)" : (input && input.value.trim()) || "";
+      const chips = [...wrap.querySelectorAll('[data-chip][aria-pressed="true"]')].map(c => c.textContent.trim());
+      const typed = (input && input.value.trim()) || "";
+      const text = b.dataset.t === "dunno" ? "(dunno)" : chips.concat(typed ? [typed] : []).join(" ; ");
       if (!text) { if (input) input.focus(); return; }
       talkLog().push({ player: Store.player, topic: wrap.dataset.topic, text, time: Date.now() });
       Store.save();
       const form = wrap.classList.contains("mt-talk-form") ? wrap : wrap.querySelector(".mt-talk-form");
+      const ch = wrap.querySelector(".mt-chips"); if (ch) ch.remove();
       form.outerHTML = `<p class="mt-thanks">${esc(X().heard)}</p>`;
     }; });
   }
@@ -346,11 +369,20 @@ const Mentaliste = (() => {
     </section>`;
   }
   function facts() {
+    const t = tags(), out = [];
+    FAMS.forEach(f => { const r = ranking(f); if (r) out.push({ id: "mental_top_" + f, src: "told", text: X().factTop.replace("{family}", X().families[f].toLowerCase()).replace("{names}", names(r.slice(0, 3))) }); });
+    const scary = DECK.filter(k => t[k] && t[k].fear === "yes");
+    if (scary.length) out.push({ id: "mental_fears", src: "told", text: X().factFears.replace("{names}", names(scary.slice(0, 6))) });
+    const why = talkLog().filter(x => x.player === Store.player && x.topic === "fear_why").pop();
+    if (why && why.text !== "(dunno)") out.push({ id: "mental_fear_why", src: "told", text: X().factFearWhy.replace("{x}", why.text) });
+    return out.concat(ruleFacts());
+  }
+  function ruleFacts() {
     const last = new Map();
     rulesLog().filter(r => r.player === Store.player && r.h).forEach(r => last.set(r.id, r));
     return [...last.values()].filter(r => r.answer === "yes" || r.answer === "bit").map(r => {
       const tpl = { like: X().likes, dislike: X().dislikes, fear: X().fears }[r.pol] || X().likes;
-      return { id: "mental_" + r.id, text: X().fact + tpl.replace("{x}", ruleText(r.h)), why: names(r.pos || []) };
+      return { id: "mental_" + r.id, src: "guess", text: X().fact + tpl.replace("{x}", ruleText(r.h)), why: names(r.pos || []) };
     });
   }
   function bkFacts() { return DECK.map(k => ({ card: k, concepts: [...feats()[k]] })); }

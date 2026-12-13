@@ -67,6 +67,7 @@ window.BK_CARTES = {
     feminine: { fr: "féminins", en: "that are girls" }, masculine: { fr: "masculins", en: "that are boys" },
     my_fear: { fr: "qui te font peur", en: "that scare you" }, wild: { fr: "sauvages", en: "that are wild" }, pet: { fr: "de compagnie", en: "that are pets" },
     domestic: { fr: "domestiques", en: "that are domestic" }, "legs:4": { fr: "à quatre pattes", en: "with four legs" },
+    "rank:small": { fr: "de petite valeur", en: "with a low value" }, "rank:medium": { fr: "de valeur moyenne", en: "with a middle value" }, "rank:big": { fr: "de grande valeur", en: "with a high value" },
   },
 
   /* Les concepts : parents (is) et façon de les dire. say : « tu aimes {say} » ; it : un seul (pour « mais
@@ -147,8 +148,10 @@ window.BK_CARTES = {
     "color:purple":{ kind: "surface", say: { fr: "les personnages violets", en: "purple characters" } },
     "color:grey":  { kind: "surface", say: { fr: "les personnages gris", en: "grey characters" } },
     "color:yellow":{ kind: "surface", say: { fr: "les personnages jaunes", en: "yellow characters" } },
-    "rank:big":    { kind: "surface", say: { fr: "les grands nombres (plus de 5)", en: "big numbers (over 5)" } },
-    "rank:small":  { kind: "surface", say: { fr: "les petits nombres (5 ou moins)", en: "small numbers (5 or less)" } },
+    // Valeur de la carte (demande de l'auteure) : petites 1 à 3, moyennes 4 à 7, grandes 8 à 10.
+    "rank:small":  { kind: "value", say: { fr: "les cartes de petite valeur (1 à 3)", en: "low-value cards (1 to 3)" } },
+    "rank:medium": { kind: "value", say: { fr: "les cartes de valeur moyenne (4 à 7)", en: "middle-value cards (4 to 7)" } },
+    "rank:big":    { kind: "value", say: { fr: "les cartes de grande valeur (8 à 10)", en: "high-value cards (8 to 10)" } },
   },
 
   // Ce que dit ZeMowg (le mentaliste). {x} : une idée ; {names} : des personnages.
@@ -173,6 +176,13 @@ window.BK_CARTES = {
       likes: "Tu aimes {x}", dislikes: "{x}, ce n'est pas trop ton truc", fears: "{x} te font un peu peur",
       examples: "Tes cartes : {names}",
       restTitle: "Et ces cartes-là, je n'ai pas encore trouvé de point commun :",
+      orMaybe: "Ou peut-être :",
+      fearWhy: "{names} te font peur… Qu'est-ce qui te fait peur chez eux ? (tu peux en choisir plusieurs)",
+      fearReasons: ["🦷 Leurs dents ou leurs griffes", "📏 Ils sont trop grands", "😠 Leur air méchant", "👀 Leurs yeux", "🔊 Le bruit qu'ils feraient", "🌑 Ils me font penser au noir", "🤷 Je ne sais pas"],
+      fearOther: "Autre chose ? Écris-le ici (si tu veux)",
+      factTop: "Tes chouchous chez {family} : {names}",
+      factFears: "Ce qui te fait un peu peur : {names}",
+      factFearWhy: "Ce qui te fait peur chez eux : {x}",
       rest: { like: "tu aimes aussi {names}", dislike: "tu n'aimes pas trop {names}", fear: "{names} te font peur" },
       except: "… sauf {x}", exceptNames: "… sauf {names}",
       noRule: { like: "Je n'ai pas encore trouvé ce qui rassemble les cartes que tu aimes.", dislike: "", fear: "" },
@@ -214,6 +224,13 @@ window.BK_CARTES = {
       likes: "You like {x}", dislikes: "{x}: not really your thing", fears: "{x} scare you a little",
       examples: "Your cards: {names}",
       restTitle: "And for these cards, I haven't found anything in common yet:",
+      orMaybe: "Or maybe:",
+      fearWhy: "{names} scare you… What is it about them that's scary? (you can pick more than one)",
+      fearReasons: ["🦷 Their teeth or claws", "📏 They're too big", "😠 They look mean", "👀 Their eyes", "🔊 The noise they'd make", "🌑 They remind me of the dark", "🤷 I don't know"],
+      fearOther: "Something else? Write it here (if you want)",
+      factTop: "Your favourites among {family}: {names}",
+      factFears: "What scares you a little: {names}",
+      factFearWhy: "What scares you about them: {x}",
       rest: { like: "you also like {names}", dislike: "you don't really like {names}", fear: "{names} scare you" },
       except: "… except {x}", exceptNames: "… except {names}",
       noRule: { like: "I haven't yet found what the cards you like have in common.", dislike: "", fear: "" },

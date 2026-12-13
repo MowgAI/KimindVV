@@ -1208,6 +1208,11 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
 .mt-arrows button { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--page); color: var(--ink); border-radius: 8px; padding: 2px 8px; cursor: pointer; }
 .mt-arrows button:disabled { opacity: .3; cursor: default; }
 .mt-r-dislike { border-left: 5px solid #8B8BA8; } .mt-r-fear { border-left: 5px solid #7C3AED; } .mt-r-like { border-left: 5px solid #E0408A; }
+.mt-rules li.mt-alt { margin-left: 28px; background: color-mix(in srgb, var(--panel) 85%, var(--page)); border-left-style: dashed; }
+.mt-alt .mt-rule { font-size: 1rem; }
+.mt-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.mt-chip[aria-pressed="true"] { background: #7C3AED; border-color: #7C3AED; color: #fff; }
+.mt-fearwhy { border-left-color: #7C3AED; }
 .mt-rests { background: var(--panel); border-radius: 18px; padding: 12px 16px; display: grid; gap: 6px; }
 .mt-rest { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
@@ -1223,7 +1228,7 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
    la charte (ombres douces au lieu des grosses bordures, mêmes arrondis, boutons qui se soulèvent)
    et la barre de navigation toujours en haut. Rien ici ne touche la version téléphone.
    ========================================================================== */
-.main-nav, .nav-who { display: none; }
+.main-nav, .nav-who, .set-lbl { display: none; }
 @media (min-width: 641px) {
   :root { --r: 18px; --nav-h: 68px;
     --shadow: 0 1px 2px rgba(30,22,48,.06), 0 6px 20px rgba(30,22,48,.07);
@@ -1241,6 +1246,7 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
   html { overflow-x: clip; }
   header .logo { font-size: 1.9rem; }
   .main-nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+  .set-lbl { display: inline; }
   /* Chaque rubrique a sa couleur (choix de l'auteure) : Accueil le bleu KibooM, Kichallenge l'orange,
      les autres les couleurs du logo, Ego ZeMowg un marron clair (ZeMowg est en chocolat). */
   .main-nav a { --c: var(--brand); padding: 8px 14px; border-radius: 999px; font-weight: 600; color: var(--c); text-decoration: none; white-space: nowrap; }
@@ -1262,7 +1268,9 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
   .nav-who-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--panel); }
   #btn-home, body.on-menu #btn-home, #player-btn { display: none; }
   .head-right { flex-wrap: nowrap; }
-  #btn-settings { width: 42px; height: 42px; padding: 0; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); box-shadow: none; }
+  /* Réglages bien visibles (remarque de l'auteure) : un vrai bouton avec son nom. */
+  #btn-settings { height: 42px; padding: 0 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; background: var(--brand); color: #fff; border: 0; box-shadow: 0 3px 10px color-mix(in srgb, var(--brand) 30%, transparent); white-space: nowrap; }
+  #btn-settings[aria-expanded="true"] { background: var(--brand-ink); }
   /* Les boutons de Kimind (Menu, Niveau…) passent sous la barre, sur leur propre ligne. */
   header:has(#game-btns:not([hidden])) { flex-wrap: wrap; }
   #game-btns:not([hidden]) { order: 5; flex-basis: 100%; justify-content: flex-end; padding-bottom: 10px; }
@@ -1372,6 +1380,7 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
     .hd-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 980px) {
+    .set-lbl { display: none; }
     header { gap: 10px; }
     header .logo { font-size: 1.5rem; }
     .main-nav { gap: 0; flex-wrap: nowrap; }
