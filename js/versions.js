@@ -26,7 +26,9 @@ const VERSIONS = [
    Leur nom et leur description sont dans lang/fr.js et lang/en.js (games). */
 // Le personnage de chaque KiJeu sur ordinateur (personnage d'une carte, sans la carte ; choix de l'auteure).
 const GAME_ART = { kimba: "green-9", kiplus: "blue-1", kijun: "yellow-6", kipharaon: "red-7", kidory: "blue-6",
-  kibal: "yellow-5", kipotter: "green-7", kicompuzzle: "blue-2", kipuzzle: "blue-4", kiduel: "red-10" };
+  kibal: "yellow-5", kipotter: "green-7", kicompuzzle: "blue-2", kiduel: "red-10" };
+// Kipuzzle a été retiré des KiJeux (l'auteure ne l'aimait pas) : BabyCyber prend sa place. Son code reste
+// dans js/kipuzzle.js (non chargé) et ses parties passées restent dans les données et l'export.
 const GAMES = [
   { id: "kimba", image: "assets/characters/archi.webp", screen: "kimba-screen", game: () => Kimba },
   { id: "kiplus", image: "assets/characters/lili.webp", screen: "kiplus-screen", game: () => Kiplus },
@@ -36,6 +38,5 @@ const GAMES = [
   { id: "kibal", image: "assets/characters/nath.webp", screen: "kibal-screen", game: () => Kibal },
   { id: "kipotter", image: "assets/characters/galadriel.webp", screen: "kipotter-screen", game: () => KiPotter },
   { id: "kicompuzzle", image: "assets/characters/ray.webp", screen: "kicompuzzle-screen", game: () => Kicompuzzle },
-  { id: "kipuzzle", image: "assets/characters/bea.webp", screen: "kipuzzle-screen", game: () => Kipuzzle },
   { id: "kiduel", image: "assets/characters/poupetta.webp", screen: "kiduel-screen", game: () => Kiduel },
 ];

@@ -31,7 +31,7 @@ LANGS.en = {
     zemowg: "Who is ZeMowg?",
     egoGo: "Come and chat with me in Ego ZeMowg",
     install: "Add KibooM to your home screen",
-    desk: { play: "Play", thisGame: "This game", ready: "Your turn!", all: "See all", challenge: "5 random exercises, from Easy to Ultimate. Beat your own record!",
+    desk: { kimindVersions: "The Kimind versions", play: "Play", thisGame: "This game", ready: "Your turn!", all: "See all", challenge: "5 random exercises, from Easy to Ultimate. Beat your own record!",
       baby: "Not so fast, smarty! (ages 4–8)", invente: "Head, body, feet… and a name!", intrus: "Lots of right answers.", parade: "The 40 characters march past.",
       withZm: "With ZeMowg", ego: "Chat with your guide.", stats: "Your progress, compared with yourself.", kiboo: "Mini-bridge, against robots.", zemowg: "His story",
       parents: "For parents", promises: ["No ads, no account to create.", "Your child's data stays on this device.", "Children are compared with themselves, never with others."],
