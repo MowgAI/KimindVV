@@ -39,10 +39,12 @@ const Repliques = (() => {
     if (free.fav_player && !no.includes("sport")) personal.player = free.fav_player;
     const team = (lk.fav_team || [])[0] ? opt("fav_team", lk.fav_team[0]) : free.fav_team;
     if (team && !no.includes("sport")) personal.team = team;
-    if (free.fav_artist && !no.includes("music")) personal.artist = free.fav_artist;
+    // Plusieurs réponses possibles (séparées par des virgules) : une au hasard à chaque fois (idée de l'auteure).
+    const one = v => { const l = String(v).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean); return l[Math.floor(Math.random() * l.length)]; };
+    if (free.fav_artist && !no.includes("music")) personal.artist = one(free.fav_artist);
     const ctry = (lk.country_love || [])[0] && EGO.countries.find(c => c.id === lk.country_love[0]);
     if (ctry) personal.country = ctry[L];
-    if (free.happy_song && !no.includes("music")) personal.song = free.happy_song;
+    if (free.happy_song && !no.includes("music")) personal.song = one(free.happy_song);
     if (free.fav_sportsperson && !no.includes("sport")) personal.star = free.fav_sportsperson;
     return { personal, band: band(age()), hobbies: (e.hobbies || []).filter(h => !no.includes(h)), type: e.type, sensitive: e.emotivity >= 0.67 || e.neuroticism >= 0.67, evening: new Date().getHours() >= 19 };
   }

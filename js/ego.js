@@ -351,7 +351,7 @@ const Ego = (() => {
     const ph = q.type === "free" ? T.tastes.freeOnly : T.tastes.free;
     const ask = q.ask ? `<div class="taste-ask">${typeof ZeMowg !== "undefined" ? ZeMowg.face() : "🔮"}<p>${esc(q.ask[L])}</p></div>` : "";
     return `<section class="taste-q${q.when ? " taste-sub" : ""}${q.ask ? " taste-talk" : ""}" data-q="${q.id}">${ask}<h4>${q[L]}</h4>${body}
-      ${q.type === "select" ? "" : `<input class="taste-free" type="text" maxlength="80" placeholder="${esc(ph)}" value="${esc(free[q.id] || "")}">`}</section>`;
+      ${q.type === "select" ? "" : `<input class="taste-free" type="text" maxlength="200" placeholder="${esc(ph)}" value="${esc(free[q.id] || "")}">`}</section>`;
   }
   function tastes() {
     const lk = Store.likes(), free = Store.likesFree(), L = lang(), keepY = window.scrollY;
@@ -380,7 +380,7 @@ const Ego = (() => {
       const sel = sec.querySelector(".taste-select");
       if (sel) sel.onchange = () => saveTaste(q.id, sel.value ? [sel.value] : "skip");
       const input = sec.querySelector(".taste-free");
-      if (input) input.addEventListener("change", () => saveTaste(q.id, input.value.trim().slice(0, 80), true));
+      if (input) input.addEventListener("change", () => saveTaste(q.id, input.value.trim().slice(0, 200), true));
     });
     on("[data-a=back]", () => { step = "hub"; render(); });
     on("[data-a=tot]", () => { step = "tot"; render(); });
