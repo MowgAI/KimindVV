@@ -439,8 +439,8 @@ window.EGO = {
     { id: "fav_sportsperson", type: "free", ask: { fr: "Tu fais du sport ! 🏅 Et ton idole ?", en: "You do sport! 🏅 And your hero?" }, when: lk => (lk.sports || []).some(s => s !== "football"), fr: "Un sportif ou une sportive que tu adores ?", en: "A sportsperson you love?" },
     { id: "fav_artist", type: "free", ask: { fr: "Tu aimes la musique ! 🎵 Dis-m'en plus…", en: "You like music! 🎵 Tell me more…" }, when: lk => !(lk.dislikes || []).includes("music") && ((lk.music_taste || []).some(m => m !== "dunno") || (lk.hobbies || []).includes("music")), fr: "Un chanteur, une chanteuse ou un groupe que tu adores ?", en: "A singer or band you love?" },
     // Une chanson qui met de bonne humeur (idée de l'auteure) : ZeMowg la propose quand un exercice est raté.
-    { id: "happy_song", type: "free", ask: { fr: "Et une chanson qui te met de bonne humeur ? Je te la rappellerai quand ça ne va pas 🎶", en: "And a song that puts you in a good mood? I'll remind you of it when things go wrong 🎶" },
-      fr: "Une chanson qui te met de bonne humeur ?", en: "A song that puts you in a good mood?" },
+    { id: "happy_song", type: "free", ask: { fr: "Et des chansons qui te mettent de bonne humeur ? Tu peux en mettre plusieurs : je t'en rappellerai une quand ça ne va pas 🎶", en: "And songs that put you in a good mood? You can add several: I'll remind you of one when things go wrong 🎶" },
+      fr: "Des chansons qui te mettent de bonne humeur ? (sépare-les par des virgules)", en: "Songs that put you in a good mood? (separate them with commas)" },
     { id: "country_live", type: "select", list: "countries", fr: "Le pays où tu vis ?", en: "The country you live in?" },
     { id: "country_love", type: "select", list: "countries", fr: "Un pays que tu adores, ou dont tu rêves ?", en: "A country you love, or dream of?" },
     // Ce que l'enfant n'aime pas : on ne lui en parle pas (un enfant qui déteste le foot n'entend jamais « Buuut ! »).

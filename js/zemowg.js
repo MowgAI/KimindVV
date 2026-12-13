@@ -215,14 +215,16 @@ const ZeMowg = (() => {
     const ps = planets(), src = { told: "💬 " + Z().srcTold, seen: "👀 " + Z().srcSeen, guess: "🔮 " + Z().srcGuess };
     const fb = new Map(feedback().filter(f => f.player === Store.player).map(f => [f.fact, f.answer]));
     const pend = pending(), surp = surprises();
-    const factHTML = f => `<li class="zm-fact" data-f="${f.id}">
-        ${f.card ? `<span class="card face zm-mini" style="background-image:url(assets/cards/${f.card}.webp)"></span>` : ""}
-        <div class="zm-fact-body"><p>${esc(f.text)}</p>${f.html ? `<p class="zm-univers">${f.html}</p>` : ""}
+    // Une information = une ligne courte ; sa source, le pourquoi et les boutons s'ouvrent d'un clic (moins de texte).
+    const srcIcon = { told: "💬", seen: "👀", guess: "🔮" };
+    const factHTML = f => `<li class="zm-fact" data-f="${f.id}"><details>
+        <summary>${f.card ? `<span class="card face zm-mini" style="background-image:url(assets/cards/${f.card}.webp)"></span>` : ""}<span class="zm-f-text">${esc(f.text)}</span><span class="zm-f-src" title="${esc(src[f.src])}">${srcIcon[f.src] || ""}${fb.get(f.id) === "agree" ? " ✔" : ""}</span></summary>
+        <div class="zm-fact-body">${f.html ? `<p class="zm-univers">${f.html}</p>` : ""}
           <p class="zm-src">${src[f.src]}${f.why ? ` · <span class="zm-why">${Z().why} ${esc(f.why)}</span>` : ""}</p>
           <p class="zm-fact-btns">${fb.get(f.id) === "agree" ? `<span class="zm-ok">✔ ${Z().agreed}</span>` : `<button type="button" data-fb="agree">✔ ${Z().agree}</button>`}
             ${f.fix ? `<button type="button" data-fix="${f.fix}">✏️ ${Z().fix}</button>` : ""}
             ${f.src === "seen" ? (fb.get(f.id) === "disagree" ? `<span class="zm-ok">${Z().disagreed}</span>` : `<button type="button" data-fb="disagree">🙅 ${Z().disagree}</button>`) : ""}
-            ${f.src !== "told" ? `<button type="button" data-fb="forget">🙈 ${Z().forget}</button>` : ""}</p></div></li>`;
+            ${f.src !== "told" ? `<button type="button" data-fb="forget">🙈 ${Z().forget}</button>` : ""}</p></div></details></li>`;
     box.innerHTML = `<div class="zm-head">${face("big")}<div><h3 class="ego-question">${Z().knowsTitle}</h3><p class="ego-sub">${Z().knowsIntro}</p><p class="zm-credit">${aboutLink()} · ${Z().credit}</p></div></div>
       ${pend.length ? `<section class="zm-guesses"><h4>${Z().guessTitle}</h4>${pend.slice(0, 3).map(id => `<div class="zm-guess"><p>${esc(guessText(id))}</p>${guessButtons(id)}</div>`).join("")}</section>` : ""}
       ${surp.length ? `<section class="zm-surprises"><h4>😮 ${Z().surprisesTitle}</h4><ul>${surp.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}

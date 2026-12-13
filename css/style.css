@@ -927,6 +927,13 @@ details.zm-planet > :not(summary) { margin: 0 16px 14px; }
 .zm-p-icon { font-size: 1.5rem; }
 .zm-p-name { flex: 1; }
 .zm-p-count { min-width: 28px; text-align: center; border-radius: 999px; background: var(--page); color: var(--ink-soft); font-size: .9rem; padding: 2px 8px; }
+.zm-fact > details { flex: 1; min-width: 0; }
+.zm-fact > details > summary { list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 0; }
+.zm-fact > details > summary::-webkit-details-marker { display: none; }
+.zm-f-text { flex: 1; }
+.zm-f-src { font-size: .9rem; color: var(--ink-soft); white-space: nowrap; }
+.zm-fact > details[open] > summary .zm-f-text { font-weight: 600; }
+.zm-fact > details > .zm-fact-body { padding: 0 0 8px 4px; }
 .zm-open-hint { margin: 6px 0; color: var(--ink-soft); }
 .zm-mentalist { border-color: #7C3AED; }
 /* Le bonjour personnalisé de ZeMowg sur la page de lancement. */
@@ -953,7 +960,7 @@ details.zm-planet > :not(summary) { margin: 0 16px 14px; }
 .zm-planet h4 { margin: 0 0 8px; font-size: 1.1rem; }
 .zm-planet ul { list-style: none; margin: 0; padding: 0; }
 .zm-seen { border-color: #F59E0B; } .zm-confirmed { border-color: #7C3AED; } .zm-tastes { border-color: #F472B6; }
-.zm-fact { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.zm-fact { display: flex; gap: 8px; padding: 2px 0; border-bottom: 1px solid var(--line); }
 .zm-fact:last-child { border-bottom: 0; }
 .zm-fact-body p { margin: 0 0 4px; }
 .zm-src { font-size: 0.85rem; color: var(--ink-soft); }
