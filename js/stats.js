@@ -343,9 +343,12 @@ const Stats = (() => {
     });
     // Conseils de KibooM (js/coach.js) : coach_advice(Joueur, N°, Moment, Conseil, Réponse, Date) ;
     // Moment : time, fails, tired, unhappy, late ; Réponse : pause, snooze ou none ; durée de la pause.
+    // Pas content : Conseil talk, Réponse = ce qui ne va pas (hard, bored, lost, other, skip) ;
+    // coach_unhappy_choice(Joueur, N°, go | change | parade | invente) : ce qu'il a choisi ensuite.
     (d.coach || []).forEach((c, n) => {
       const S = atom(Store.playerId(c.player || "joueur"));
       line("coach_advice(" + S + ", " + (n + 1) + ", " + c.trigger + ", " + atom(c.tip) + ", " + (c.response || "none") + ", " + atom(new Date(c.time).toISOString()) + ").");
+      if (c.choice) line("coach_unhappy_choice(" + S + ", " + (n + 1) + ", " + c.choice + ").");
       if (c.breakSeconds !== undefined) line("coach_break_seconds(" + S + ", " + (n + 1) + ", " + c.breakSeconds + ").");
     });
     // Parcours (js/parcours.js) : mode de chaque joueur (free : il choisit ; auto : KibooM choisit) et

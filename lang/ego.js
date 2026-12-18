@@ -536,6 +536,33 @@ window.EGO = {
      pour tout le monde) ; {music} : sa musique, {avatar} : le nom de son personnage.
      reco : les recommandations d'exercices « Pour toi » ({game} : le nom du jeu). */
   coach: {
+    /* Humeur « pas content » : pas de pause, mais une petite discussion (idée de l'auteure) :
+       on demande ce qui ne va pas, puis on essaie de lui faire plaisir. Sans adjectif genré. */
+    unhappyTalk: {
+      ask: { fr: "Oh, ça ne va pas ? Je suis là. Tu veux me dire ce qui se passe ?", en: "Oh, not feeling great? I'm here. Do you want to tell me what's going on?" },
+      reasons: {
+        hard:  { fr: "😤 C'est trop dur", en: "😤 It's too hard" },
+        bored: { fr: "🥱 Je m'ennuie", en: "🥱 I'm bored" },
+        lost:  { fr: "😢 J'ai raté", en: "😢 I got it wrong" },
+        other: { fr: "💭 C'est autre chose", en: "💭 It's something else" },
+        skip:  { fr: "🤐 Je préfère ne pas en parler", en: "🤐 I'd rather not talk about it" },
+      },
+      replies: {
+        hard:  { fr: "Ce n'est pas toi : cet exercice est coriace, pour le moment. Tu peux demander un coup de pouce 💡, ou changer de jeu, comme tu veux.", en: "It's not you: this exercise is a tough one, for now. You can ask for a little help 💡, or switch games, it's up to you." },
+        bored: { fr: "Ah, il faut que ça bouge ! J'ai des idées rigolotes pour toi :", en: "Ah, we need some action! I've got fun ideas for you:" },
+        lost:  { fr: "Rater, ça arrive aux meilleurs, et c'est comme ça qu'on apprend. Tu étais tout près ! On retente ensemble ?", en: "Getting it wrong happens to the best, and that's how we learn. You were so close! Shall we try again together?" },
+        other: { fr: "Merci de me l'avoir dit. Si quelque chose te rend triste, tu peux aussi en parler à un grand que tu aimes bien. Tu veux qu'on fasse un truc qui fait du bien ?", en: "Thanks for telling me. If something makes you sad, you can also talk about it with a grown-up you like. Shall we do something that feels good?" },
+        skip:  { fr: "D'accord, pas de souci. Je suis là si tu changes d'avis. Un petit truc rigolo, peut-être ?", en: "Okay, no problem. I'm here if you change your mind. Something fun, maybe?" },
+      },
+      song: { fr: "Tu m'as dit que « {song} » te met de bonne humeur : et si tu l'écoutais ?", en: "You told me “{song}” puts you in a good mood: why not listen to it?" },
+      treats: { hard: ["go", "change"], bored: ["parade", "invente", "change"], lost: ["go", "parade"], other: ["parade", "invente", "go"], skip: ["parade", "invente", "go"] },
+      actions: {
+        go:      { fr: "💪 Je continue", en: "💪 I'll keep going" },
+        change:  { fr: "🔀 Changer de jeu", en: "🔀 Switch games" },
+        parade:  { fr: "🎪 La parade", en: "🎪 The parade" },
+        invente: { fr: "🧪 Inventer un personnage", en: "🧪 Invent a character" },
+      },
+    },
     openers: {
       time:    { fr: "Hé, ça fait {min} minutes qu'on joue ensemble ! Et si on faisait une pause ?", en: "Hey, we've been playing together for {min} minutes! How about a break?" },
       fails:   { fr: "Oups, ça ne marche pas fort en ce moment… Même les cartes ont besoin de souffler !", en: "Oops, things aren't going too well right now… Even cards need a breather!" },
