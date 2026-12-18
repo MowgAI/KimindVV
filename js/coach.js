@@ -5,6 +5,8 @@
       - après plusieurs échecs d'affilée ou un abandon ;
       - quand il choisit l'humeur « fatigué » ou « pas content » ;
       - le soir, tard.
+      Jamais avant 15 minutes de jeu (MIN_PLAY), sauf quand l'enfant choisit lui-même l'humeur
+      « fatigué » ou « pas content ».
       Le conseil vient de ses goûts (Ego KibooM, « Ce que j'aime ») : écouter sa musique, jouer
       dehors avec des amis, dessiner son personnage, bouger… L'enfant répond « D'accord, je fais une
       pause » (écran de pause, minuteur facultatif) ou « Encore un peu ! » (le conseil revient plus
@@ -19,6 +21,8 @@ const Coach = (() => {
   const TICK = 15000;                 // vérification toutes les 15 secondes
   const COOLDOWN = 8 * 60000;         // pas deux conseils à moins de 8 minutes
   const SNOOZE = 5 * 60000;           // « Encore un peu ! » : 5 minutes de plus
+  const MIN_PLAY = 15 * 60000;        // aucune pause proposée avant 15 minutes de jeu (choix de l'auteure),
+                                      // ni le soir ni après des échecs ; seule l'humeur choisie par l'enfant passe avant
   let T = null, playMs = 0, lastTick = Date.now(), lastAdvice = 0, snoozes = 0, extraMs = 0;
   let lateShown = false, seenRagequits = null, current = null, timer = null;
 
@@ -143,6 +147,7 @@ const Coach = (() => {
     if (!Store.player || !playing()) return;
     playMs += dt;
     if (current || now - lastAdvice < COOLDOWN && lastAdvice) return;
+    if (playMs < MIN_PLAY) return;
     const h = new Date().getHours();
     if (!lateShown && (h >= 20 || h < 6)) { lateShown = true; return advise("late"); }
     if (playMs >= limitMin() * 60000 + extraMs) return advise("time");
