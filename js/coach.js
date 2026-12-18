@@ -6,7 +6,8 @@
       - quand il choisit l'humeur « fatigué » ou « pas content » ;
       - le soir, tard.
       Jamais avant 15 minutes de jeu (MIN_PLAY), sauf quand l'enfant choisit lui-même l'humeur
-      « fatigué » ou « pas content ».
+      « fatigué ». L'humeur « pas content » n'amène pas de pause mais une petite discussion (talk) :
+      ce qui ne va pas, puis de quoi lui faire plaisir.
       Le conseil vient de ses goûts (Ego KibooM, « Ce que j'aime ») : écouter sa musique, jouer
       dehors avec des amis, dessiner son personnage, bouger… L'enfant répond « D'accord, je fais une
       pause » (écran de pause, minuteur facultatif) ou « Encore un peu ! » (le conseil revient plus
@@ -91,10 +92,61 @@ const Coach = (() => {
     $("coach-snooze").textContent = "⏳ " + T.coach.snooze;
     $("coach-snooze").hidden = snoozes >= 2 || trigger === "late";
     $("coach-ask").hidden = false;
+    $("coach-talk").hidden = true;
     $("coach-break").hidden = true;
     $("coach-goodbye").hidden = true;
     $("coach").showModal();
     if (typeof config !== "undefined" && config.voice) Voice.speak(opener + " " + tip.text, { lang: L });
+  }
+
+  /* ---------- « Pas content » : une petite discussion, pas une pause ----------
+     On demande ce qui ne va pas (l'enfant peut ne pas répondre), puis on essaie de lui faire plaisir :
+     sa chanson de bonne humeur, la parade, inventer un personnage, changer de jeu… */
+  function talk() {
+    if (!T || !Store.player || current || $("coach").open) return;
+    const L = lang(), U = EGO.coach.unhappyTalk, av = Store.avatar;
+    const rec = { player: Store.player, time: Date.now(), trigger: "unhappy", tip: "talk", response: null };
+    log().push(rec);
+    Store.save();
+    ["coach-ask", "coach-break", "coach-goodbye"].forEach(id => { $(id).hidden = true; });
+    $("coach-talk").hidden = false;
+    $("coach-talk-avatar").innerHTML = av ? `<span class="card face coach-card" style="background-image:url(${cardImg(av)})"></span>` : `<span class="coach-mirror">🪞</span>`;
+    const say = t => { $("coach-talk-text").textContent = t; if (typeof config !== "undefined" && config.voice) Voice.speak(t, { lang: L }); };
+    const buttons = (list, onPick, same) => {
+      const box = $("coach-talk-btns");
+      box.innerHTML = "";
+      list.forEach(([id, label], i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "act" + (i || same ? " ghost" : ""); b.textContent = label;
+        b.onclick = () => onPick(id);
+        box.append(b);
+      });
+    };
+    say(U.ask[L]);
+    buttons(Object.keys(U.reasons).map(k => [k, U.reasons[k][L]]), reason => {     // toutes les réponses se valent
+      rec.response = reason; Store.save();
+      let text = U.replies[reason][L];
+      const song = happySong();
+      if (song && reason !== "hard") text += " " + U.song[L].replace("{song}", song);
+      say(text);
+      buttons(U.treats[reason].map(a => [a, U.actions[a][L]]), act => {
+        rec.choice = act; Store.save();
+        $("coach").close();
+        $("coach-talk").hidden = true;
+        lastTick = Date.now();
+        if (act === "change") Home.back();
+        else if (act === "parade") Parade.open(T, L);
+        else if (act === "invente") location.hash = "invente";
+      });
+    }, true);
+    $("coach").showModal();
+  }
+  // Sa chanson de bonne humeur (Mes goûts) ; plusieurs possibles, séparées par des virgules : une au hasard.
+  function happySong() {
+    const lk = Store.likes(), free = Store.likesFree ? Store.likesFree() : {};
+    if (!free.happy_song || (lk.dislikes || []).includes("music")) return null;
+    const l = String(free.happy_song).split(/[,;\n]+/).map(x => x.trim()).filter(Boolean);
+    return l.length ? any(l) : null;
   }
 
   function respond(answer) {
@@ -218,12 +270,14 @@ const Coach = (() => {
       if (typeof config !== "undefined" && config.voice) Voice.speak(T.coach.goodbye.replace("{name}", Store.player || ""), { lang: lang() });
       try { window.close(); } catch (e) { /* un onglet ouvert à la main ne se ferme pas tout seul */ }
     });
-    $("coach").addEventListener("cancel", e => { e.preventDefault(); if (!$("coach-ask").hidden) respond("snooze"); else close(); });
+    $("coach").addEventListener("cancel", e => { e.preventDefault(); if (!$("coach-talk").hidden) { $("coach").close(); $("coach-talk").hidden = true; } else if (!$("coach-ask").hidden) respond("snooze"); else close(); });
     // L'humeur « fatigué » ou « pas content » : un conseil tout de suite.
     const add = Store.addState;
     Store.addState = (state, context) => {
       add(state, context);
-      if (state === "tired" || state === "unhappy") setTimeout(() => advise(state), 900);
+      // Fatigué : une pause tout de suite. Pas content : une petite discussion (pas de pause).
+      if (state === "tired") setTimeout(() => advise(state), 900);
+      if (state === "unhappy") setTimeout(talk, 900);
     };
     window.addEventListener("kiboom-player", () => { playMs = 0; extraMs = 0; snoozes = 0; seenRagequits = null; });
     setInterval(tick, TICK);
