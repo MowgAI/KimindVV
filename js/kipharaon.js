@@ -127,7 +127,7 @@ const Kipharaon = (() => {
     const b = el("button", "card face pyr-card" + (free ? " free" : "") + (round.selected.includes(c) ? " chosen" : ""));
     b.type = "button";
     b.disabled = !free || round.done;
-    b.style.backgroundImage = "url(assets/cards/" + c.colour + "-" + c.value + ".webp)";
+    b.style.backgroundImage = "url(" + cardImg(c.colour + "-" + c.value) + ")";
     b.setAttribute("aria-label", T.colours[c.colour] + " " + c.value);
     b.addEventListener("click", () => pick(c));
     return b;

@@ -27,7 +27,7 @@ const Mentaliste = (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const DECK = FAMS.flatMap(c => Array.from({ length: 10 }, (_, i) => c + "-" + (i + 1)));
   const famCards = f => DECK.filter(k => k.startsWith(f + "-"));
-  const card = (k, cls = "") => `<span class="card face ${cls}" style="background-image:url(assets/cards/${k}.webp)" role="img" aria-label="${esc(name(k))}"></span>`;
+  const card = (k, cls = "") => `<span class="card face ${cls}" style="background-image:url(${cardImg(k)})" role="img" aria-label="${esc(name(k))}"></span>`;
   function name(k) {
     const t = ((window.KIBOO_CHARACTERS || {})[lang()] || {})[k] || "";
     const m = t.match(/^(?:Je suis|I'm|I am) (.+?) ?!/);
@@ -72,9 +72,14 @@ const Mentaliste = (() => {
   const rankLog = () => Store.data.cardRanks || (Store.data.cardRanks = []);
   const rulesLog = () => Store.data.mentalRules || (Store.data.mentalRules = []);
   const talkLog = () => Store.data.mentalTalk || (Store.data.mentalTalk = []);
+  /* Les 7 cartes qui changent avec le jeu de cartes (js/deck.js) : une étiquette ne vaut que pour
+     le jeu où l'enfant l'a donnée (deck ; sans deck, c'était le Classique). */
+  const deckNow = () => (window.KIBOO_DECK ? KIBOO_DECK.current : "classique");
+  const sameDeck = r => !window.KIBOO_DECK || !KIBOO_DECK.isChanged(r.card) || (r.deck || "classique") === deckNow();
+  document.addEventListener("kiboo:deck", () => { FEATS = null; });
   function tags() {
     const t = {};
-    tagLog().filter(r => r.player === Store.player).forEach(r => { t[r.card] = r; });
+    tagLog().filter(r => r.player === Store.player && sameDeck(r)).forEach(r => { t[r.card] = r; });
     return t;
   }
   const complete = r => r && r.like && r.fear;
@@ -225,7 +230,7 @@ const Mentaliste = (() => {
       if (b.dataset.q === "like") like = b.dataset.v; else fear = b.dataset.v;
       box.querySelectorAll(`[data-q=${b.dataset.q}]`).forEach(x => x.setAttribute("aria-pressed", x === b));
       if (like && fear) {
-        tagLog().push({ player: Store.player, card: k, like, fear, time: Date.now() });
+        tagLog().push({ player: Store.player, card: k, deck: deckNow(), like, fear, time: Date.now() });
         Store.save();
         setTimeout(() => {
           if (idx < list.length - 1) { idx++; tagCard(); }
@@ -339,8 +344,11 @@ const Mentaliste = (() => {
     if (av && is(av, "like", "dislike")) out.push({ id: "avatar:" + av, text: X().avatar.replace("{name}", name(av)) });
     const tot = {};
     (Store.data.tot || []).filter(x => x.player === Store.player).forEach(x => { tot[x.id] = x.answer; });
+    // Le chien (blue-4) n'existe que dans le jeu Classique.
+    if (deckNow() !== "nouveau") {
     if (tot.cat_dog === "a" && is("blue-4", "like", "like") && is("blue-3", "like", "dislike")) out.push({ id: "tot:cat_dog", text: X().totCat });
     if (tot.cat_dog === "b" && is("blue-3", "like", "like") && is("blue-4", "like", "dislike")) out.push({ id: "tot:cat_dog", text: X().totDog });
+    }
     const sc = f => famCards(f).filter(k => is(k, "like", "like")).length - famCards(f).filter(k => is(k, "like", "dislike")).length;
     if (done("green") && done("red")) {
       if (tot.dino_robot === "a" && sc("red") > sc("green") + 1) out.push({ id: "tot:dino_robot", text: X().totDino });
@@ -377,11 +385,14 @@ const Mentaliste = (() => {
       return { id: "mental_" + r.id, src: "guess", text: X().fact + tpl.replace("{x}", ruleText(r.h)), why: names(r.pos || []) };
     });
   }
-  function bkFacts() { return DECK.map(k => ({ card: k, concepts: [...feats()[k]] })); }
+  /* Pour l'export, une carte du Nouveau jeu qui a changé s'appelle « blue-4-nouveau » (ce n'est plus le même
+     personnage). */
+  const exportId = (k, deck) => (window.KIBOO_DECK && KIBOO_DECK.isChanged(k) && deck === "nouveau" ? k + "-nouveau" : k);
+  function bkFacts() { return DECK.map(k => ({ card: exportId(k, deckNow()), concepts: [...feats()[k]] })); }
   // Pour l'export : la dernière étiquette de chaque carte et le dernier classement de chaque famille.
   function exportData(playerId) {
     const byPlayer = {};
-    tagLog().forEach(r => { (byPlayer[r.player] = byPlayer[r.player] || {})[r.card] = r; });
+    tagLog().forEach(r => { const id = exportId(r.card, r.deck || "classique"); (byPlayer[r.player] = byPlayer[r.player] || {})[id] = Object.assign({}, r, { card: id }); });
     const ranks = {};
     rankLog().forEach(r => { (ranks[r.player] = ranks[r.player] || {})[r.family] = r; });
     return { tags: byPlayer, ranks };

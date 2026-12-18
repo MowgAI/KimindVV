@@ -112,7 +112,7 @@ function ColourGame(opts) {
 
   function card(c) {
     const e = el("div", "card face");
-    e.style.backgroundImage = "url(assets/cards/" + c.colour + "-" + c.value + ".webp)";
+    e.style.backgroundImage = "url(" + cardImg(c.colour + "-" + c.value) + ")";
     e.setAttribute("role", "img");
     e.setAttribute("aria-label", T.colours[c.colour] + " " + c.value);
     return e;

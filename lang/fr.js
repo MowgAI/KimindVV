@@ -3,6 +3,8 @@ const LANGS = {};
 LANGS.fr = {
   langName: "Français",
   language: "Langue",
+  // Réglage « Jeu de cartes » (js/deck.js), comme dans Kiboo.
+  deck: { label: "Jeu de cartes", colon: " :", classique: "Classique", nouveau: "Nouveau" },
   title: "Kimind",
   introTitle: "Règles de Kimind",
   intro: [

@@ -165,7 +165,7 @@ const KiPotter = (() => {
       const b = el("button", lv.max <= 10 ? "card face np-card" : "act np-choice");
       b.type = "button";
       if (lv.max <= 10) {
-        b.style.backgroundImage = "url(assets/cards/" + ch.colour + "-" + ch.value + ".webp)";
+        b.style.backgroundImage = "url(" + cardImg(ch.colour + "-" + ch.value) + ")";
         b.setAttribute("aria-label", String(ch.value));
       } else b.textContent = ch.value;
       if (round.locked) b.classList.add(ch.value === c.target ? "ok" : ch === c.chosen ? "ko" : "dim");
@@ -181,7 +181,7 @@ const KiPotter = (() => {
     c.choices.forEach(ch => {
       const b = el("button", (lv.max <= 10 ? "card face np-card" : "act np-choice") + " np-pick");
       b.type = "button";
-      if (lv.max <= 10) { b.style.backgroundImage = "url(assets/cards/" + ch.colour + "-" + ch.value + ".webp)"; b.setAttribute("aria-label", String(ch.value)); }
+      if (lv.max <= 10) { b.style.backgroundImage = "url(" + cardImg(ch.colour + "-" + ch.value) + ")"; b.setAttribute("aria-label", String(ch.value)); }
       else b.textContent = ch.value;
       b.setAttribute("aria-pressed", ch.picked);
       const want = REL[c.rel](ch.value, c.target);

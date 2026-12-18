@@ -2,6 +2,8 @@
 LANGS.en = {
   langName: "English",
   language: "Language",
+  // "Card deck" setting (js/deck.js), as in Kiboo.
+  deck: { label: "Card deck", colon: ":", classique: "Classic", nouveau: "New" },
   title: "Kimind",
   introTitle: "Kimind rules",
   intro: [

@@ -56,6 +56,16 @@ D'autres jeux, inspirés des modules de KartOOn (NukkAI), avec les cartes de Kib
 
 Pour Kimba et Kiplus (`js/colourgame.js`), une bonne réponse du premier coup fait monter d'un niveau ; deux erreurs dans le même tour font redescendre d'un niveau, et le jeu montre la bonne réponse.
 
+## Jeu de cartes : Classique / Nouveau
+
+Comme dans Kiboo (commits 037fa14 et 5952642 de MowgAI/Kiboo), on choisit le jeu de cartes : ligne « 🃏 Jeu de cartes : Classique / Nouveau » sur la page de lancement, sous les boutons, et menu déroulant dans les réglages ⚙️. Le changement est immédiat (ni confirmation ni rechargement de la page). Le choix est gardé dans `localStorage` (`kiboo.deck`, même site que Kiboo : le choix est partagé) et annoncé par l'événement `kiboo:deck`.
+
+Le Nouveau jeu garde 33 cartes et en remplace 7 : blue-2 Galop le cheval (au lieu de Plume), blue-4 Éclair le faucon (au lieu de Filou le chien), blue-5 Dune le chameau (au lieu de Rosette), yellow-1 Astrolabe l'astronome (au lieu de Martin), yellow-2 Pixel l'informaticienne (au lieu de Féeline), yellow-3 Calame le calligraphe (au lieu de Lasso), yellow-4 Tableau la maîtresse (au lieu de Lina). Les règles et les cartes (couleur, valeur) ne changent pas : seulement les images, les prénoms, les textes (présentations, parade dans les 4 modes, genre pour la voix) et les bruits (faucon, chameau, étoiles, clavier, plume, craie ; plus d'aboiement ni de cochon dans la musique des animaux).
+
+- `js/deck.js` : textes repris de Kiboo, `cardImg(clé)` et `cutImg(clé)` (image de la carte et personnage détouré, selon le jeu choisi), `KIBOO_DECK.set("classique" | "nouveau")`.
+- `assets/cards-nouveau/` : les 7 images (de Kiboo) ; `assets/cutouts-nouveau/` : leurs personnages détourés (`python3 tools/cutouts.py assets/cards-nouveau assets/cutouts-nouveau`).
+- Ailleurs dans KibooM : la BK des cartes de ZeMowg le mentaliste (cheval, faucon, chameau, astronome, informaticienne, calligraphe, maîtresse ; concepts « l'art » et « l'école »), les ateliers créatifs, « Ceci ou cela ? » (le chien devient un émoji). Une étiquette du mentaliste sur l'une des 7 cartes ne vaut que pour le jeu où elle a été donnée ; à l'export, ces cartes du Nouveau jeu s'appellent `blue-4-nouveau`, etc.
+
 ## Bruitages et voix
 
 Deux boutons en haut de la page, **éteints par défaut** et gardés dans le navigateur (`js/audio.js`) :

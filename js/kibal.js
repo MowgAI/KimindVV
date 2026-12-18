@@ -124,7 +124,7 @@ const Kibal = (() => {
       zone.append(area);
       c.zones[z].forEach((card, i) => {
         const e = el("div", "card face");
-        e.style.backgroundImage = "url(assets/cards/" + card.colour + "-" + card.value + ".webp)";
+        e.style.backgroundImage = "url(" + cardImg(card.colour + "-" + card.value) + ")";
         const s = c.spots[z][i];
         e.style.left = s.x + "%";
         e.style.top = s.y + "%";

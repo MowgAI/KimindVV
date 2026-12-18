@@ -96,7 +96,7 @@ const KiDory = (() => {
       const b = el("button", "card mem-card " + (visible ? "face" : "back") + (round.found.has(c.id) ? " found" : ""));
       b.type = "button";
       if (visible) {
-        b.style.backgroundImage = "url(assets/cards/" + c.colour + "-" + c.value + ".webp)";
+        b.style.backgroundImage = "url(" + cardImg(c.colour + "-" + c.value) + ")";
         b.setAttribute("aria-label", T.colours[c.colour] + " " + c.value);
       } else {
         b.innerHTML = '<span class="back-logo"><b class="bk">K</b><b class="bi">I</b><b class="bb">B</b><i class="eye"></i><i class="eye"></i></span>';

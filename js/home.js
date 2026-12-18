@@ -28,7 +28,7 @@ const Home = (() => {
   }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const card = (c, v) => `<span class="card face home-mini" style="background-image:url(assets/cards/${c}-${v}.webp)"></span>`;
+  const card = (c, v) => `<span class="card face home-mini" style="background-image:url(${cardImg(c + "-" + v)})"></span>`;
 
   // Le bonjour personnalisé de ZeMowg (js/repliques.js : son joueur, son équipe, sa chanson…), le même pendant la visite.
   let helloText = null, helloFor = null;
@@ -63,7 +63,7 @@ const Home = (() => {
     const tile = (a, ic, title, text, cls = "", attrs = "") => `<${a ? "a" : "button"} class="hd-tile ${cls}" ${a ? `href="${a}" target="_blank" rel="noopener"` : 'type="button"'} ${attrs}><span class="hd-ic">${ic}</span><span><b>${title}</b><span>${text}</span></span></${a ? "a" : "button"}>`;
     const games = (typeof GAMES !== "undefined" ? GAMES : []).filter(g => GAME_ART[g.id] && T.games[g.id]).map(g => {
       const art = GAME_ART[g.id], G = T.games[g.id];
-      return `<button class="hd-game" type="button" data-game="${g.id}"><span class="hd-art ${FAMILY[art.split("-")[0]]}"><img src="assets/cutouts/${art}.webp" alt=""></span>
+      return `<button class="hd-game" type="button" data-game="${g.id}"><span class="hd-art ${FAMILY[art.split("-")[0]]}"><img src="${cutImg(art)}" alt=""></span>
         <span class="hd-body"><b>${G.name}</b><span>${G.subtitle}</span><span class="act">${T.versionPlay || D.play}</span></span></button>`;
     }).join("") + `<button class="hd-game" type="button" data-a="babycyber"><span class="hd-art t-zm"><img class="hd-zm" src="zemowg/zemowg.webp" alt=""></span>
         <span class="hd-body"><b>BabyCyber</b><span>${D.baby}</span><span class="act">${T.versionPlay || D.play}</span></span></button>`;
@@ -78,9 +78,10 @@ const Home = (() => {
               <button class="act home-ego" type="button" data-a="ego-guide">💬 ${H.egoGo}</button></div></div>
           ${forYou()}
           <button class="act ghost hd-install" type="button" data-a="install" ${typeof Install !== "undefined" && Install.can() ? "" : "hidden"}>📲 ${H.install}</button>
+          ${KIBOO_DECK.lineHTML()}
         </div>
         <div class="hd-fan" aria-hidden="true"><div class="hd-blob"></div>${FAN.map(([c, v, x, y, r]) =>
-          `<img src="assets/cards/${c}-${v}.webp" alt="" style="translate:${x}% ${y}%;rotate:${r}deg">`).join("")}</div>
+          `<img src="${cardImg(c + "-" + v)}" alt="" style="translate:${x}% ${y}%;rotate:${r}deg">`).join("")}</div>
       </section>
       ${typeof ZeMowg !== "undefined" ? ZeMowg.guessCardHTML() : ""}
       <div class="hd-features" data-sec="kimind">
@@ -133,6 +134,7 @@ const Home = (() => {
     on("stats", () => { close(); location.hash = "stats"; });
     on("player", () => Stats.askPlayer(render));
     on("install", () => Install.go());
+    KIBOO_DECK.wire(box);
     if (typeof Parcours !== "undefined") Parcours.wire(box, render);
     if (typeof ZeMowg !== "undefined") ZeMowg.wire(box, render);
   }
@@ -155,6 +157,7 @@ const Home = (() => {
         <div class="home-tools" role="group">${["music", "sfx", "voice"].map(k => `<button type="button" data-tool="${k}" aria-pressed="${GameAudio.isOn(k)}">${GameAudio.label(k)}</button>`).join("")}
           <button type="button" data-tool="player">👤 ${Store.player ? esc(Store.player) : T.stats.noPlayer}</button>
           <button type="button" data-a="install" ${typeof Install !== "undefined" && Install.can() ? "" : "hidden"}>📲 ${H.install}</button></div>
+        ${KIBOO_DECK.lineHTML()}
         ${forYou()}
         ${typeof ZeMowg !== "undefined" ? ZeMowg.guessCardHTML() : ""}
         <div class="home-rubs">
@@ -234,6 +237,7 @@ const Home = (() => {
       GameAudio.toggle(b.dataset.tool); render();
     }; });
     box.querySelectorAll("[data-lang]").forEach(b => { b.onclick = () => onLang(b.dataset.lang); });
+    KIBOO_DECK.wire(box);
   }
 
   /* ---------- La barre de navigation (version ordinateur) ----------
@@ -278,7 +282,7 @@ const Home = (() => {
       if (location.hash) { location.hash = ""; setTimeout(goMenu, 60); } else goMenu();
     }; });
     const who = $("nav-who"), av = Store.avatar;
-    who.innerHTML = (av ? `<img src="assets/cutouts/${av}.webp" alt="">` : `<span class="nav-who-ic" aria-hidden="true">👤</span>`) + `<span>${esc(Store.player || T.nav.who)}</span>`;
+    who.innerHTML = (av ? `<img src="${cutImg(av)}" alt="">` : `<span class="nav-who-ic" aria-hidden="true">👤</span>`) + `<span>${esc(Store.player || T.nav.who)}</span>`;
     who.title = T.nav.who;
     $("set-lbl").textContent = " " + (T.nav.settings || "");
   }
@@ -330,6 +334,11 @@ const Home = (() => {
     gear.addEventListener("click", e => { e.stopPropagation(); const o = panel.classList.toggle("open"); gear.setAttribute("aria-expanded", o); });
     document.addEventListener("click", e => { if (!panel.contains(e.target) && e.target !== gear) { panel.classList.remove("open"); gear.setAttribute("aria-expanded", "false"); } });
     $("home").addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    // Jeu de cartes changé (page de lancement, ⚙️ ou Kiboo) : on redessine tout de suite.
+    document.addEventListener("kiboo:deck", () => {
+      if (!$("home").hidden) { const y = $("home").scrollTop; render(); $("home").scrollTop = y; }
+      renderNav();
+    });
     if (!location.hash) open();
   }
 

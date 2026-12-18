@@ -219,7 +219,7 @@ const Enquete = (() => {
         ${r.explain ? `<p class="enq-why">💡 ${explainText(r.explain)}</p>` : ""}
       </li>`).join("");
     const needBreak = rec.rules.some(r => r.explain && ["tired", "unhappy", "late"].includes(r.explain.key));
-    box.innerHTML = `<div class="enq-head">${av ? `<span class="card face enq-avatar" style="background-image:url(assets/cards/${av}.webp)"></span>` : `<span class="enq-loupe">🕵️</span>`}
+    box.innerHTML = `<div class="enq-head">${av ? `<span class="card face enq-avatar" style="background-image:url(${cardImg(av)})"></span>` : `<span class="enq-loupe">🕵️</span>`}
         <p class="enq-lead">${T.enquete.intro.replace("{n}", rec.total).replace("{pos}", rec.pos)}</p></div>
       ${items ? `<ol class="enq-clues">${items}</ol>` : `<p class="enq-none">🌟 ${T.enquete.none}</p>`}
       <p class="ego-change">🌱 ${T.enquete.mayChange}</p>

@@ -11,7 +11,7 @@
   // de la carte p trouvé ; signDraft[p] : signe proposé (+1, -1 ou null). La carte 0 est toujours en +.
   let version, game, rounds, found, draft, sel, signRounds, signFound, signDraft;
 
-  function cardImage(colour, value) { return "assets/cards/" + colour + "-" + value + ".webp"; }
+  function cardImage(colour, value) { return cardImg(colour + "-" + value); }
 
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -428,6 +428,7 @@
     $("challenge-title").textContent = T.challengeTitle;
     $("fun-title").textContent = T.funTitle;
     $("perso-title").textContent = T.persoTitle;
+    KIBOO_DECK.texts();
     Home.texts(T);
     if (typeof GameDesk !== "undefined") GameDesk.texts(T);
     $("games-title").textContent = T.gamesTitle;
@@ -457,6 +458,7 @@
   }
 
   function init() {
+    KIBOO_DECK.init();                         // jeu de cartes Classique / Nouveau, avant tout affichage
     GAMES.forEach(g => g.game().init());       // écrans des autres jeux, avant leurs textes
     Object.keys(LANGS).forEach(l => $("lang").append(new Option(LANGS[l].langName, l)));
     $("lang").value = savedLang();
@@ -474,6 +476,7 @@
     Parcours.init();
     Coach.init();
     window.addEventListener("kiboom-player", renderMenu);
+    document.addEventListener("kiboo:deck", () => { if (!location.hash) renderMenu(); });
     GameAudio.init(() => $("lang").value);
     Stats.init(() => {
       const other = GAMES.find(g => g.id === location.hash.slice(1));

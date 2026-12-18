@@ -108,7 +108,7 @@ const Repliques = (() => {
     let el = $("rep-bubble");
     if (!el) { el = document.createElement("div"); el.id = "rep-bubble"; el.className = "rep-bubble"; el.setAttribute("role", "status"); document.body.append(el); }
     const av = Store.avatar;
-    el.innerHTML = (av ? `<span class="card face rep-av" style="background-image:url(assets/cards/${av}.webp)"></span>` : `<span class="rep-av rep-emoji">💬</span>`) + `<span class="rep-text"></span>`;
+    el.innerHTML = (av ? `<span class="card face rep-av" style="background-image:url(${cardImg(av)})"></span>` : `<span class="rep-av rep-emoji">💬</span>`) + `<span class="rep-text"></span>`;
     el.querySelector(".rep-text").textContent = text;
     // Les couleurs de son équipe préférée, s'il en a une.
     const t = (Store.likes().fav_team || [])[0], tq = (EGO.likesExtra || []).find(x => x.id === "fav_team"), to = t && tq && tq.options.find(o => o.id === t);

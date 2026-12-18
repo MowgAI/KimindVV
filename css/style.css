@@ -1566,3 +1566,14 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
   :root:not([data-theme="light"]) .rub-chip.unbeatable { background: #F1ECFA; border-color: #F1ECFA; color: #15121F; }
   :root:not([data-theme="light"]) .rub-qs span { border-color: #F1ECFA; }
 }
+
+/* Jeu de cartes « Classique / Nouveau » (js/deck.js) : ligne sous les boutons de la page de lancement. */
+.home-deck { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 4px; font-weight: 600; color: var(--brand); }
+.home-deck button { font: inherit; cursor: pointer; padding: 4px 12px; border-radius: 999px; border: 2px solid var(--brand); background: #FFF; color: var(--brand); }
+.home-deck button[aria-pressed="true"] { background: var(--brand); color: #FFF; }
+.home-desk .home-deck { justify-content: flex-start; margin-top: 12px; font-size: .95rem; }
+.deck-wrap .deck-lbl { white-space: nowrap; }
+@media (max-width: 640px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .home-deck button { background: #221C33; }
+  :root:not([data-theme="light"]) .home-deck button[aria-pressed="true"] { background: var(--brand); color: #15121F; }
+}
