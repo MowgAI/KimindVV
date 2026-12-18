@@ -218,7 +218,7 @@ const ZeMowg = (() => {
     // Une information = une ligne courte ; sa source, le pourquoi et les boutons s'ouvrent d'un clic (moins de texte).
     const srcIcon = { told: "💬", seen: "👀", guess: "🔮" };
     const factHTML = f => `<li class="zm-fact" data-f="${f.id}"><details>
-        <summary>${f.card ? `<span class="card face zm-mini" style="background-image:url(assets/cards/${f.card}.webp)"></span>` : ""}<span class="zm-f-text">${esc(f.text)}</span><span class="zm-f-src" title="${esc(src[f.src])}">${srcIcon[f.src] || ""}${fb.get(f.id) === "agree" ? " ✔" : ""}</span></summary>
+        <summary>${f.card ? `<span class="card face zm-mini" style="background-image:url(${cardImg(f.card)})"></span>` : ""}<span class="zm-f-text">${esc(f.text)}</span><span class="zm-f-src" title="${esc(src[f.src])}">${srcIcon[f.src] || ""}${fb.get(f.id) === "agree" ? " ✔" : ""}</span></summary>
         <div class="zm-fact-body">${f.html ? `<p class="zm-univers">${f.html}</p>` : ""}
           <p class="zm-src">${src[f.src]}${f.why ? ` · <span class="zm-why">${Z().why} ${esc(f.why)}</span>` : ""}</p>
           <p class="zm-fact-btns">${fb.get(f.id) === "agree" ? `<span class="zm-ok">✔ ${Z().agreed}</span>` : `<button type="button" data-fb="agree">✔ ${Z().agree}</button>`}

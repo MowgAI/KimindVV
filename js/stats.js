@@ -52,7 +52,7 @@ const Stats = (() => {
     btn.textContent = "";
     if (av) {
       const img = el("span", "card face player-avatar");
-      img.style.backgroundImage = "url(assets/cards/" + av + ".webp)";
+      img.style.backgroundImage = "url(" + cardImg(av) + ")";
       btn.append(img, document.createTextNode(" " + Store.player));
     } else btn.textContent = "👤 " + (Store.player || T.stats.noPlayer);
   }

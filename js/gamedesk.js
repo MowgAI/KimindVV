@@ -22,7 +22,7 @@ const GameDesk = (() => {
     const img = sec.querySelector(".other-face"), art = GAME_ART[g.id];
     if (img && art) {
       img.dataset.src = img.getAttribute("src");
-      img.src = `assets/cutouts/${art}.webp`;
+      img.src = `${cutImg(art)}`;
       const tile = document.createElement("span");
       tile.className = "gd-face " + FAMILY[art.split("-")[0]];
       img.replaceWith(tile); tile.append(img);
@@ -55,7 +55,7 @@ const GameDesk = (() => {
     }
     const say = sec.querySelector('[data-gd="ready"]'); if (say && !say.dataset.said) say.textContent = D().ready || "";
     const av = Store.avatar;
-    sec.querySelector(".gd-av").innerHTML = av ? `<img src="assets/cutouts/${av}.webp" alt="">` : "💬";
+    sec.querySelector(".gd-av").innerHTML = av ? `<img src="${cutImg(av)}" alt="">` : "💬";
   }
 
   // L'humeur va dans le panneau, le chrono dans la barre d'outils ; la bulle de l'avatar dans le panneau.

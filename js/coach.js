@@ -80,7 +80,7 @@ const Coach = (() => {
     Store.save();
     lastAdvice = Date.now();
     const av = Store.avatar;
-    $("coach-avatar").innerHTML = av ? `<span class="card face coach-card" style="background-image:url(assets/cards/${av}.webp)"></span>` : `<span class="coach-mirror">🪞</span>`;
+    $("coach-avatar").innerHTML = av ? `<span class="card face coach-card" style="background-image:url(${cardImg(av)})"></span>` : `<span class="coach-mirror">🪞</span>`;
     $("coach-text").innerHTML = `<b>${opener}</b><br>${tip.text}`;
     $("coach-tip-again").textContent = tip.text;
     $("coach-pause").textContent = "👍 " + T.coach.pauseOk;

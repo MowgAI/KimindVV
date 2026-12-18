@@ -41,7 +41,7 @@ const KiJun = (() => {
   function card(c, cls) {
     const e = el("button", "card face" + (cls ? " " + cls : ""));
     e.type = "button";
-    e.style.backgroundImage = "url(assets/cards/" + c.colour + "-" + c.value + ".webp)";
+    e.style.backgroundImage = "url(" + cardImg(c.colour + "-" + c.value) + ")";
     e.setAttribute("aria-label", T.colours[c.colour] + " " + c.value);
     return e;
   }

@@ -40,7 +40,7 @@ const Creatif = (() => {
     const cw = (CROP[1] - CROP[0]) * 145, s = w / cw, W = 145 * s, H = 220 * s;
     return `<div class="mix${cls ? " " + cls : ""}" style="width:${w}px">` + parts.map((k, i) => {
       const [y0, y1] = BANDS[i];
-      return `<div class="mix-band" style="height:${((y1 - y0) * H).toFixed(1)}px;background-image:url(assets/cards/${k}.webp);background-size:${W.toFixed(1)}px ${H.toFixed(1)}px;background-position:${(-CROP[0] * W).toFixed(1)}px ${(-y0 * H).toFixed(1)}px"></div>`;
+      return `<div class="mix-band" style="height:${((y1 - y0) * H).toFixed(1)}px;background-image:url(${cardImg(k)});background-size:${W.toFixed(1)}px ${H.toFixed(1)}px;background-position:${(-CROP[0] * W).toFixed(1)}px ${(-y0 * H).toFixed(1)}px"></div>`;
     }).join("") + `</div>`;
   }
 
@@ -180,7 +180,7 @@ const Creatif = (() => {
     const left = round.total - round.found.length;
     box.innerHTML = `<p class="enq-lead">${C.intrusIntro}</p>
       <div class="intrus-cards">${round.cards.map(k => `<button class="intrus-card${round.pick === k ? " picked" : ""}" type="button" data-k="${k}" aria-label="${esc(charName(k))}">
-        <span class="card face" style="background-image:url(assets/cards/${k}.webp)"></span><span>${esc(charName(k))}</span></button>`).join("")}</div>
+        <span class="card face" style="background-image:url(${cardImg(k)})"></span><span>${esc(charName(k))}</span></button>`).join("")}</div>
       ${round.pick ? `<div class="intrus-why"><h3>${C.why.replace("{name}", esc(charName(round.pick)))}</h3>
         <div class="intrus-reasons">${Object.keys(CREATIF.reasons).map(r => `<button class="act ghost" type="button" data-r="${r}">${CREATIF.reasons[r].icon} ${CREATIF.reasons[r][L]}</button>`).join("")}</div>
         <p class="inv-input"><input id="intrus-own" type="text" maxlength="80" autocomplete="off" placeholder="${C.ownPlaceholder}">

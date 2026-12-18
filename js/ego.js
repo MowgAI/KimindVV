@@ -38,7 +38,7 @@ const Ego = (() => {
     const g = (m[lang()] || m.fr || {}).gentil || {};
     return g[key] ? g[key].n[0] : key;
   }
-  const cardImg = key => "assets/cards/" + key + ".webp";
+  // cardImg : l'image d'une carte, selon le jeu de cartes choisi (js/deck.js).
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
   /* ---------- Réponses en cours (reprendre plus tard) ---------- */

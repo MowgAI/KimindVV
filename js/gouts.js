@@ -22,7 +22,7 @@ const Gouts = (() => {
     totLog().filter(t => t.player === Store.player).forEach(t => { out[t.id] = t.answer; });
     return out;
   }
-  const side = (x, big) => x.card ? `<span class="card face tot-card${big ? "" : " small"}" style="background-image:url(assets/cards/${x.card}.webp)"></span>`
+  const side = (x, big) => x.card ? `<span class="card face tot-card${big ? "" : " small"}" style="background-image:url(${cardImg(x.card)})"></span>`
     : x.face ? `<img class="tot-face${big ? "" : " small"}" src="assets/characters/${x.face}-face.webp" alt="">` : `<span class="tot-emoji${big ? "" : " small"}">${x.icon}</span>`;
   const icon = x => (x.icon ? x.icon : side(x, false));
 
@@ -96,13 +96,13 @@ const Gouts = (() => {
   }
 
   const itemHTML = (it, k) => {
-    const inner = it.card ? `<span class="card face uv-card" style="background-image:url(assets/cards/${it.card}.webp)"></span>` : it.text ? `<span class="uv-text">${esc(it.text)}</span>` : it.e;
+    const inner = it.card ? `<span class="card face uv-card" style="background-image:url(${cardImg(it.card)})"></span>` : it.text ? `<span class="uv-text">${esc(it.text)}</span>` : it.e;
     return `<span class="uv-item${selected === k ? " sel" : ""}" data-k="${k}" style="left:${it.x * 100}%;top:${it.y * 100}%;--s:${it.s || 1}">${inner}</span>`;
   };
 
   function renderUnivers(box, done) {
     const C = T.univers, u = univers(), sug = suggested();
-    const pal = (list, cls) => list.map(it => `<button type="button" class="uv-pick ${cls}" data-add='${esc(JSON.stringify(it))}'>${it.card ? `<span class="card face uv-card small" style="background-image:url(assets/cards/${it.card}.webp)"></span>` : it.e}</button>`).join("");
+    const pal = (list, cls) => list.map(it => `<button type="button" class="uv-pick ${cls}" data-add='${esc(JSON.stringify(it))}'>${it.card ? `<span class="card face uv-card small" style="background-image:url(${cardImg(it.card)})"></span>` : it.e}</button>`).join("");
     box.innerHTML = `<div class="ego-q"><h3 class="ego-question">🪐 ${C.title}</h3><p class="ego-sub">${C.intro}</p></div>
       <div class="uv-board" aria-label="${esc(C.title)}">${u.items.map(itemHTML).join("")}${u.items.length ? "" : `<p class="uv-hint">${C.empty}</p>`}</div>
       <p class="uv-tools">${selected !== null && u.items[selected] ? `<button class="act ghost" type="button" data-u="bigger">➕ ${C.bigger}</button><button class="act ghost" type="button" data-u="smaller">➖ ${C.smaller}</button><button class="act ghost" type="button" data-u="del">🗑️ ${C.remove}</button>` : `<span class="uv-tip">${C.tip}</span>`}</p>
@@ -151,7 +151,7 @@ const Gouts = (() => {
 
   // Petite vue de l'univers (pour ZeMowg) : les autocollants en ligne.
   function universLine() {
-    return univers().items.map(it => (it.card ? `<span class="card face zm-mini inline" style="background-image:url(assets/cards/${it.card}.webp)"></span>` : it.text ? "« " + esc(it.text) + " »" : it.e)).join(" ");
+    return univers().items.map(it => (it.card ? `<span class="card face zm-mini inline" style="background-image:url(${cardImg(it.card)})"></span>` : it.text ? "« " + esc(it.text) + " »" : it.e)).join(" ");
   }
 
   function texts(t) { T = t; }

@@ -251,7 +251,7 @@ const Parcours = (() => {
     if (!current) return "";
     const av = Store.avatar, c = current;
     const label = c.game === "kiboo" ? "Kiboo ↗" : c.game === "atelier" ? P().atelier : esc(gameName(c.game)) + " · " + levelLabel(c);
-    return `<div class="adv-card">${av ? `<span class="card face adv-av" style="background-image:url(assets/cards/${av}.webp)"></span>` : `<span class="adv-icon">🧭</span>`}
+    return `<div class="adv-card">${av ? `<span class="card face adv-av" style="background-image:url(${cardImg(av)})"></span>` : `<span class="adv-icon">🧭</span>`}
       <div class="adv-text"><p class="adv-title">🧭 ${P().title}</p><p>${sentence(c)}</p><p class="adv-next">${label}</p></div>
       <div class="adv-btns"><button class="act" type="button" data-adv="go">▶ ${P().go}</button>${mode() === "free" ? `<button class="act ghost" type="button" data-adv="other">🔄 ${P().other}</button>` : ""}</div>
       <div class="adv-modes" role="group" aria-label="${P().modeLabel}">
@@ -283,7 +283,7 @@ const Parcours = (() => {
     let el = $("adv-toast");
     if (!el) { el = document.createElement("div"); el.id = "adv-toast"; el.className = "adv-toast"; el.setAttribute("role", "status"); document.body.append(el); }
     const av = Store.avatar;
-    el.innerHTML = `${av ? `<span class="card face adv-av small" style="background-image:url(assets/cards/${av}.webp)"></span>` : ""}<div>${html}</div>`;
+    el.innerHTML = `${av ? `<span class="card face adv-av small" style="background-image:url(${cardImg(av)})"></span>` : ""}<div>${html}</div>`;
     el.hidden = false;
     if (typeof config !== "undefined" && config.voice) Voice.speak(el.textContent, { lang: lang() });
     return el;

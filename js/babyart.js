@@ -82,7 +82,7 @@ const BabyArt = (() => {
   const LOOK = { colour: "bc-hue", grey: "bc-grey", mirror: "bc-mirror", ghosty: "bc-ghosty", floating: "bc-float" };
 
   // Un personnage des cartes, détouré (assets/cutouts/), sans le cadre de la carte.
-  const charHTML = (key, w, extra = "") => `<img class="bc-img ${extra}" src="assets/cutouts/${key}.webp" style="width:${Math.round(w)}px" alt="" draggable="false">`;
+  const charHTML = (key, w, extra = "") => `<img class="bc-img ${extra}" src="${cutImg(key)}" style="width:${Math.round(w)}px" alt="" draggable="false">`;
 
   /* ---------- Les personnages du joueur (balade) ---------- */
   const SKINS = ["#FCE0C8", "#E8B98F", "#B97A4D", "#6B4226"];

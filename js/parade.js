@@ -55,7 +55,7 @@ const Parade = (() => {
   // En anglais, les robots (neutres) ont au hasard une voix d'homme ou de femme.
   const genderOf = (s, v) => (lang === "en" && COLORS[s] === "red" ? any(["m", "f"])
     : window.KIBOO_CHARACTERS[lang === "en" ? "genderEn" : "gender"][COLORS[s] + "-" + v] || "m");
-  const cardImage = (s, v) => "assets/cards/" + COLORS[s] + "-" + v + ".webp";
+  const cardImage = (s, v) => cardImg(COLORS[s] + "-" + v);
 
   function labels() {
     $("parade-title").textContent = "🎪 " + T.parade;

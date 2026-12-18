@@ -145,6 +145,13 @@ const Sound = (() => {
     lose: (t, o) => [[67, 0], [66, 0.22], [65, 0.44]].forEach(([n, d], i) =>
       tone(o, { f: hz(n), t: t + d, d: i === 2 ? 0.6 : 0.2, type: "triangle", v: 0.35, to: i === 2 ? hz(60) : null })),
     click: (t, o) => tone(o, { f: 880, t, d: 0.04, v: 0.08 }),
+    // Nouveau jeu de cartes (repris de Kiboo) : faucon, chameau, étoiles, clavier, plume, craie.
+    falcon: (t, o) => [0, 0.32].forEach(x => tone(o, { f: 2400, to: 1500, t: t + x, d: 0.26, type: "sawtooth", v: 0.16, bp: 2400, q: 4, vib: [24, 50] })),
+    camel: (t, o) => { tone(o, { f: 150, mid: 210, to: 120, t, d: 0.55, type: "sawtooth", v: 0.22, vib: [14, 12], lp: 700 }); noise(o, { t: t + 0.05, d: 0.4, v: 0.08, lp: 500 }); },
+    twinkle: (t, o) => [96, 103, 100, 108].forEach((n, i) => tone(o, { f: hz(n), t: t + i * 0.11, d: 0.28, type: "sine", v: 0.1 })),
+    keys: (t, o) => [0, 0.08, 0.15, 0.26, 0.33, 0.45].forEach(x => noise(o, { t: t + x, d: 0.025, v: 0.22, bp: 3500, q: 2 })),
+    scratch: (t, o) => [0, 0.22, 0.4].forEach((x, i) => noise(o, { t: t + x, d: 0.16, v: 0.12, bp: 5000 + i * 600, q: 3 })),
+    chalk: (t, o) => [0, 0.2, 0.32].forEach(x => { noise(o, { t: t + x, d: 0.09, v: 0.12, bp: 2800, q: 2 }); tone(o, { f: 1700, t: t + x, d: 0.03, type: "sine", v: 0.04 }); }),
   };
 
   // Le bruit de chaque personnage : [bruit, paramètre éventuel]. Clé : couleur-valeur.
@@ -347,5 +354,17 @@ const Sound = (() => {
   }
 
   const playing = () => want;
-  return { music, sfx, character, duck, unlock, playing };
+  /* Jeu de cartes « Nouveau » (js/deck.js) : 7 personnages changent de bruit, et les musiques
+     des familles animaux et métiers changent leurs petits bruits (plus d'aboiement ni de cochon). */
+  const CLASSIC_CHAR = {}, CLASSIC_SPRINKLE = { fam0: TRACKS.fam0[0].sprinkle, fam3: TRACKS.fam3[0].sprinkle };
+  const NOUVEAU_CHAR = { "blue-2": ["hooves"], "blue-4": ["falcon"], "blue-5": ["camel"], "yellow-1": ["twinkle"], "yellow-2": ["keys"], "yellow-3": ["scratch"], "yellow-4": ["chalk"] };
+  const NOUVEAU_SPRINKLE = { fam0: ["meow", "hooves", "falcon", "camel", "squeak", "boing"], fam3: ["twinkle", "keys", "refwhistle"] };
+  Object.keys(NOUVEAU_CHAR).forEach(k => { CLASSIC_CHAR[k] = CHARACTER[k]; });
+  function deck(d) {
+    const nv = d === "nouveau";
+    Object.assign(CHARACTER, nv ? NOUVEAU_CHAR : CLASSIC_CHAR);
+    ["fam0", "fam3"].forEach(f => { TRACKS[f][0].sprinkle = (nv ? NOUVEAU_SPRINKLE : CLASSIC_SPRINKLE)[f]; });
+  }
+
+  return { music, sfx, character, duck, unlock, playing, deck };
 })();
