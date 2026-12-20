@@ -38,7 +38,7 @@ LANGS.fr = {
       baby: "Pas si vite, petit malin ! (4–8 ans)", invente: "Tête, corps, pieds… et un nom !", intrus: "Plein de bonnes réponses.", parade: "Les 40 personnages défilent.",
       withZm: "Avec ZeMowg", ego: "Discute avec ton guide.", stats: "Tes progrès, comparés à toi.", kiboo: "Le petit bridge, contre des robots.", zemowg: "Son histoire",
       parents: "Pour les parents", promises: ["Pas de publicité, pas de compte à créer.", "Les données de votre enfant restent sur cet appareil.", "L'enfant est comparé à lui-même, jamais aux autres."],
-      credits: "Crédits", creditLines: ["Un projet MowgAI", "Cartes : Kiboo", "ZeMowg : création de l'artiste Xavier", "KiKnight (Wisdom Dungeon) : jeu inventé par Malik"] },
+      credits: "Crédits", creditLines: ["Un projet MowgAI", "ZeMowg : création de l'artiste Xavier", "KiKnight (Wisdom Dungeon) : jeu inventé par Malik"] },
     slogan: "Joue. Apprends. Rejoue.",
     kiboo: { title: "Play Kiboo", text: "Le petit bridge, contre des robots qui ont chacun leur caractère.", go: "Jouer à Kiboo", tab: "Kiboo s'ouvre dans un autre onglet. Pour revenir à KibooM, retourne sur l'onglet KibooM.",
       robots: { kind: "Gentil", wise: "Sage", sneaky: "Rusé", unbeatable: "Imbattable" } },
