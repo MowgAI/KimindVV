@@ -56,9 +56,9 @@ D'autres jeux, inspirés des modules de KartOOn (NukkAI), avec les cartes de Kib
 
 Pour Kimba et Kiplus (`js/colourgame.js`), une bonne réponse du premier coup fait monter d'un niveau ; deux erreurs dans le même tour font redescendre d'un niveau, et le jeu montre la bonne réponse.
 
-## KiChevalier (jeu inventé par Malik)
+## KiKnight (jeu inventé par Malik ; s'appelait KiChevalier)
 
-`#kichevalier`, `js/kichevalier.js`, textes, traits et niveaux dans `lang/kichevalier.js` (d'après la présentation « Wisdom Dungeon » de Malik ; crédit dans le pied de page de la page de lancement). Rangé dans **Amusement**. En anglais : KiKnight.
+`#kichevalier`, `js/kichevalier.js`, textes, traits et niveaux dans `lang/kichevalier.js` (d'après la présentation « Wisdom Dungeon » de Malik ; crédit dans le pied de page de la page de lancement). Rangé dans **Amusement**. Même nom dans toutes les langues ; identifiant « kichevalier ».
 
 - Une règle cachée (un trait, ou plusieurs reliés par « et », parfois « pas … ») choisit les cartes gagnantes. On clique sur une carte : si elle respecte la règle (exemple positif), elle va dans la case verte et le chevalier avance d'une case ; sinon (exemple négatif), elle va dans la case rouge et il reste sur place. Chaque carte est un indice : c'est de l'ILP pour les enfants.
 - Le chevalier va rejoindre un personnage des cartes (détouré) : celui que l'enfant choisit (🎯), sinon son avatar, sinon son chouchou du mentaliste, sinon l'épée du donjon.

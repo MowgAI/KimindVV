@@ -1,5 +1,5 @@
 "use strict";
-/* KiChevalier (en anglais KiKnight) : jeu inventé par Malik (présentation « Wisdom Dungeon »).
+/* KiKnight (même nom dans toutes les langues ; identifiant « kichevalier » dans le code et les données) : jeu inventé par Malik (présentation « Wisdom Dungeon »).
    Une règle cachée décrit certaines cartes. On clique sur une carte : si elle respecte la règle
    (exemple positif), elle va dans la case verte et le chevalier avance d'une case vers l'épée du
    donjon ; sinon (exemple négatif), elle va dans la case rouge et il ne bouge pas. Chaque carte
@@ -66,7 +66,7 @@ window.KICHEVALIER = {
   points: { arrive: 10, spare: 2, exact: 10, consistent: 5 },
   text: {
     fr: {
-      name: "KiChevalier", subtitle: "Le donjon de la sagesse",
+      name: "KiKnight", subtitle: "Le donjon de la sagesse",
       description: "Trouve la règle cachée : chaque bonne carte fait avancer le chevalier jusqu'au donjon.",
       by: "Jeu inventé par Malik",
       rule: "Une règle cachée choisit les cartes gagnantes. Clique sur une carte : si elle respecte la règle, elle va dans la case verte et le chevalier avance. Sinon, elle va dans la case rouge et il reste sur place… mais c'est un indice ! Amène-le jusqu'au personnage qu'il doit rejoindre (tu peux le choisir 🎯).",

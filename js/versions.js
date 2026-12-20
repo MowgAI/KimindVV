@@ -39,6 +39,6 @@ const GAMES = [
   { id: "kipotter", image: "assets/characters/galadriel.webp", screen: "kipotter-screen", game: () => KiPotter },
   { id: "kicompuzzle", image: "assets/characters/ray.webp", screen: "kicompuzzle-screen", game: () => Kicompuzzle },
   { id: "kiduel", image: "assets/characters/poupetta.webp", screen: "kiduel-screen", game: () => Kiduel },
-  // KiChevalier (jeu inventé par Malik) : rangé dans Amusement, pas dans les KiJeux (fun).
+  // KiKnight (jeu inventé par Malik) : rangé dans Amusement, pas dans les KiJeux (fun).
   { id: "kichevalier", image: "assets/kichevalier/chevalier.svg", screen: "kichevalier-screen", game: () => KiChevalier, fun: true },
 ];
