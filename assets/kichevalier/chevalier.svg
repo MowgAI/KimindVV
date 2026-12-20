@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="Chevalier">
+  <!-- KiChevalier : un petit chevalier dessiné pour KibooM (casque, plumet, bouclier). -->
+  <path d="M50 6c10 0 16 6 14 14-4-4-9-6-14-6" fill="#E8453C" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M38 100h9v14h-11zM53 100h9l2 14H53z" fill="#6B7280" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 64c0-10 8-16 18-16s18 6 18 16v38H32z" fill="#3D5AFE" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M41 50h18v52H41z" fill="#FFD23F" stroke="#2B2140" stroke-width="2.5"/>
+  <circle cx="26" cy="74" r="7" fill="#F2C9A0" stroke="#2B2140" stroke-width="2.5"/>
+  <path d="M72 58h20v20c0 12-10 20-10 20s-10-8-10-20z" fill="#E8453C" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M82 64v26M74 74h16" stroke="#FFD23F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M28 30c0-13 10-22 22-22s22 9 22 22v14c0 4-3 7-7 7H35c-4 0-7-3-7-7z" fill="#C9CED6" stroke="#2B2140" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M34 30h32v8H34z" fill="#2B2140" rx="2"/>
+  <circle cx="43" cy="34" r="2.2" fill="#FFF"/><circle cx="57" cy="34" r="2.2" fill="#FFF"/>
+  <path d="M50 10v18" stroke="#9AA1AD" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 44q6 4 12 0" stroke="#2B2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

@@ -100,6 +100,7 @@ const Home = (() => {
       <div class="hd-games">${games}</div>
       <div class="hd-sec" data-sec="fun"><h2>${H.fun.title}</h2></div>
       <div class="hd-tiles">
+        ${tile("", `<img src="assets/kichevalier/chevalier.svg" alt="">`, T.games.kichevalier.name, T.games.kichevalier.subtitle + " — " + T.games.kichevalier.description, "", 'data-a="kichevalier"')}
         ${tile("", "🧪", H.fun.invente, D.invente, "", 'data-a="invente"')}
         ${tile("", "🔍", H.fun.intrus, D.intrus, "", 'data-a="intrus"')}
         ${tile("", "🎪", H.fun.parade, D.parade, "", 'data-a="parade"')}
@@ -127,6 +128,7 @@ const Home = (() => {
     on("challenge", () => { close(); location.hash = "kichallenge"; });
     on("babycyber", () => { close(); location.hash = "babycyber"; });
     on("invente", () => { close(); location.hash = "invente"; });
+    on("kichevalier", () => { close(); location.hash = "kichevalier"; });
     on("intrus", () => { close(); location.hash = "intrus"; });
     on("parade", () => { close(); Parade.open(T, $("lang").value); });
     on("ego", () => { close(); location.hash = "ego"; });
@@ -201,6 +203,7 @@ const Home = (() => {
             <div class="rub-body">
               <div class="rub-fun">${card("blue", 1)}${card("green", 10)}${card("yellow", 2)}</div>
               <p class="rub-text">${H.fun.text}</p>
+              <button class="act" type="button" data-a="kichevalier">🛡️ ${T.games.kichevalier.name}</button>
               <button class="act" type="button" data-a="invente">🧪 ${H.fun.invente}</button>
               <button class="act ghost" type="button" data-a="intrus">🔍 ${H.fun.intrus}</button>
               <button class="act ghost" type="button" data-a="parade">🎪 ${H.fun.parade}</button>
@@ -223,6 +226,7 @@ const Home = (() => {
     box.querySelector("[data-a=challenge]").onclick = () => { close(); location.hash = "kichallenge"; };
     box.querySelector("[data-a=babycyber]").onclick = () => { close(); location.hash = "babycyber"; };
     box.querySelector("[data-a=invente]").onclick = () => { close(); location.hash = "invente"; };
+    box.querySelector("[data-a=kichevalier]").onclick = () => { close(); location.hash = "kichevalier"; };
     box.querySelector("[data-a=intrus]").onclick = () => { close(); location.hash = "intrus"; };
     box.querySelector("[data-a=parade]").onclick = () => { close(); Parade.open(T, $("lang").value); };
     if (typeof Parcours !== "undefined") Parcours.wire(box, render);
@@ -263,7 +267,7 @@ const Home = (() => {
     if (h === "babycyber") return "games";
     if (["invente", "intrus"].includes(h)) return "fun";
     if (typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h)) return "kimind";
-    if (typeof GAMES !== "undefined" && GAMES.some(g => g.id === h)) return "games";
+    if (typeof GAMES !== "undefined" && GAMES.some(g => g.id === h)) return GAMES.find(g => g.id === h).fun ? "fun" : "games";
     return "";
   }
   function renderNav() {
@@ -345,7 +349,7 @@ const Home = (() => {
   // Les boutons « Menu » des jeux ramènent à la page de lancement (celle qu'on voit en ouvrant l'appli).
   function back(sec) {
     const h = location.hash.slice(1);
-    if (!sec) sec = typeof GAMES !== "undefined" && GAMES.some(g => g.id === h) ? "games"
+    if (!sec) sec = typeof GAMES !== "undefined" && GAMES.some(g => g.id === h) ? (GAMES.find(g => g.id === h).fun ? "fun" : "games")
       : typeof VERSIONS !== "undefined" && VERSIONS.some(v => v.id === h) ? "kimind-versions"
       : h === "babycyber" ? "games" : ["invente", "intrus"].includes(h) ? "fun" : null;
     if (location.hash) location.hash = "";

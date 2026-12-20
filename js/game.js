@@ -319,11 +319,12 @@
     // Kichallenge (js/kichallenge.js), à part et mis en valeur, comme Kimind : 5 exercices au hasard,
     // chronométrés, records personnels.
     challenge.append(menuCard(Object.assign({ image: "assets/cards/blue-10.webp", description: T.menuKichallenge.description + Kichallenge.recordLine() }, { name: T.menuKichallenge.name, subtitle: T.menuKichallenge.subtitle }), () => { location.hash = "kichallenge"; }, "game-card challenge-card", T.menuKichallenge.action));
-    GAMES.forEach(g => games.append(menuCard(Object.assign({ image: g.image }, T.games[g.id]), () => { location.hash = g.id; }, "game-card", T.play)));
+    GAMES.filter(g => !g.fun).forEach(g => games.append(menuCard(Object.assign({ image: g.image }, T.games[g.id]), () => { location.hash = g.id; }, "game-card", T.play)));
     games.append(menuCard(Object.assign({ image: "zemowg/zemowg.webp" }, window.BABYCYBER[$("lang").value === "en" ? "en" : "fr"].menu), () => { location.hash = "babycyber"; }, "game-card", window.BABYCYBER[$("lang").value === "en" ? "en" : "fr"].menu.action));
     games.append(menuCard(Object.assign({ image: "assets/cards/red-2.webp", href: "https://mowgai.github.io/Kiboo/" }, T.menuKiboo), null, "game-card extra", T.menuKiboo.action + " ↗"));
     // Les ateliers créatifs (js/creatif.js) : pas de bonne réponse, seulement des idées.
     // BabyCyber (js/babycyber.js) : la cybersécurité pour les 4–8 ans, avec ZeMowg.
+    GAMES.filter(g => g.fun).forEach(g => fun.append(menuCard(Object.assign({ image: g.image }, T.games[g.id]), () => { location.hash = g.id; }, "game-card", T.play)));
     fun.append(menuCard(T.menuInvente, () => { location.hash = "invente"; }, "extra", T.menuInvente.action));
     fun.append(menuCard(T.menuIntrus, () => { location.hash = "intrus"; }, "extra", T.menuIntrus.action));
     fun.append(menuCard(T.menuParade, () => Parade.open(T, $("lang").value), "extra", T.menuParade.action));

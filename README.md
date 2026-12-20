@@ -56,6 +56,18 @@ D'autres jeux, inspirés des modules de KartOOn (NukkAI), avec les cartes de Kib
 
 Pour Kimba et Kiplus (`js/colourgame.js`), une bonne réponse du premier coup fait monter d'un niveau ; deux erreurs dans le même tour font redescendre d'un niveau, et le jeu montre la bonne réponse.
 
+## KiChevalier (jeu inventé par Malik)
+
+`#kichevalier`, `js/kichevalier.js`, textes, traits et niveaux dans `lang/kichevalier.js` (d'après la présentation « Wisdom Dungeon » de Malik ; crédit dans le pied de page de la page de lancement). Rangé dans **Amusement**. En anglais : KiKnight.
+
+- Une règle cachée (un trait, ou plusieurs reliés par « et », parfois « pas … ») choisit les cartes gagnantes. On clique sur une carte : si elle respecte la règle (exemple positif), elle va dans la case verte et le chevalier avance d'une case ; sinon (exemple négatif), elle va dans la case rouge et il reste sur place. Chaque carte est un indice : c'est de l'ILP pour les enfants.
+- Le chevalier va rejoindre un personnage des cartes (détouré) : celui que l'enfant choisit (🎯), sinon son avatar, sinon son chouchou du mentaliste, sinon l'épée du donjon.
+- **Toujours gagnable** : la machine choisit d'abord la règle, puis les cartes, avec toujours assez d'exemples positifs pour arriver au but (vérifié par `KiChevalier.check()`, 500 parties par niveau, pour les deux jeux de cartes). On perd seulement si l'on a joué trop de cartes rouges (0 point).
+- Points : 10 en arrivant, +2 par carte rouge évitée ; bonus si l'on retrouve la règle à la fin (+10 exacte, +5 si elle marche avec toutes les cartes jouées). Record personnel par niveau.
+- Aide « ❓ Règles encore possibles » : l'espace des versions (les règles du niveau qui acceptent tous les positifs et rejettent tous les négatifs joués).
+- 10 niveaux : un trait facile (couleur de la carte, 4 pattes, vole, petite ou grande valeur), puis des notions (pair, plus grand que 5, animal sauvage, dents pointues…), puis deux traits avec « et », puis « pas … » et « multiple de 3 », puis trois traits. Difficulté de chaque trait dans `lang/kichevalier.js` (premier jet, à corriger).
+- Les traits des cartes viennent de la BK de ZeMowg le mentaliste (`lang/bk-cartes.js`) et suivent le jeu de cartes Classique / Nouveau.
+
 ## Jeu de cartes : Classique / Nouveau
 
 Comme dans Kiboo (commits 037fa14 et 5952642 de MowgAI/Kiboo), on choisit le jeu de cartes : ligne « 🃏 Jeu de cartes : Classique / Nouveau » sur la page de lancement, sous les boutons, et menu déroulant dans les réglages ⚙️. Le changement est immédiat (ni confirmation ni rechargement de la page). Le choix est gardé dans `localStorage` (`kiboo.deck`, même site que Kiboo : le choix est partagé) et annoncé par l'événement `kiboo:deck`.
