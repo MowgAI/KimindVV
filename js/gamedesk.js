@@ -17,7 +17,7 @@ const GameDesk = (() => {
     const crumbs = document.createElement("p");
     crumbs.className = "gd-crumbs";
     crumbs.innerHTML = `<a href="#" data-gd="games"></a> › <span data-gd="name"></span>`;
-    crumbs.querySelector("a").onclick = e => { e.preventDefault(); const a = document.querySelector('#main-nav [data-nav="games"]'); if (a) a.click(); };
+    crumbs.querySelector("a").onclick = e => { e.preventDefault(); const a = document.querySelector(`#main-nav [data-nav="${g.fun ? "fun" : "games"}"]`); if (a) a.click(); };
     sec.prepend(crumbs);
     const img = sec.querySelector(".other-face"), art = GAME_ART[g.id];
     if (img && art) {
@@ -49,7 +49,7 @@ const GameDesk = (() => {
 
   function texts(sec, g) {
     if (g) {
-      sec.querySelector('[data-gd="games"]').textContent = T.nav ? T.nav.games : "KiJeux";
+      sec.querySelector('[data-gd="games"]').textContent = g.fun ? (T.nav ? T.nav.fun : "Amusement") : (T.nav ? T.nav.games : "KiJeux");
       sec.querySelector('[data-gd="name"]').textContent = (T.games[g.id] || {}).name || g.id;
       sec.querySelector('[data-gd="this"]').textContent = D().thisGame || "";
     }

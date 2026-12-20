@@ -227,7 +227,7 @@ const Coach = (() => {
     if (!Store.player) return null;
     const mine = Store.data.instances.filter(i => i.player === Store.player);
     const played = new Set(mine.map(i => i.game).concat(Store.data.kimind.filter(g => g.player === Store.player).map(g => g.version)));
-    const never = GAMES.map(g => g.id).filter(id => !played.has(id));
+    const never = GAMES.filter(g => !g.fun).map(g => g.id).filter(id => !played.has(id));
     const style = lastEgo("style");
     const pick = (key, hash) => ({ hash, text: R[key][L].replace("{game}", gameName(hash)), key });
     // Un défi accepté (un différent chaque jour, s'il y en a plusieurs).

@@ -1577,3 +1577,49 @@ a.version.version-link { text-decoration: none; color: inherit; cursor: pointer;
   :root:not([data-theme="light"]) .home-deck button { background: #221C33; }
   :root:not([data-theme="light"]) .home-deck button[aria-pressed="true"] { background: var(--brand); color: #15121F; }
 }
+
+/* KiChevalier (js/kichevalier.js, jeu inventé par Malik) : le plateau, les cartes, les cases verte et rouge. */
+.kc-by { margin: 2px 0 0; font-size: .85rem; font-style: italic; opacity: .75; }
+.kc-face { object-fit: contain; background: #FFF6D6; }
+.kc-table { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 18px; align-items: start; }
+.kc-board { position: relative; display: grid; grid-template-columns: repeat(var(--cols), 1fr); aspect-ratio: 1; background: #F4F1FA; border: 3px solid #2B2140; border-radius: 12px; overflow: hidden; }
+.kc-cell { border: 1px solid #D6D0E4; }
+.kc-cell.path { background: #FFF3C4; }
+.kc-cell.done { background: #C8F2CF; }
+.kc-goal, .kc-knight { position: absolute; width: calc(100% / 7); height: calc(100% / 7); left: calc(var(--x) * 100% / 7); top: calc(var(--y) * 100% / 7); }
+.kc-goal { display: grid; place-items: center; font-size: clamp(18px, 4vw, 30px); }
+.kc-goal b { position: absolute; right: -2px; bottom: -2px; font-size: .65em; }
+.kc-knight { object-fit: contain; padding: 2px; box-sizing: border-box; transition: left .45s ease, top .45s ease; z-index: 2; }
+.kc-knight.won { animation: kc-hop .6s ease 2; }
+@keyframes kc-hop { 50% { translate: 0 -12%; } }
+.kc-won { position: absolute; left: 0; right: 0; top: 44%; text-align: center; font-weight: 800; font-size: 1.4rem; color: #1E8E3E; text-shadow: 0 0 6px #FFF; z-index: 3; }
+.kc-hand { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-content: flex-start; }
+.kc-card { width: 72px; height: 109px; cursor: pointer; border: 0; padding: 0; background-size: cover; }
+.kc-card.small { width: 46px; height: 70px; cursor: default; }
+.kc-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.kc-zone { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 96px; padding: 8px; border: 3px dashed; border-radius: 12px; background: #FFF; }
+.kc-zone.pos { border-color: #1E8E3E; }
+.kc-zone.neg { border-color: #D93025; }
+.kc-zlabel { width: 100%; font-weight: 700; font-size: .9rem; }
+.kc-zone.pos .kc-zlabel { color: #1E8E3E; }
+.kc-zone.neg .kc-zlabel { color: #D93025; }
+.kc-vs, .kc-end { margin: 8px 0; padding: 10px 14px; border-radius: 12px; background: #EEF0FF; }
+.kc-vs ul { margin: 4px 0 0; padding-left: 20px; }
+.kc-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.kc-ask, .kc-truth, .kc-points { margin: 4px 0 8px; font-weight: 600; }
+.hd-tile .hd-ic img { object-fit: contain; }
+@media (max-width: 640px) {
+  .kc-table { grid-template-columns: 1fr; }
+  .kc-board { max-width: 300px; margin: 0 auto; width: 100%; }
+  .kc-card { width: 58px; height: 88px; }
+  .kc-zones { grid-template-columns: 1fr; }
+}
+.kc-goal-char { object-fit: contain; padding: 1px; box-sizing: border-box; }
+.kc-goalbox { margin-top: 8px; }
+.kc-goal-btn { font-size: .85rem; padding: 4px 10px; }
+.kc-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 4px; margin-top: 8px; padding: 8px; background: #FFF; border-radius: 12px; border: 2px solid #D6D0E4; }
+.kc-pick p { grid-column: 1 / -1; margin: 0 0 4px; font-weight: 600; font-size: .9rem; }
+.kc-pick-c { border: 2px solid transparent; border-radius: 8px; background: #F4F1FA; padding: 2px; cursor: pointer; }
+.kc-pick-c.on { border-color: #3D5AFE; }
+.kc-pick-c img { width: 100%; height: 48px; object-fit: contain; }
+.kc-knight.won { margin-left: -38%; }
